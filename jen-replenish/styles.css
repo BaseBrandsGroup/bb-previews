@@ -688,3 +688,33 @@ html.lenis, html.lenis body { height: auto; }
   .nav-toggle { padding: 0 10px; }
 }
 @media (max-width: 480px) { .nav .btn-sm { display: none; } }
+
+/* ---------- "What you get" tiles (waitlist + thank-you) ---------- */
+.inside-head { display: grid; gap: 1rem; margin-bottom: clamp(1.6rem, 1rem + 2vw, 2.8rem); max-width: 46rem; }
+.inside-head p { color: var(--muted); font-size: var(--step-0); line-height: 1.6; }
+.inside { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (min-width: 900px) { .inside { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; } }
+@media (max-width: 520px) { .inside { grid-template-columns: 1fr; } }
+.inside-card {
+  background: var(--white); border: 1px solid var(--line); border-radius: var(--r-card);
+  padding: clamp(1.1rem, .8rem + 1vw, 1.6rem); display: flex; flex-direction: column; gap: 8px;
+  box-shadow: var(--sh-sm); transition: transform .6s var(--ease), box-shadow .6s var(--ease);
+}
+.inside-card:hover { transform: translateY(-6px); box-shadow: var(--sh-md); }
+.inside-n { font-size: 12px; font-weight: 600; letter-spacing: .12em; color: var(--orange-deep); }
+.inside-name { font-size: var(--step-2); font-weight: 600; letter-spacing: -.03em; line-height: 1.1; }
+.inside-who { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.inside-card p { font-size: 15px; line-height: 1.5; color: var(--muted); }
+.inside-card.dark { background: var(--teal); border-color: var(--teal); color: var(--on-dark); }
+.inside-card.dark p, .inside-card.dark .inside-who { color: var(--on-dark-2); }
+.inside-card.dark .inside-n { color: var(--sand); }
+
+/* Key dates strip */
+.dates { display: grid; gap: 12px; margin-top: clamp(1.4rem, 1rem + 1.5vw, 2.2rem); }
+@media (min-width: 760px) { .dates { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.date-item { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; padding: 14px 16px; border-radius: var(--r-md); border: 1px dashed var(--line-strong); background: rgba(255,255,255,.55); }
+.date-day { min-width: 62px; text-align: center; padding: 8px 6px; border-radius: 12px; background: var(--teal); color: var(--on-dark); font-weight: 600; font-size: 13px; line-height: 1.2; }
+.date-day b { display: block; font-size: 22px; letter-spacing: -.02em; }
+.date-item.hot .date-day { background: var(--orange-deep); color: #fff; }
+.date-item span.t { font-size: 15px; line-height: 1.45; }
+.date-item span.t b { display: block; font-weight: 600; }

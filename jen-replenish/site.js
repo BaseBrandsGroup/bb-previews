@@ -110,6 +110,20 @@
     });
   });
 
+
+  /* "Pages" menu on phones and tablets */
+  var toggle = document.querySelector('.nav-toggle');
+  var links = document.getElementById('nav-links');
+  if (toggle && links) {
+    var setOpen = function (open) {
+      links.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    toggle.addEventListener('click', function () { setOpen(!links.classList.contains('open')); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { setOpen(false); } });
+    document.addEventListener('click', function (e) { if (!e.target.closest('.nav')) setOpen(false); });
+  }
+
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', stackRecede);
   onScroll();

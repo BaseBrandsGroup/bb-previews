@@ -13,144 +13,192 @@
   Paste everything from <style> to the closing </script> into one GHL Custom HTML/JS element.
 
   BEFORE GOING LIVE, search this file for "TODO":
-  1. Replay video embed
+  1. Replay video embed (goes inside .video-frame)
   2. Application link (every "Apply" button points to #apply for now)
   3. Offer deadline in the script (48 hours after the workshop ends)
 -->
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#0a0a0b;--panel:#0f0f11;--card:#15151a;--card-2:#1a1a20;--line:#262630;--gold:#C9A24B;--gold-soft:#D5B26A;--gold-br:#E3C478;--on-gold:#1a1200;--text:#fff;--muted:#c4c4cc;--muted-2:#8a8a94;--red:#e5484d;--ease:cubic-bezier(.2,.7,.2,1)}
-html,body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;margin:0;padding:0;width:100%;overflow-x:hidden;line-height:1.5}
+:root{--bg:#0a0a0b;--panel:#0f0f11;--card:#15151a;--card-2:#1a1a20;--line:#262630;--gold:#C9A24B;--gold-soft:#D5B26A;--gold-br:#E3C478;--on-gold:#1a1200;--text:#fff;--muted:#c4c4cc;--muted-2:#8a8a94;--faint:#3a3a44;--red:#e5484d;--ease:cubic-bezier(.2,.7,.2,1)}
+html,body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;margin:0;padding:0;width:100%;overflow-x:hidden;line-height:1.6}
 html{scroll-behavior:smooth}
 .c-section,.c-row,.c-column,.c-wrapper,.row,.hl_page-preview--content,.item-content,.c-column-inner,.inner,.element-instance,.html-element,.c-html{padding:0 !important;margin:0 !important;max-width:100% !important;width:100% !important}
 .nav-logo img,.foot img{width:auto !important}
 
-.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
-.sec{padding:84px 0}
-@media(max-width:600px){.wrap{padding:0 18px}.sec{padding:60px 0}}
-.kicker{display:block;font-weight:700;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:14px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 32px}
+.sec{padding-top:130px;padding-bottom:130px}
+@media(max-width:760px){.wrap{padding:0 22px}.sec{padding-top:84px;padding-bottom:84px}}
+.kicker{display:block;font-weight:700;font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:18px}
 .center{text-align:center}
-.h2{font-family:'Montserrat',sans-serif;font-weight:900;font-size:46px;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
+.h2{font-family:'Montserrat',sans-serif;font-weight:900;font-size:50px;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
 .gold,.gold-t{background:linear-gradient(90deg,var(--gold),var(--gold-br) 50%,var(--gold));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--gold)}
-@media(max-width:600px){.h2{font-size:31px}}
+@media(max-width:760px){.h2{font-size:34px}}
 
-.js [data-r]{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--d,0) * 90ms)}
+.js [data-r]{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--d,0) * 100ms)}
 .js [data-r="zoom"]{transform:scale(.95)}
 .js [data-r].in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.js [data-r]{opacity:1;transform:none;transition:none}}
 
-.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(90deg,var(--gold),var(--gold-br)) !important;color:var(--on-gold) !important;font-family:'Montserrat',sans-serif !important;font-weight:900 !important;font-size:17px !important;text-decoration:none !important;padding:20px 44px;border-radius:12px;box-shadow:0 12px 34px rgba(201,162,75,.3);transition:transform .2s,box-shadow .25s}
-.btn::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 3.2s infinite}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:12px;background:linear-gradient(90deg,var(--gold),var(--gold-br)) !important;color:var(--on-gold) !important;font-family:'Montserrat',sans-serif !important;font-weight:800 !important;font-size:17px !important;text-decoration:none !important;padding:21px 44px;border-radius:999px;box-shadow:0 12px 34px rgba(201,162,75,.3);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.btn::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 3.4s infinite}
 @keyframes shine{0%,55%{left:-60%}100%{left:130%}}
-.btn:hover{transform:translateY(-2px);box-shadow:0 18px 44px rgba(201,162,75,.45)}
-.btn svg{width:18px;height:18px;fill:var(--on-gold)}
-@media(max-width:480px){.btn{width:100%;padding:19px 18px}}
-.btn-note{display:block;margin-top:12px;font-size:13px;color:var(--muted-2)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 18px 44px rgba(201,162,75,.45)}
+.arr{display:inline-flex;width:28px;height:28px;border-radius:50%;background:rgba(26,18,0,.12);align-items:center;justify-content:center;transition:transform .3s var(--ease)}
+.arr svg{width:15px;height:15px}
+.btn:hover .arr{transform:translate(3px,-3px)}
+.btn-ghost{display:inline-flex;align-items:center;gap:10px;color:var(--gold-br) !important;text-decoration:none !important;font-family:'Montserrat',sans-serif;font-weight:800;font-size:15px;padding:14px 4px;border-bottom:1px solid rgba(201,162,75,.4);transition:gap .3s var(--ease),border-color .3s}
+.btn-ghost:hover{gap:16px;border-color:var(--gold)}
+.btn-note{display:block;margin-top:16px;font-size:13.5px;color:var(--muted-2)}
+@media(max-width:480px){.btn{width:100%;padding:20px 20px}}
 
 /* urgency bar */
-.urgent{position:sticky;top:0;z-index:60;background:linear-gradient(90deg,#2a0f10,#3a1414 50%,#2a0f10);border-bottom:1px solid rgba(229,72,77,.4);padding:10px 16px}
-.urgent-in{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;font-weight:700;font-size:14px}
+.urgent{position:sticky;top:0;z-index:60;background:linear-gradient(90deg,#2a0f10,#3a1414 50%,#2a0f10);border-bottom:1px solid rgba(229,72,77,.35);padding:11px 16px}
+.urgent-in{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;font-weight:600;font-size:14px}
 .urgent-in i{width:8px;height:8px;border-radius:50%;background:var(--red);animation:blink 1.2s infinite}
 @keyframes blink{50%{opacity:.25}}
 .urgent .clock{font-family:'Montserrat',sans-serif;font-weight:900;font-size:16px;color:#ffd9d9;font-variant-numeric:tabular-nums;letter-spacing:.04em}
-.urgent a{color:var(--on-gold) !important;background:linear-gradient(90deg,var(--gold),var(--gold-br));text-decoration:none !important;font-family:'Montserrat',sans-serif;font-weight:800;font-size:12.5px;padding:8px 14px;border-radius:8px}
+.urgent a{color:var(--on-gold) !important;background:linear-gradient(90deg,var(--gold),var(--gold-br));text-decoration:none !important;font-family:'Montserrat',sans-serif;font-weight:800;font-size:12.5px;padding:8px 16px;border-radius:999px}
 @media(max-width:560px){.urgent-in{font-size:12.5px;gap:10px}.urgent a{display:none}}
 
-.nav{border-bottom:1px solid rgba(201,162,75,.12);padding:14px 24px}
+.nav{padding:20px 24px}
 .nav-in{max-width:1100px;margin:0 auto;display:flex;justify-content:center}
-.nav-logo img{height:38px !important;display:block}
+.nav-logo img{height:36px !important;display:block}
 
-/* hero + video */
-.hero{text-align:center;padding:50px 0 30px;background:radial-gradient(ellipse at 50% 0%,rgba(201,162,75,.16),transparent 60%)}
-.pill{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-br);background:rgba(201,162,75,.1);border:1px solid rgba(201,162,75,.3);padding:8px 14px;border-radius:999px;margin-bottom:20px}
-.hero h1{font-family:'Montserrat',sans-serif;font-weight:900;font-size:52px;line-height:1.02;letter-spacing:-.02em;text-transform:uppercase;max-width:900px;margin:0 auto;text-wrap:balance}
-@media(max-width:600px){.hero h1{font-size:32px}}
-.hero p{font-size:17px;color:var(--muted);margin:14px auto 0;max-width:560px}
-.video{position:relative;max-width:960px;margin:32px auto 0;aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:1px solid rgba(201,162,75,.35);background:#111;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;box-shadow:0 30px 90px rgba(0,0,0,.6)}
-.video img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
-.play{position:relative;width:86px;height:86px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-br));display:flex;align-items:center;justify-content:center;animation:ring 2s infinite}
+/* hero + video that docks to the corner as you scroll on */
+.hero{text-align:center;padding:40px 0 30px;background:radial-gradient(ellipse at 50% 0%,rgba(201,162,75,.14),transparent 60%)}
+.pill{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-br);background:rgba(201,162,75,.08);border:1px solid rgba(201,162,75,.28);padding:9px 16px;border-radius:999px;margin-bottom:26px}
+.hero h1{font-family:'Montserrat',sans-serif;font-weight:900;font-size:54px;line-height:1.02;letter-spacing:-.02em;text-transform:uppercase;max-width:880px;margin:0 auto;text-wrap:balance}
+@media(max-width:760px){.hero h1{font-size:31px}}
+.hero p{font-size:18px;color:var(--muted);margin:22px auto 0;max-width:520px}
+.video{position:relative;max-width:980px;margin:56px auto 0;aspect-ratio:16/9}
+.video-frame{position:absolute;inset:0;border-radius:24px;overflow:hidden;border:1px solid rgba(201,162,75,.35);background:#111;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;box-shadow:0 40px 100px rgba(0,0,0,.6);transition:box-shadow .4s}
+.video-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
+.play{position:relative;width:88px;height:88px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-br));display:flex;align-items:center;justify-content:center;animation:ring 2s infinite;transition:transform .35s var(--ease)}
+.video-frame:hover .play{transform:scale(1.1)}
 .play::after{content:'';margin-left:7px;border-left:24px solid var(--on-gold);border-top:15px solid transparent;border-bottom:15px solid transparent}
-@keyframes ring{0%{box-shadow:0 0 0 0 rgba(201,162,75,.5)}70%{box-shadow:0 0 0 20px rgba(201,162,75,0)}100%{box-shadow:0 0 0 0 rgba(201,162,75,0)}}
-.video b{position:relative;font-family:'Montserrat',sans-serif;font-weight:800}
-.video small{position:relative;font-size:12.5px;color:var(--muted)}
-.under{margin-top:28px}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(201,162,75,.5)}70%{box-shadow:0 0 0 22px rgba(201,162,75,0)}100%{box-shadow:0 0 0 0 rgba(201,162,75,0)}}
+.video-frame b{position:relative;font-family:'Montserrat',sans-serif;font-weight:800}
+.video-frame small{position:relative;font-size:12.5px;color:var(--muted)}
+.dock-x{display:none;position:absolute;top:8px;right:8px;z-index:3;width:28px;height:28px;border-radius:50%;border:none;background:rgba(0,0,0,.7);color:#fff;font-size:16px;line-height:1;cursor:pointer}
+@media(min-width:900px){
+  .video.docked .video-frame{position:fixed;inset:auto 24px 24px auto;width:340px;height:191px;z-index:80;border-radius:16px;animation:dockin .45s var(--ease);box-shadow:0 20px 60px rgba(0,0,0,.7)}
+  .video.docked .play{width:52px;height:52px}
+  .video.docked .play::after{border-left-width:15px;border-top-width:9px;border-bottom-width:9px;margin-left:4px}
+  .video.docked .video-frame small{display:none}
+  .video.docked .video-frame b{font-size:13px}
+  .video.docked .dock-x{display:block}
+}
+@keyframes dockin{from{opacity:0;transform:translateY(20px)}}
+.under{margin-top:44px}
 
-/* offer */
-.offer{position:relative;max-width:900px;margin:0 auto;background:linear-gradient(160deg,rgba(201,162,75,.16),var(--card) 45%);border:1px solid rgba(201,162,75,.45);border-radius:24px;padding:46px 44px;overflow:hidden}
-@media(max-width:600px){.offer{padding:32px 20px}}
-.offer::before{content:'48 HOURS ONLY';position:absolute;top:22px;right:-44px;transform:rotate(35deg);background:var(--red);color:#fff;font:900 11px 'Montserrat',sans-serif;letter-spacing:.12em;padding:7px 50px}
-@media(max-width:600px){.offer::before{top:16px;right:-54px;font-size:10px}}
-.compare{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:center;margin:30px 0}
-@media(max-width:640px){.compare{grid-template-columns:1fr;gap:10px}}
-.cmp{border-radius:16px;padding:22px;text-align:center;border:1px solid var(--line);background:var(--card-2)}
+/* words light up as you scroll */
+.statement{max-width:880px;margin:0 auto;text-align:center}
+.statement p{font-family:'Montserrat',sans-serif;font-weight:800;font-size:46px;line-height:1.22;letter-spacing:-.015em;text-wrap:balance}
+.statement .bw{color:var(--faint);transition:color .35s var(--ease)}
+.statement .bw.lit{color:var(--text)}
+.statement .bw.lit.g{color:var(--gold-br)}
+@media(max-width:760px){.statement p{font-size:28px}}
+
+/* offer card: gold glow follows the mouse */
+.offer{position:relative;max-width:920px;margin:0 auto;background:linear-gradient(160deg,rgba(201,162,75,.14),var(--card) 45%);border:1px solid rgba(201,162,75,.45);border-radius:32px;padding:70px 64px;overflow:hidden}
+@media(max-width:760px){.offer{padding:48px 22px;border-radius:24px}}
+.torch::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .5s;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(201,162,75,.18),transparent 70%)}
+.torch.torch-on::before{opacity:1}
+.offer > *{position:relative}
+.ribbon{position:absolute !important;top:26px;right:-46px;transform:rotate(35deg);background:var(--red);color:#fff;font:900 11px 'Montserrat',sans-serif;letter-spacing:.12em;padding:7px 52px}
+@media(max-width:760px){.ribbon{top:18px;right:-56px;font-size:10px}}
+.compare{display:grid;grid-template-columns:1fr auto 1fr;gap:22px;align-items:center;margin:54px 0}
+@media(max-width:700px){.compare{grid-template-columns:1fr;gap:12px;margin:40px 0}}
+.cmp{border-radius:22px;padding:30px 22px;text-align:center;border:1px solid var(--line);background:var(--card-2);transition:transform .4s var(--ease)}
 .cmp small{display:block;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-2)}
-.cmp b{display:block;font-family:'Montserrat',sans-serif;font-weight:900;font-size:46px;line-height:1.05;margin-top:6px}
-.cmp span{font-size:14px;color:var(--muted)}
+.cmp b{display:block;font-family:'Montserrat',sans-serif;font-weight:900;font-size:50px;line-height:1.05;margin:8px 0 4px}
+.cmp span{font-size:14.5px;color:var(--muted)}
+.cmp.old{transform:rotate(-2deg)}
 .cmp.old b{color:var(--muted-2);text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:3px}
-.cmp.new{border-color:var(--gold);background:rgba(201,162,75,.12);box-shadow:0 0 0 4px rgba(201,162,75,.08)}
+.cmp.new{border-color:var(--gold);background:rgba(201,162,75,.1);box-shadow:0 0 0 6px rgba(201,162,75,.07);transform:rotate(1.5deg)}
+.compare:hover .cmp{transform:none}
+.compare:hover .cmp.new{transform:scale(1.04)}
 .arrow{font-family:'Montserrat',sans-serif;font-weight:900;font-size:30px;color:var(--gold);text-align:center}
-@media(max-width:640px){.arrow{transform:rotate(90deg)}}
-.price-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:28px}
-.price-row div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 16px;text-align:center}
-.price-row b{display:block;font-family:'Montserrat',sans-serif;font-weight:900;font-size:20px;color:var(--gold-br)}
-.price-row span{font-size:12.5px;color:var(--muted-2)}
-.incl{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;margin:8px 0 32px}
-@media(max-width:640px){.incl{grid-template-columns:1fr}}
-.incl li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;line-height:1.45;color:var(--muted)}
-.incl li::before{content:'';flex-shrink:0;margin-top:1px;width:20px;height:20px;border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%231a1200' d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E") center/12px no-repeat,linear-gradient(135deg,#C9A24B,#E3C478)}
+@media(max-width:700px){.arrow{transform:rotate(90deg)}.cmp.old,.cmp.new{transform:none}.cmp b{font-size:38px}}
+.price-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:56px}
+.price-row div{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px 22px;text-align:center;transition:border-color .3s,transform .3s var(--ease)}
+.price-row div:hover{border-color:rgba(201,162,75,.5);transform:translateY(-3px)}
+.price-row b{display:block;font-family:'Montserrat',sans-serif;font-weight:900;font-size:21px;color:var(--gold-br)}
+.price-row span{font-size:13px;color:var(--muted-2)}
+.incl-h{font-family:'Montserrat',sans-serif;font-weight:800;font-size:20px;text-align:center;margin-bottom:24px}
+.incl{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin:0 0 56px}
+@media(max-width:700px){.incl{grid-template-columns:1fr}}
+.incl li{display:flex;gap:14px;align-items:flex-start;font-size:16px;line-height:1.5;color:var(--muted);padding:16px 0;border-bottom:1px solid rgba(255,255,255,.06);transition:padding .3s var(--ease)}
+.incl li:hover{padding-left:6px}
+.incl li::before{content:'';flex-shrink:0;margin-top:1px;width:22px;height:22px;border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%231a1200' d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E") center/12px no-repeat,linear-gradient(135deg,#C9A24B,#E3C478)}
 .incl b{color:var(--text)}
 .offer-cta{text-align:center}
-
-/* big countdown */
-.cd-big{display:flex;gap:10px;justify-content:center;margin:0 0 26px}
-.cd-big div{background:var(--bg);border:1px solid rgba(229,72,77,.35);border-radius:12px;min-width:78px;padding:12px 8px 10px;text-align:center}
-.cd-big b{display:block;font-family:'Montserrat',sans-serif;font-weight:900;font-size:32px;line-height:1;color:#ffd9d9;font-variant-numeric:tabular-nums}
-.cd-big small{display:block;margin-top:6px;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-2)}
-@media(max-width:400px){.cd-big div{min-width:0;flex:1}.cd-big b{font-size:24px}}
-.closed{display:none;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--muted)}
+.cd-big{display:flex;gap:12px;justify-content:center;margin:0 0 34px}
+.cd-big div{background:var(--bg);border:1px solid rgba(229,72,77,.3);border-radius:16px;min-width:84px;padding:14px 8px 12px;text-align:center}
+.cd-big b{display:block;font-family:'Montserrat',sans-serif;font-weight:900;font-size:34px;line-height:1;color:#ffd9d9;font-variant-numeric:tabular-nums}
+.cd-big small{display:block;margin-top:7px;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-2)}
+@media(max-width:420px){.cd-big{gap:8px}.cd-big div{min-width:0;flex:1}.cd-big b{font-size:26px}}
+.closed{display:none;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;color:var(--muted);margin-bottom:30px}
 .is-closed .closed{display:block}
-.is-closed .cd-big,.is-closed .offer::before{display:none}
+.is-closed .cd-big,.is-closed .ribbon{display:none}
 
 /* steps */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
-@media(max-width:760px){.steps{grid-template-columns:1fr}}
-.st{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
-.st b{display:flex;width:44px;height:44px;border-radius:12px;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--gold),var(--gold-br));color:var(--on-gold);font:900 18px 'Montserrat',sans-serif;margin-bottom:16px}
-.st h3{font-family:'Montserrat',sans-serif;font-weight:800;font-size:19px;margin-bottom:6px}
-.st p{font-size:15px;color:var(--muted-2);line-height:1.55}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:70px}
+@media(max-width:760px){.steps{grid-template-columns:1fr;gap:14px;margin-top:50px}}
+.st{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:34px 30px;transition:transform .4s var(--ease),border-color .3s}
+.st:hover{transform:translateY(-6px);border-color:rgba(201,162,75,.45)}
+.st b{display:flex;width:46px;height:46px;border-radius:50%;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--gold),var(--gold-br));color:var(--on-gold);font:900 18px 'Montserrat',sans-serif;margin-bottom:20px}
+.st h3{font-family:'Montserrat',sans-serif;font-weight:800;font-size:20px;margin-bottom:8px}
+.st p{font-size:15.5px;color:var(--muted-2);line-height:1.6}
 
-/* results */
-.panel{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.res-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
-@media(max-width:880px){.res-grid{grid-template-columns:1fr}}
-.res{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px 24px;text-align:center}
-.res-big{font-family:'Montserrat',sans-serif;font-weight:900;font-size:48px;line-height:1}
-.res-lbl{display:block;margin-top:8px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:15px}
-.res-name{display:inline-block;margin-top:14px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-soft);border:1px solid rgba(201,162,75,.3);border-radius:999px;padding:5px 12px}
-.disclaimer{text-align:center;font-size:12px;color:var(--muted-2);margin-top:18px}
+/* results: fanned cards that straighten on hover */
+.panel{background:var(--panel)}
+.deck{display:flex;justify-content:center;margin-top:80px;padding:20px 0 30px}
+.d-card{--i:0;flex:none;width:300px;min-height:300px;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:38px 30px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 -14px;box-shadow:0 24px 60px rgba(0,0,0,.5);transform:rotate(calc(var(--i) * 4deg)) translateY(calc(var(--i) * var(--i) * 14px));transform-origin:bottom center;transition:transform .6s var(--ease),box-shadow .4s,border-color .4s,margin .6s var(--ease);position:relative}
+.deck:hover .d-card{transform:rotate(0) translateY(0);margin:0 10px}
+.d-card:hover{transform:translateY(-16px) scale(1.04) !important;z-index:5;border-color:rgba(201,162,75,.55)}
+.res-big{font-family:'Montserrat',sans-serif;font-weight:900;font-size:52px;line-height:1;letter-spacing:-.02em}
+.res-lbl{display:block;margin-top:12px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:16px}
+.res-name{display:inline-block;margin-top:22px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-soft);border:1px solid rgba(201,162,75,.3);border-radius:999px;padding:6px 14px}
+.disclaimer{text-align:center;font-size:12px;color:var(--muted-2);margin-top:40px}
+.swipe{display:none;text-align:center;font-size:12.5px;font-weight:600;color:var(--muted-2);margin-top:4px}
+@media(max-width:980px),(hover:none){
+  .deck{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 22px;gap:16px;padding:10px 22px 26px;margin:60px -22px 0;scrollbar-width:none}
+  .deck::-webkit-scrollbar{display:none}
+  .deck::after{content:'';flex:none;width:6px}
+  .d-card,.deck:hover .d-card{transform:none;margin:0;width:min(78vw,300px);scroll-snap-align:start;min-height:270px}
+  .swipe{display:block}
+}
 
 /* faq */
-.faq{max-width:760px;margin:40px auto 0;display:flex;flex-direction:column;gap:10px}
-.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 20px;transition:border-color .2s}
-.faq details[open]{border-color:rgba(201,162,75,.45)}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 0;font-family:'Montserrat',sans-serif;font-weight:700;font-size:16px}
+.faq{max-width:760px;margin:60px auto 0;display:flex;flex-direction:column}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-child{border-top:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:26px 0;font-family:'Montserrat',sans-serif;font-weight:700;font-size:18px;transition:color .25s,padding .3s var(--ease)}
+.faq summary:hover{color:var(--gold-br);padding-left:6px}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:'+';font-size:22px;color:var(--gold);transition:transform .25s}
-.faq details[open] summary::after{transform:rotate(45deg)}
-.faq p{padding:0 0 18px;color:var(--muted);font-size:15px;line-height:1.6}
+.faq summary::after{content:'+';flex-shrink:0;display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);font-size:20px;color:var(--gold);transition:transform .3s var(--ease),background .3s,border-color .3s}
+.faq summary:hover::after{border-color:var(--gold)}
+.faq details[open] summary::after{transform:rotate(45deg);background:rgba(201,162,75,.12)}
+.faq p{padding:0 0 26px;color:var(--muted);font-size:16px;line-height:1.65;max-width:640px}
+@media(max-width:560px){.faq summary{font-size:16px;padding:22px 0}}
 
-.final{text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(201,162,75,.16),transparent 60%)}
-.final p{color:var(--muted);margin:14px auto 28px;max-width:520px;font-size:17px}
-.foot{border-top:1px solid var(--line);padding:24px;display:flex;justify-content:center}
+.final{position:relative;overflow:hidden;text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(201,162,75,.14),transparent 60%)}
+.final .wrap{position:relative}
+.final p{color:var(--muted);margin:22px auto 44px;max-width:520px;font-size:18px}
+.foot{border-top:1px solid var(--line);padding:30px 24px;display:flex;justify-content:center}
 .foot small{font-size:12px;color:var(--muted-2)}
 
-.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:70;display:none;align-items:center;gap:12px;background:rgba(21,21,26,.95);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(201,162,75,.4);border-radius:16px;padding:10px 10px 10px 16px;box-shadow:0 14px 40px rgba(0,0,0,.5)}
-.sticky div{flex:1}
-.sticky b{display:block;font-family:'Montserrat',sans-serif;font-weight:800;font-size:13px}
-.sticky span{font-size:12px;color:#ffd9d9;font-variant-numeric:tabular-nums}
-.sticky a{background:linear-gradient(90deg,var(--gold),var(--gold-br));color:var(--on-gold) !important;text-decoration:none !important;font:800 13.5px 'Montserrat',sans-serif;padding:12px 16px;border-radius:10px}
-@media(max-width:560px){.sticky{display:flex}body{padding-bottom:80px}}
-.is-closed .sticky,.is-closed .urgent{display:none !important}
+/* floating apply bar: shows after the video, hides at the final section */
+.float{position:fixed;left:50%;bottom:22px;z-index:70;display:flex;align-items:center;gap:16px;background:rgba(21,21,26,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(201,162,75,.4);border-radius:999px;padding:8px 8px 8px 24px;box-shadow:0 18px 50px rgba(0,0,0,.55);transform:translate(-50%,160%);transition:transform .5s var(--ease)}
+.float.show{transform:translate(-50%,0)}
+.float div{white-space:nowrap}
+.float b{font-family:'Montserrat',sans-serif;font-weight:800;font-size:14px}
+.float span{font-size:13px;color:#ffd9d9;margin-left:8px;font-variant-numeric:tabular-nums}
+.float a{background:linear-gradient(90deg,var(--gold),var(--gold-br));color:var(--on-gold) !important;text-decoration:none !important;font-family:'Montserrat',sans-serif;font-weight:800;font-size:13.5px;padding:13px 22px;border-radius:999px;white-space:nowrap}
+@media(min-width:900px){.float{left:24px;transform:translateY(160%)}.float.show{transform:none}}
+@media(max-width:620px){.float{left:12px;right:12px;bottom:12px;transform:translateY(160%);border-radius:18px;padding:10px 10px 10px 18px}.float.show{transform:none}.float div{flex:1;min-width:0}.float span{display:block;margin:2px 0 0;font-size:12px}}
+.is-closed .float,.is-closed .urgent{display:none !important}
 </style>
 </head>
 <body>
@@ -162,58 +210,70 @@ html{scroll-behavior:smooth}
 <section class="hero"><div class="wrap">
   <span class="pill" data-r>Workshop replay</span>
   <h1 data-r style="--d:1">How to hit your <span class="gold">first £10K month</span> before 31st January</h1>
-  <p data-r style="--d:2">Missed it, or want to watch it again? It's all here. Stay to the end for the offer.</p>
-  <!-- TODO: replace this .video block with the replay video embed -->
-  <div class="video" data-r="zoom" style="--d:3">
-    <img src="https://assets.cdn.filesafe.space/rYR1Dh19KleTpnCmpgdk/media/6a1ec6ebe2e735bbc360e328.jpeg" alt="">
-    <div class="play"></div><b>Workshop replay goes here</b><small>Placeholder until the recording is ready</small>
+  <p data-r style="--d:2">Missed it, or want to watch it again? Stay to the end for the offer.</p>
+  <div class="video" id="video" data-r="zoom" style="--d:3">
+    <!-- TODO: put the replay video embed inside .video-frame (replace the img, play, b and small) -->
+    <div class="video-frame">
+      <button class="dock-x" type="button" aria-label="Close mini player">×</button>
+      <img src="https://assets.cdn.filesafe.space/rYR1Dh19KleTpnCmpgdk/media/6a1ec6ebe2e735bbc360e328.jpeg" alt="">
+      <div class="play"></div><b>Workshop replay goes here</b><small>Placeholder until the recording is ready</small>
+    </div>
   </div>
-  <div class="under" data-r style="--d:4"><a class="btn" href="#offer">See the workshop offer <svg viewBox="0 0 24 24"><path d="M12 20l1.4-1.4-5.6-5.6H20v-2H7.8l5.6-5.6L12 4l-8 8z" transform="rotate(-90 12 12)"/></svg></a></div>
+  <div class="under" data-r style="--d:4"><a class="btn-ghost" href="#offer">See the workshop offer <span>↓</span></a></div>
+</div></section>
+
+<section><div class="wrap sec">
+  <div class="statement">
+    <span class="kicker" data-r>The offer</span>
+    <p data-brighten>Six months with Clint. <em>For the price of three.</em> Only for the next 48 hours.</p>
+  </div>
 </div></section>
 
 <!-- OFFER -->
-<section id="offer"><div class="wrap sec">
-  <div class="offer" id="apply" data-r>
+<section id="offer"><div class="wrap" style="padding-bottom:130px">
+  <div class="offer torch" id="apply" data-torch data-r>
+    <span class="ribbon">48 hours only</span>
     <div class="center">
       <span class="kicker">The workshop offer</span>
       <h2 class="h2">Double the time with Clint. <span class="gold">Same price.</span></h2>
     </div>
 
     <div class="compare">
-      <div class="cmp old" data-r style="--d:1"><small>Normally</small><b>3 months</b><span>for £4,000</span></div>
-      <div class="arrow" data-r style="--d:2">→</div>
-      <div class="cmp new" data-r style="--d:3"><small>For the next 48 hours</small><b class="gold-t">6 months</b><span>for £4,000</span></div>
+      <div class="cmp old"><small>Normally</small><b>3 months</b><span>for £4,000</span></div>
+      <div class="arrow">→</div>
+      <div class="cmp new"><small>For the next 48 hours</small><b class="gold-t">6 months</b><span>for £4,000</span></div>
     </div>
 
-    <div class="price-row" data-r style="--d:4">
+    <div class="price-row">
       <div><b>£667</b><span>a month, not £1,333</span></div>
       <div><b>£4,000</b><span>paid upfront</span></div>
       <div><b>2 × £2,000</b><span>30 days apart</span></div>
     </div>
 
+    <p class="incl-h">What you get</p>
     <ul class="incl">
-      <li data-r><span><b>Clint reviews your chats, sales calls and content</b> personally</span></li>
-      <li data-r style="--d:1"><span><b>2 to 4 group calls a week</b> on content, sales, retention and mindset</span></li>
-      <li data-r style="--d:2"><span><b>1:1 WhatsApp support</b> and Zoom calls</span></li>
-      <li data-r style="--d:3"><span><b>5 live events a year</b> in the UK and abroad</span></li>
-      <li data-r style="--d:4"><span><b>The education platform</b> and business tracker</span></li>
-      <li data-r style="--d:5"><span><b>Instagram optimisation</b> for your profile</span></li>
+      <li><span><b>Clint reviews your chats, calls and content</b> personally</span></li>
+      <li><span><b>2 to 4 group calls a week</b> on sales, content and mindset</span></li>
+      <li><span><b>1:1 WhatsApp support</b> and Zoom calls</span></li>
+      <li><span><b>5 live events a year</b> in the UK and abroad</span></li>
+      <li><span><b>The education platform</b> and business tracker</span></li>
+      <li><span><b>Instagram optimisation</b> for your profile</span></li>
     </ul>
 
-    <div class="cd-big" data-r aria-label="Time left on the offer">
+    <div class="cd-big" aria-label="Time left on the offer">
       <div><b data-cd="d">00</b><small>Days</small></div><div><b data-cd="h">00</b><small>Hours</small></div><div><b data-cd="m">00</b><small>Mins</small></div><div><b data-cd="s">00</b><small>Secs</small></div>
     </div>
     <div class="closed">The 48 hours are up and this offer has now closed. You can still apply for the mentorship at the usual price.</div>
-    <div class="offer-cta" data-r>
+    <div class="offer-cta">
       <!-- TODO: application link -->
-      <a class="btn" href="#apply">Apply now to lock it in <svg viewBox="0 0 24 24"><path d="M12 4l-1.4 1.4 5.6 5.6H4v2h12.2l-5.6 5.6L12 20l8-8z"/></svg></a>
-      <span class="btn-note">Applying takes 2 minutes. No payment until you've spoken to Clint.</span>
+      <a class="btn" href="#apply">Apply now to lock it in <span class="arr"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" stroke="#1a1200" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></span></a>
+      <span class="btn-note">Takes 2 minutes. No payment until you've spoken to Clint.</span>
     </div>
   </div>
 
   <div class="steps">
     <div class="st" data-r><b>1</b><h3>Apply in 2 minutes</h3><p>Do it within the 48 hours and the offer is yours.</p></div>
-    <div class="st" data-r style="--d:1"><b>2</b><h3>Chat with Clint</h3><p>A call between Christmas and New Year to make sure it's right for you.</p></div>
+    <div class="st" data-r style="--d:1"><b>2</b><h3>Chat with Clint</h3><p>A call between Christmas and New Year to check it's right for you.</p></div>
     <div class="st" data-r style="--d:2"><b>3</b><h3>Start in January</h3><p>Go into the January rush with Clint in your corner for 6 months.</p></div>
   </div>
 </div></section>
@@ -221,52 +281,106 @@ html{scroll-behavior:smooth}
 <!-- RESULTS -->
 <section class="panel"><div class="wrap sec">
   <div class="center"><span class="kicker" data-r>Coaches Clint works with</span><h2 class="h2" data-r style="--d:1">This could be <span class="gold">your 2027</span></h2></div>
-  <div class="res-grid">
-    <div class="res" data-r><div class="res-big gold-t">1 → <span data-count="16">0</span></div><span class="res-lbl">online clients in 2 months</span><span class="res-name">Lamaar</span></div>
-    <div class="res" data-r style="--d:1"><div class="res-big gold-t">£<span data-count="15">0</span>k</div><span class="res-lbl">months, after 12 years of trying</span><span class="res-name">Jay</span></div>
-    <div class="res" data-r style="--d:2"><div class="res-big gold-t"><span data-count="14">0</span> yrs</div><span class="res-lbl">in a 9 to 5, now coaching full time</span><span class="res-name">Danny</span></div>
+  <div class="deck">
+    <div class="d-card" style="--i:-1"><div class="res-big gold-t">1 → <span data-count="16">0</span></div><span class="res-lbl">online clients in 2 months</span><span class="res-name">Lamaar</span></div>
+    <div class="d-card" style="--i:0"><div class="res-big gold-t">£<span data-count="15">0</span>k</div><span class="res-lbl">months, after 12 years of trying</span><span class="res-name">Jay</span></div>
+    <div class="d-card" style="--i:1"><div class="res-big gold-t"><span data-count="14">0</span> yrs</div><span class="res-lbl">in a 9 to 5, now coaching full time</span><span class="res-name">Danny</span></div>
   </div>
+  <p class="swipe">Swipe for more →</p>
   <p class="disclaimer">Individual results. Not typical and not a guarantee of earnings.</p>
 </div></section>
 
 <!-- FAQ -->
 <section><div class="wrap sec">
   <div class="center"><span class="kicker" data-r>Questions</span><h2 class="h2" data-r style="--d:1">Before you apply</h2></div>
-  <div class="faq">
-    <details data-r><summary>Do I have to pay now?</summary><p>No. Apply within the 48 hours to lock the offer in, then you'll have a call with Clint. You only pay once you've both agreed it's a fit.</p></details>
-    <details data-r style="--d:1"><summary>When will the call be?</summary><p>Between Christmas and New Year. Pick a time that suits you once you've applied.</p></details>
-    <details data-r style="--d:2"><summary>Can I spread the cost?</summary><p>Yes. Pay £4,000 upfront, or two payments of £2,000, 30 days apart.</p></details>
-    <details data-r style="--d:3"><summary>What happens after the 6 months?</summary><p>You can carry on month to month at £500 a month, or stop. Your call.</p></details>
-    <details data-r style="--d:4"><summary>What if I miss the 48 hours?</summary><p>The mentorship goes back to 3 months for £4,000. This is the only time it's 6.</p></details>
+  <div class="faq" data-r style="--d:2">
+    <details><summary>Do I have to pay now?</summary><p>No. Apply within the 48 hours to lock the offer in, then you'll have a call with Clint. You only pay once you've both agreed it's a fit.</p></details>
+    <details><summary>When will the call be?</summary><p>Between Christmas and New Year. Pick a time that suits you once you've applied.</p></details>
+    <details><summary>Can I spread the cost?</summary><p>Yes. Pay £4,000 upfront, or two payments of £2,000, 30 days apart.</p></details>
+    <details><summary>What happens after the 6 months?</summary><p>You can carry on month to month at £500 a month, or stop. Your call.</p></details>
+    <details><summary>What if I miss the 48 hours?</summary><p>The mentorship goes back to 3 months for £4,000. This is the only time it's 6.</p></details>
   </div>
 </div></section>
 
-<section class="final"><div class="wrap sec">
+<section class="final torch" id="final" data-torch><div class="wrap sec">
   <h2 class="h2" data-r>Your first £10K month <span class="gold">starts here</span></h2>
   <p data-r style="--d:1">6 months with Clint for the price of 3. Only until the timer runs out.</p>
-  <div data-r style="--d:2"><a class="btn" href="#apply">Apply now <svg viewBox="0 0 24 24"><path d="M12 4l-1.4 1.4 5.6 5.6H4v2h12.2l-5.6 5.6L12 20l8-8z"/></svg></a></div>
+  <div data-r style="--d:2"><a class="btn" href="#apply">Apply now <span class="arr"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" stroke="#1a1200" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></span></a></div>
 </div></section>
 
 <footer class="foot"><small>© 2026 Frequency. All rights reserved.</small></footer>
 
-<div class="sticky"><div><b>Offer closes in</b><span data-clock>00:00:00</span></div><a href="#apply">Apply now</a></div>
+<div class="float" id="float"><div><b>Offer closes in</b><span data-clock>00:00:00</span></div><a href="#apply">Apply now</a></div>
 
 <script>
 (function(){
   var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var canHover = window.matchMedia && matchMedia('(hover: hover)').matches;
   document.documentElement.classList.add('js');
+
+  /* fade-ins */
   var items = [].slice.call(document.querySelectorAll('[data-r]'));
   if ('IntersectionObserver' in window && !reduced) {
-    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, {threshold:.12});
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, {threshold:.1});
     items.forEach(function(el){ io.observe(el); });
   } else { items.forEach(function(el){ el.classList.add('in'); }); }
   setTimeout(function(){ items.forEach(function(el){ if(el.getBoundingClientRect().top < innerHeight) el.classList.add('in'); }); }, 1200);
 
+  /* count-ups */
   var counters = [].slice.call(document.querySelectorAll('[data-count]'));
-  function run(el){ var end=+el.getAttribute('data-count'); if(reduced){el.textContent=end;return;} var t0=null; function s(t){ if(!t0)t0=t; var p=Math.min(1,(t-t0)/1400); p=1-Math.pow(1-p,3); el.textContent=Math.round(end*p); if(p<1)requestAnimationFrame(s);} requestAnimationFrame(s); }
+  function run(el){ var end=+el.getAttribute('data-count'); if(reduced){el.textContent=end;return;} var t0=null; function s(t){ if(!t0)t0=t; var p=Math.min(1,(t-t0)/1500); p=1-Math.pow(1-p,3); el.textContent=Math.round(end*p); if(p<1)requestAnimationFrame(s);} requestAnimationFrame(s); }
   if ('IntersectionObserver' in window) { var co = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ run(e.target); co.unobserve(e.target); } }); }, {threshold:.6}); counters.forEach(function(el){ co.observe(el); }); } else counters.forEach(run);
 
-  /* offer deadline. TODO: set to 48 hours after the workshop ends (UK is on GMT in December, so Z = UK time) */
+  /* words light up as you scroll */
+  var bright = document.querySelector('[data-brighten]'), words = [];
+  if (bright) {
+    var html = '';
+    [].slice.call(bright.childNodes).forEach(function(n){
+      var gold = n.nodeType === 1;
+      n.textContent.split(/(\s+)/).forEach(function(w){ html += /^\s+$/.test(w) || !w ? w : '<span class="bw' + (gold ? ' g' : '') + '">' + w + '</span>'; });
+    });
+    bright.innerHTML = html;
+    words = [].slice.call(bright.querySelectorAll('.bw'));
+    if (reduced) words.forEach(function(w){ w.classList.add('lit'); });
+  }
+
+  /* video docks into the corner once you scroll past it (desktop) */
+  var video = document.getElementById('video'), dockClosed = false, fin = document.getElementById('final');
+  var closeBtn = video && video.querySelector('.dock-x');
+  if (closeBtn) closeBtn.addEventListener('click', function(e){ e.stopPropagation(); dockClosed = true; video.classList.remove('docked'); });
+
+  function onScroll(){
+    var vh = innerHeight;
+    if (words.length && !reduced) {
+      var r = bright.getBoundingClientRect();
+      var p = Math.min(1, Math.max(0, (vh * .85 - r.top) / (r.height + vh * .35)));
+      var n = Math.round(p * words.length);
+      words.forEach(function(w, i){ w.classList.toggle('lit', i < n); });
+    }
+    if (video && !dockClosed) {
+      var vb = video.getBoundingClientRect(), fb = fin.getBoundingClientRect();
+      video.classList.toggle('docked', vb.bottom < 80 && fb.top > vh * .6);
+    }
+  }
+  var ticking = false;
+  addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(function(){ onScroll(); ticking = false; }); } }, {passive:true});
+  onScroll();
+
+  /* gold glow follows the mouse */
+  if (canHover && !reduced) [].slice.call(document.querySelectorAll('[data-torch]')).forEach(function(t){
+    t.addEventListener('pointermove', function(e){ var b = t.getBoundingClientRect(); t.style.setProperty('--mx', (e.clientX - b.left) + 'px'); t.style.setProperty('--my', (e.clientY - b.top) + 'px'); t.classList.add('torch-on'); });
+    t.addEventListener('pointerleave', function(){ t.classList.remove('torch-on'); });
+  });
+
+  /* floating apply bar */
+  var fl = document.getElementById('float');
+  if (fl && 'IntersectionObserver' in window) {
+    var pastVid = false, atEnd = false, upd = function(){ fl.classList.toggle('show', pastVid && !atEnd); };
+    new IntersectionObserver(function(es){ pastVid = !es[0].isIntersecting && es[0].boundingClientRect.top < 0; upd(); }).observe(document.querySelector('.under'));
+    new IntersectionObserver(function(es){ atEnd = es[0].isIntersecting; upd(); }, {threshold:.25}).observe(fin);
+  }
+
+  /* offer deadline. TODO: 48 hours after the workshop ends (UK is on GMT in December, so Z = UK time) */
   var deadline = new Date('2026-12-24T22:00:00Z').getTime();
   var pad = function(n){ return (n<10?'0':'')+n; };
   var clocks = document.querySelectorAll('[data-clock]'), big = {};
@@ -274,8 +388,7 @@ html{scroll-behavior:smooth}
   function tick(){
     var diff = Math.max(0, deadline - Date.now());
     if (diff === 0) { document.documentElement.classList.add('is-closed'); return; }
-    var s = Math.floor(diff/1000), d = Math.floor(s/86400), h = Math.floor(s%86400/3600), m = Math.floor(s%3600/60), sec = s%60;
-    var totalH = Math.floor(s/3600);
+    var s = Math.floor(diff/1000), d = Math.floor(s/86400), h = Math.floor(s%86400/3600), m = Math.floor(s%3600/60), sec = s%60, totalH = Math.floor(s/3600);
     clocks.forEach(function(c){ c.textContent = (totalH >= 48 ? d + 'd ' + pad(h) : pad(totalH)) + ':' + pad(m) + ':' + pad(sec); });
     big.d.textContent = pad(d); big.h.textContent = pad(h); big.m.textContent = pad(m); big.s.textContent = pad(sec);
   }

@@ -38,43 +38,39 @@ h1{font-family:'Montserrat',sans-serif;font-weight:900;font-size:62px;line-heigh
 h1 .gold{background:linear-gradient(90deg,var(--gold),var(--gold-br) 50%,var(--gold));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--gold)}
 @media(max-width:700px){h1{font-size:38px}}
 .hero p{font-size:17px;line-height:1.65;color:var(--muted);max-width:620px;margin:20px auto 0}
-.title-card{display:inline-block;margin-top:28px;background:var(--card);border:1px solid rgba(201,162,75,.3);border-radius:14px;padding:16px 22px;max-width:680px}
-.title-card small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted-2);margin-bottom:6px}
-.title-card strong{font-family:'Montserrat',sans-serif;font-weight:800;font-size:18px;line-height:1.35;color:var(--gold-br)}
 
-/* flow */
-.flow{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding-bottom:30px;counter-reset:s}
-@media(max-width:1080px){.flow{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:600px){.flow{grid-template-columns:1fr}}
-.step{position:relative;display:flex;flex-direction:column}
-.step-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.num{width:40px;height:40px;border-radius:11px;background:var(--card-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:'Montserrat',sans-serif;font-weight:800;color:var(--gold-br);flex-shrink:0}
+/* flow: one staggered row on desktop, numbered list on phones (same layout as Jen's) */
+.flow{list-style:none;display:grid;gap:14px;padding-bottom:110px}
+.step{display:grid;grid-template-columns:48px 1fr;gap:14px;position:relative}
+.step::before{content:'';position:absolute;left:23px;top:52px;bottom:-14px;width:0;border-left:1px dashed rgba(201,162,75,.45)}
+.step:last-child::before{display:none}
+.num{width:48px;height:48px;border-radius:13px;background:var(--card-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:'Montserrat',sans-serif;font-weight:800;font-size:18px;color:var(--gold-br)}
 .step.live .num{background:linear-gradient(135deg,var(--gold),var(--gold-br));color:var(--on-gold);border:none}
-.dash{flex:1;border-top:1px dashed rgba(201,162,75,.4)}
-.step:last-child .dash{display:none}
-.card{flex:1;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:border-color .2s,transform .2s}
-a.card:hover{border-color:rgba(201,162,75,.55);transform:translateY(-3px)}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:border-color .2s,transform .2s}
+a.card:hover{border-color:rgba(201,162,75,.55);transform:translateY(-5px)}
 .step.live .card{border-color:rgba(201,162,75,.45);background:linear-gradient(160deg,rgba(201,162,75,.12),var(--card) 55%)}
-.thumb{height:118px;background:var(--panel);border-bottom:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:7px;justify-content:center}
+.thumb{height:112px;background:var(--panel);border-bottom:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:7px;justify-content:center}
 .thumb i{display:block;height:7px;border-radius:4px;background:#2c2c36}
 .thumb i.g{background:linear-gradient(90deg,var(--gold),var(--gold-br))}
 .thumb i.w{background:#4a4a56}
-.thumb .box{height:34px;border-radius:7px;background:#22222a}
+.thumb .box{height:30px;border-radius:7px;background:#22222a}
 .thumb .row{display:flex;gap:7px;align-items:center}
 .thumb .row b{width:9px;height:9px;border-radius:3px;background:var(--gold);flex-shrink:0}
 .thumb .play{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-br));margin:0 auto;position:relative}
 .thumb .play::after{content:'';position:absolute;left:15px;top:11px;border-left:12px solid var(--on-gold);border-top:8px solid transparent;border-bottom:8px solid transparent}
-.body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
-.when{font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:6px}
-.body h2{font-family:'Montserrat',sans-serif;font-weight:800;font-size:19px;line-height:1.25;margin-bottom:8px}
-.body p{font-size:14.5px;line-height:1.6;color:var(--muted);flex:1}
-.go{margin-top:16px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:13.5px;color:var(--gold-br)}
-.soon{margin-top:16px;align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
-
-.note{margin:26px auto 90px;max-width:760px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 24px;text-align:center}
-.note p{font-size:15px;line-height:1.65;color:var(--muted)}
-.note strong{color:var(--text)}
-
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.when{font-size:10.5px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-soft)}
+.body h2{font-family:'Montserrat',sans-serif;font-weight:800;font-size:18px;line-height:1.25}
+.body p{font-size:14px;line-height:1.55;color:var(--muted)}
+.go{margin-top:auto;padding-top:10px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:13.5px;color:var(--gold-br)}
+.soon{margin-top:auto;padding-top:10px;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2)}
+@media(min-width:1000px){
+  .flow{grid-template-columns:repeat(6,1fr);gap:14px}
+  .step{grid-template-columns:1fr;align-content:start}
+  .step::before{left:48px;right:-14px;top:24px;bottom:auto;width:auto;height:0;border-left:0;border-top:1px dashed rgba(201,162,75,.45)}
+  .step:nth-child(even){margin-top:44px}
+  .card{height:100%}
+}
 .foot{border-top:1px solid var(--line);padding:26px 0}
 .foot .container{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
 .foot img{height:26px;display:block}
@@ -97,80 +93,32 @@ a.card:hover{border-color:rgba(201,162,75,.55);transform:translateY(-3px)}
 
 <main>
 <section class="hero"><div class="container">
-  <span class="eyebrow">Live workshop · Tuesday 22 December</span>
+  <span class="eyebrow">First £10K Month workshop · Tuesday 22 December</span>
   <h1>Your workshop funnel, <span class="gold">step by step.</span></h1>
   <p>Hey Clint, here's the whole journey, from the first ad someone sees to the sales calls after the workshop. Click any step that's ready to open the page and have a look around.</p>
-  <div class="title-card"><small>Workshop title</small><strong>How to Hit Your First £10K Month Before 31st January, Even If December Was Dead</strong></div>
 </div></section>
 
 <section><div class="container">
   <ol class="flow">
-
-    <li class="step"><div class="step-head"><span class="num">1</span><span class="dash"></span></div>
-      <div class="card">
-        <div class="thumb"><div class="row"><b style="border-radius:50%"></b><i style="width:45%"></i></div><div class="box"></div><i class="w" style="width:80%"></i><i style="width:55%"></i></div>
-        <div class="body"><span class="when">From around 8 December</span><h2>Meta ads</h2>
-          <p>Ads to online coaches and PTs, running for two weeks up to the workshop. Every ad sends people to the registration page.</p>
-          <span class="soon">Coming next</span></div>
-      </div></li>
-
-    <li class="step"><div class="step-head"><span class="num">2</span><span class="dash"></span></div>
-      <a class="card" href="registration.html">
-        <div class="thumb"><i class="w" style="width:60%;margin:0 auto"></i><i class="g" style="width:75%;height:12px;margin:0 auto"></i><i style="width:50%;margin:0 auto"></i><i class="g" style="width:36%;height:14px;margin:6px auto 0;border-radius:5px"></i></div>
-        <div class="body"><span class="when">From the ads</span><h2>Registration page</h2>
-          <p>They save their free seat with their name, email and phone number.</p>
-          <span class="go">Open the page ↗</span></div>
-      </a></li>
-
-    <li class="step"><div class="step-head"><span class="num">3</span><span class="dash"></span></div>
-      <a class="card" href="thank-you.html">
-        <div class="thumb"><i class="g" style="width:55%;height:12px;margin:0 auto"></i><div class="row"><b></b><i style="flex:1"></i></div><div class="row"><b></b><i style="flex:1"></i></div><div class="row"><b></b><i style="flex:1"></i></div></div>
-        <div class="body"><span class="when">Straight after sign-up</span><h2>Thank-you page</h2>
-          <p>They add the workshop to their calendar, look out for the Zoom link and get a nudge to come live.</p>
-          <span class="go">Open the page ↗</span></div>
-      </a></li>
-
-    <li class="step"><div class="step-head"><span class="num">4</span><span class="dash"></span></div>
-      <div class="card">
-        <div class="thumb"><div class="row"><b></b><i style="flex:1"></i></div><div class="row"><b></b><i style="width:70%"></i></div><div class="row"><b></b><i style="flex:1"></i></div><div class="row"><b></b><i style="width:60%"></i></div></div>
-        <div class="body"><span class="when">Sign-up to 22 December</span><h2>Reminder emails and texts</h2>
-          <p>A welcome email with the Zoom link, then reminders the day before, on the morning and just before you go live, so people actually turn up.</p>
-          <span class="soon">Coming next</span></div>
-      </div></li>
-
-    <li class="step live"><div class="step-head"><span class="num">5</span><span class="dash"></span></div>
-      <div class="card">
-        <div class="thumb"><div class="play"></div><i class="w" style="width:50%;margin:6px auto 0"></i></div>
-        <div class="body"><span class="when">Tuesday 22 December, live on Zoom</span><h2>The workshop</h2>
-          <p>You teach how to make January a first £10k month, then finish with the offer: 6 months of mentorship for £4k instead of 3, for the next 48 hours only.</p></div>
-      </div></li>
-
-    <li class="step"><div class="step-head"><span class="num">6</span><span class="dash"></span></div>
-      <div class="card">
-        <div class="thumb"><div class="row"><b></b><i style="flex:1"></i></div><div class="row"><b></b><i style="width:80%"></i></div><div class="row"><b></b><i style="flex:1"></i></div></div>
-        <div class="body"><span class="when">22 to 24 December</span><h2>Replay and 48-hour emails</h2>
-          <p>The replay goes to everyone who signed up, then the emails push the offer hard until the 48 hours are up on Christmas Eve.</p>
-          <span class="soon">Coming next</span></div>
-      </div></li>
-
-    <li class="step"><div class="step-head"><span class="num">7</span><span class="dash"></span></div>
-      <div class="card">
-        <div class="thumb"><i class="w" style="width:55%"></i><div class="box" style="height:16px"></div><div class="box" style="height:16px"></div><i class="g" style="width:40%;height:12px"></i></div>
-        <div class="body"><span class="when">Within the 48 hours</span><h2>Application</h2>
-          <p>Anyone who wants the offer applies, which locks it in for them, and then books their call.</p>
-          <span class="soon">Coming next</span></div>
-      </div></li>
-
-    <li class="step"><div class="step-head"><span class="num">8</span><span class="dash"></span></div>
-      <div class="card">
-        <div class="thumb"><div class="row" style="justify-content:center;gap:12px"><b style="width:30px;height:30px;border-radius:50%"></b><b style="width:30px;height:30px;border-radius:50%;background:#4a4a56"></b></div><i style="width:60%;margin:4px auto 0"></i></div>
-        <div class="body"><span class="when">Christmas to New Year</span><h2>Sales calls with you</h2>
-          <p>You take the calls between Christmas and New Year. They pay £4k upfront, or two payments of £2k 30 days apart.</p></div>
-      </div></li>
-
+    <li class="step"><span class="num">1</span>
+      <div class="card"><div class="thumb"><div class="row"><b style="border-radius:50%"></b><i style="width:45%"></i></div><div class="box"></div><i class="w" style="width:80%"></i></div>
+        <div class="body"><span class="when">From around 8 December</span><h2>Meta ads</h2><p>Ads to online coaches and PTs. Every ad sends people to the registration page.</p><span class="soon">Coming next</span></div></div></li>
+    <li class="step"><span class="num">2</span>
+      <a class="card" href="registration.html"><div class="thumb"><i class="w" style="width:60%;margin:0 auto"></i><i class="g" style="width:75%;height:12px;margin:0 auto"></i><i style="width:50%;margin:0 auto"></i><i class="g" style="width:36%;height:14px;margin:6px auto 0;border-radius:5px"></i></div>
+        <div class="body"><span class="when">From the ads</span><h2>Registration page</h2><p>They save their free seat with their name, email and phone number.</p><span class="go">Open the page ↗</span></div></a></li>
+    <li class="step"><span class="num">3</span>
+      <a class="card" href="thank-you.html"><div class="thumb"><i class="g" style="width:55%;height:12px;margin:0 auto"></i><div class="row"><b></b><i style="flex:1"></i></div><div class="row"><b></b><i style="flex:1"></i></div><div class="row"><b></b><i style="flex:1"></i></div></div>
+        <div class="body"><span class="when">Straight after sign-up</span><h2>Thank-you page</h2><p>They add it to their calendar and get a nudge to come live.</p><span class="go">Open the page ↗</span></div></a></li>
+    <li class="step"><span class="num">4</span>
+      <div class="card"><div class="thumb"><div class="row"><b></b><i style="flex:1"></i></div><div class="row"><b></b><i style="width:70%"></i></div><div class="row"><b></b><i style="flex:1"></i></div><div class="row"><b></b><i style="width:60%"></i></div></div>
+        <div class="body"><span class="when">Up to 22 December</span><h2>Reminder emails</h2><p>The Zoom link, then reminders so people actually turn up.</p><span class="soon">Coming next</span></div></div></li>
+    <li class="step live"><span class="num">5</span>
+      <div class="card"><div class="thumb"><div class="play"></div><i class="w" style="width:50%;margin:6px auto 0"></i></div>
+        <div class="body"><span class="when">22 December, live on Zoom</span><h2>The workshop</h2><p>You teach, then share the offer: 6 months for £4k, for 48 hours only.</p></div></div></li>
+    <li class="step"><span class="num">6</span>
+      <div class="card"><div class="thumb"><i class="w" style="width:55%"></i><div class="box" style="height:14px"></div><div class="box" style="height:14px"></div><i class="g" style="width:40%;height:12px"></i></div>
+        <div class="body"><span class="when">22 to 24 December</span><h2>Replay, application and calls</h2><p>Replay and 48-hour emails, then they apply and book a call with you.</p><span class="soon">Coming next</span></div></div></li>
   </ol>
-
-  <div class="note"><p><strong>A couple of placeholders:</strong> the start time says 7pm for now, and the sign-up box is empty until we build the form in your GHL. The ad scripts and emails will be added here as soon as they're ready.</p></div>
 </div></section>
 </main>
 

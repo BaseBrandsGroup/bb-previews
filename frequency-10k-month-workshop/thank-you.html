@@ -107,7 +107,7 @@ h1{font-family:'Montserrat',sans-serif;font-weight:900;font-size:56px;line-heigh
 </style>
 </head>
 <body>
-<div style="position:relative;z-index:100;background:#000;border-bottom:1px solid #262630;font:600 13px Inter,sans-serif;color:#8a8a94"><div style="max-width:1180px;margin:0 auto;padding:10px 24px;display:flex;gap:18px;align-items:center;flex-wrap:wrap"><a href="index.html" style="color:#E3C478;text-decoration:none">← Back to the overview</a><span style="margin-left:auto">Preview for Clint · not live yet</span></div></div>
+<style>.bbstrip{position:relative;z-index:300;background:#000;border-bottom:1px solid #262630;font:600 13px Inter,Arial,sans-serif}.bbstrip-in{max-width:1200px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:14px}.bbstrip-tag{display:flex;align-items:center;gap:8px;color:#8a8a94;white-space:nowrap}.bbstrip-tag::before{content:"";width:7px;height:7px;border-radius:50%;background:#E3C478}.bbstrip nav{margin-left:auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}.bbstrip nav::-webkit-scrollbar{display:none}.bbstrip nav a{color:#c4c4cc !important;text-decoration:none !important;white-space:nowrap;display:inline-flex;align-items:center;min-height:42px;padding:0 10px}.bbstrip nav a:hover{color:#fff !important}.bbstrip nav a[aria-current]{color:#E3C478 !important;box-shadow:inset 0 -2px 0 #C9A24B}@media(max-width:760px){.bbstrip-tag{display:none}.bbstrip-in{padding:0 8px}.bbstrip nav{margin-left:0}}</style><div class="bbstrip"><div class="bbstrip-in"><span class="bbstrip-tag">Preview for Clint · not live yet</span><nav aria-label="Preview pages"><a href="index.html">Overview</a><a href="registration.html">Registration</a><a href="thank-you.html" aria-current="page">Thank-you</a><a href="emails.html">Emails</a><a href="replay.html">Replay</a><a href="filming.html">What to film</a></nav></div></div>
 
 <nav class="nav"><div class="nav-inner"><span class="nav-logo"><img src="https://assets.cdn.filesafe.space/rYR1Dh19KleTpnCmpgdk/media/6ad8f8a2fdcb71bb8257eac4.png" alt="Frequency"></span></div></nav>
 
@@ -116,7 +116,7 @@ h1{font-family:'Montserrat',sans-serif;font-weight:900;font-size:56px;line-heigh
   <h1 data-r>You're in!</h1>
   <p class="lead" data-r style="--d:1">Your seat is saved. <b>Two quick things before you go.</b></p>
   <!-- TODO: workshop start time -->
-  <div class="when" data-r style="--d:2"><span>Tue 22 December</span><span>7pm UK</span><span>Live on Zoom</span></div>
+  <div class="when" data-r style="--d:2"><span>Tue 22 December</span><span>8pm UK</span><span>Live on Zoom</span></div>
 </section>
 
 <div class="wrap">
@@ -292,7 +292,7 @@ h1{font-family:'Montserrat',sans-serif;font-weight:900;font-size:56px;line-heigh
   }
 
   /* calendar links. TODO: set the real start and end times (UTC; UK is on GMT in December) */
-  var start = '20261222T190000Z', end = '20261222T203000Z';
+  var start = '20261222T200000Z', end = '20261222T213000Z';
   var title = 'How to Hit Your First £10K Month: live workshop with Clint';
   var details = 'Your Zoom link is in your email from Clint. Bring your numbers: paying clients now, monthly price and your January goal.';
   document.getElementById('gcal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(title) + '&dates=' + start + '/' + end + '&details=' + encodeURIComponent(details) + '&location=Zoom';

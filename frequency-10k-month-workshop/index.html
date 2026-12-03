@@ -39,6 +39,15 @@ h1 .gold{background:linear-gradient(90deg,var(--gold),var(--gold-br) 50%,var(--g
 @media(max-width:700px){h1{font-size:38px}}
 .hero p{font-size:17px;line-height:1.65;color:var(--muted);max-width:620px;margin:20px auto 0}
 
+/* clint to-do */
+.todo{display:flex;align-items:center;gap:18px;margin:0 0 56px;padding:20px 24px;border-radius:18px;background:linear-gradient(90deg,rgba(201,162,75,.18),var(--card));border:1px solid rgba(201,162,75,.5);transition:transform .2s}
+.todo:hover{transform:translateY(-3px)}
+.todo-ic{flex-shrink:0;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--gold),var(--gold-br));color:var(--on-gold);font-size:16px}
+.todo-tx{flex:1}
+.todo-tx b{display:block;font-family:'Montserrat',sans-serif;font-weight:800;font-size:17px}
+.todo-tx span{font-size:14px;color:var(--muted)}
+.todo-go{font-family:'Montserrat',sans-serif;font-weight:800;font-size:14px;color:var(--gold-br);white-space:nowrap}
+@media(max-width:700px){.todo{flex-wrap:wrap}.todo-go{width:100%;padding-left:64px}}
 /* phases */
 .phase{padding:10px 0 70px}
 .phase-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:26px;padding-bottom:18px;border-bottom:1px solid var(--line)}
@@ -107,18 +116,11 @@ a.card:hover{border-color:rgba(201,162,75,.55);transform:translateY(-5px)}
 </style>
 </head>
 <body>
+<style>.bbstrip{position:relative;z-index:300;background:#000;border-bottom:1px solid #262630;font:600 13px Inter,Arial,sans-serif}.bbstrip-in{max-width:1200px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:14px}.bbstrip-tag{display:flex;align-items:center;gap:8px;color:#8a8a94;white-space:nowrap}.bbstrip-tag::before{content:"";width:7px;height:7px;border-radius:50%;background:#E3C478}.bbstrip nav{margin-left:auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}.bbstrip nav::-webkit-scrollbar{display:none}.bbstrip nav a{color:#c4c4cc !important;text-decoration:none !important;white-space:nowrap;display:inline-flex;align-items:center;min-height:42px;padding:0 10px}.bbstrip nav a:hover{color:#fff !important}.bbstrip nav a[aria-current]{color:#E3C478 !important;box-shadow:inset 0 -2px 0 #C9A24B}@media(max-width:760px){.bbstrip-tag{display:none}.bbstrip-in{padding:0 8px}.bbstrip nav{margin-left:0}}</style><div class="bbstrip"><div class="bbstrip-in"><span class="bbstrip-tag">Preview for Clint · not live yet</span><nav aria-label="Preview pages"><a href="index.html" aria-current="page">Overview</a><a href="registration.html">Registration</a><a href="thank-you.html">Thank-you</a><a href="emails.html">Emails</a><a href="replay.html">Replay</a><a href="filming.html">What to film</a></nav></div></div>
 
-<div class="pv"><div class="container"><span class="pv-dot"></span>Preview for Clint · not live yet</div></div>
 
 <nav class="nav"><div class="container">
   <a class="logo" href="index.html"><img src="https://assets.cdn.filesafe.space/rYR1Dh19KleTpnCmpgdk/media/6ad8f8a2fdcb71bb8257eac4.png" alt="Frequency"></a>
-  <div class="nav-links">
-    <a href="index.html" aria-current="page">Overview</a>
-    <a href="registration.html">Registration page</a>
-    <a href="thank-you.html">Thank-you page</a>
-    <a href="emails.html">Emails</a>
-    <a href="replay.html">Replay page</a>
-  </div>
   <a class="btn" href="registration.html">Start the walkthrough ↗</a>
 </div></nav>
 
@@ -127,6 +129,14 @@ a.card:hover{border-color:rgba(201,162,75,.55);transform:translateY(-5px)}
   <span class="eyebrow">First £10K Month workshop · Tuesday 22 December</span>
   <h1>Your workshop funnel, <span class="gold">step by step.</span></h1>
   <p>Hey Clint, here's the whole journey in two halves. The first half gets people into the room. The second half turns them into applications. Click any step to open it.</p>
+</div></section>
+
+<section><div class="container">
+  <a class="todo" href="filming.html">
+    <span class="todo-ic">▶</span>
+    <span class="todo-tx"><b>Clint, your bit: film a short thank-you video and a few ads</b><span>Scripts, ad ideas and the Drive folder to upload to. Please have them in before 16 December.</span></span>
+    <span class="todo-go">See what to film ↗</span>
+  </a>
 </div></section>
 
 <section><div class="container">
@@ -153,7 +163,7 @@ a.card:hover{border-color:rgba(201,162,75,.55);transform:translateY(-5px)}
   </div>
 
   <div class="live">
-    <span class="dot">Tuesday 22 December · 7pm · Zoom</span>
+    <span class="dot">Tuesday 22 December · 8pm · Zoom</span>
     <h2>The workshop</h2>
     <p>You teach for most of it, then share the offer at the end: <b style="color:#fff">6 months of mentorship for £4k instead of 3</b>, open for 48 hours. This is the switch from Part 1 to Part 2.</p>
   </div>
@@ -166,10 +176,10 @@ a.card:hover{border-color:rgba(201,162,75,.55);transform:translateY(-5px)}
     <ol class="flow after-flow">
       <li class="step"><span class="num">5</span>
         <a class="card" href="replay.html"><div class="thumb"><div class="play"></div><i class="r" style="width:40%;margin:4px auto 0"></i><i class="g" style="width:55%;height:12px;margin:0 auto"></i></div>
-          <div class="body"><span class="when">From 9:30pm on 22 December</span><h3>Replay page</h3><p>The recording, then the offer laid out in full with a 48-hour countdown and the apply button.</p><span class="go">Open the page ↗</span></div></a></li>
+          <div class="body"><span class="when">From 10:30pm on 22 December</span><h3>Replay page</h3><p>The recording, then the offer laid out in full with a 48-hour countdown and the apply button.</p><span class="go">Open the page ↗</span></div></a></li>
       <li class="step"><span class="num">6</span>
         <a class="card" href="emails.html#stream-d"><div class="thumb"><div class="row"><b></b><i style="flex:1"></i></div><div class="row"><b></b><i class="r" style="width:50%"></i></div><div class="row"><b></b><i style="flex:1"></i></div></div>
-          <div class="body"><span class="when">22 to 24 December</span><h3>6 replay emails</h3><p>Replay link, what's included, a client story, then the countdown to the 9pm close.</p><span class="go">Read the emails ↗</span></div></a></li>
+          <div class="body"><span class="when">22 to 24 December</span><h3>6 replay emails</h3><p>Replay link, what's included, a client story, then the countdown to the 10pm close.</p><span class="go">Read the emails ↗</span></div></a></li>
       <li class="step"><span class="num">7</span>
         <div class="card"><div class="thumb"><div class="box" style="height:14px"></div><div class="box" style="height:14px"></div><i class="g" style="width:40%;height:12px"></i></div>
           <div class="body"><span class="when">Christmas to New Year</span><h3>Application and calls</h3><p>They apply inside the 48 hours to lock it in, then book a call with you.</p><span class="soon">Your current application form</span></div></div></li>

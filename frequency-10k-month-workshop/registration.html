@@ -14,8 +14,8 @@
   on a blank full-width section (GHL overrides below remove the default padding).
 
   BEFORE GOING LIVE, search this file for "TODO":
-  1. Workshop start time (3 places + the countdown time in the script at the bottom)
-  2. GHL form iframe src inside the pop-up (#reg-modal)
+  1. Workshop start time (chips, info bar, final CTA, ticker + the countdown time in the script)
+  2. GHL form iframe inside the pop-up (#reg-modal)
   3. Host photo: upload assets/speaking-event.jpg to GHL Media and swap in its URL
 -->
 <style>
@@ -24,6 +24,7 @@
   --bg:#0a0a0b;--panel:#0f0f11;--card:#15151a;--card-2:#1a1a20;--line:#262630;
   --gold:#C9A24B;--gold-soft:#D5B26A;--gold-br:#E3C478;--on-gold:#1a1200;
   --text:#ffffff;--muted:#c4c4cc;--muted-2:#8a8a94;
+  --ease:cubic-bezier(.2,.7,.2,1);
 }
 html,body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;margin:0;padding:0;width:100%;overflow-x:hidden;line-height:1.5}
 html{scroll-behavior:smooth}
@@ -33,22 +34,31 @@ html{scroll-behavior:smooth}
 .nav-logo img,.foot-logo img{width:auto !important}
 
 .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-.section{padding:88px 0}
-.wrap.section{padding:88px 24px}
-@media(max-width:600px){.section{padding:64px 0}.wrap.section{padding:64px 20px}}
+.sec{padding:96px 0}
+@media(max-width:600px){.wrap{padding:0 20px}.sec{padding:68px 0}}
 .kicker{display:block;font-weight:700;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:14px}
 .center{text-align:center}
-.h2{font-family:'Montserrat',sans-serif;font-weight:800;font-size:44px;letter-spacing:-.02em;line-height:1.08;color:var(--text)}
-.h2 .gold{color:var(--gold)}
-@media(max-width:600px){.h2{font-size:31px}}
-.sub{font-size:16.5px;line-height:1.65;color:var(--muted);max-width:560px}
-.center .sub{margin:16px auto 0}
+.h2{font-family:'Montserrat',sans-serif;font-weight:900;font-size:48px;letter-spacing:-.02em;line-height:1.04;color:var(--text);text-wrap:balance}
+.h2 .gold,.gold-t{background:linear-gradient(90deg,var(--gold),var(--gold-br) 50%,var(--gold));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--gold)}
+@media(max-width:600px){.h2{font-size:32px}}
+
+/* reveal animations (content stays visible if JS doesn't run) */
+.js [data-r]{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--d,0) * 90ms)}
+.js [data-r="left"]{transform:translateX(-30px)}
+.js [data-r="right"]{transform:translateX(30px)}
+.js [data-r="zoom"]{transform:scale(.94)}
+.js [data-r].in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js [data-r]{opacity:1;transform:none;transition:none}}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(90deg,var(--gold),var(--gold-br)) !important;color:var(--on-gold) !important;font-family:'Montserrat',sans-serif !important;font-weight:800 !important;font-size:15px !important;letter-spacing:.02em;text-decoration:none !important;text-align:center;padding:18px 40px;border:none;border-radius:10px;cursor:pointer;transition:transform .18s,box-shadow .25s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(201,162,75,.35)}
-.btn svg{width:17px;height:17px;fill:var(--on-gold)}
-@media(max-width:480px){.btn{width:100%;padding:18px 20px}}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(90deg,var(--gold),var(--gold-br)) !important;color:var(--on-gold) !important;font-family:'Montserrat',sans-serif !important;font-weight:800 !important;font-size:16px !important;letter-spacing:.02em;text-decoration:none !important;text-align:center;padding:19px 42px;border:none;border-radius:12px;cursor:pointer;transition:transform .2s,box-shadow .25s;box-shadow:0 10px 30px rgba(201,162,75,.25)}
+.btn::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 3.6s infinite}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(201,162,75,.4)}
+.btn svg{width:18px;height:18px;fill:var(--on-gold);transition:transform .2s}
+.btn:hover svg{transform:translateX(4px)}
+@media(max-width:480px){.btn{width:100%;padding:19px 20px}}
+@media(prefers-reduced-motion:reduce){.btn::after{animation:none}}
 
 /* nav */
 .nav{position:sticky;top:0;z-index:60;background:rgba(10,10,11,.84);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid rgba(201,162,75,.12);padding:14px 24px}
@@ -57,130 +67,164 @@ html{scroll-behavior:smooth}
 .nav-meta{display:flex;align-items:center;gap:22px}
 .nav-date{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2)}
 @media(max-width:720px){.nav-date{display:none}}
-.nav-cta{background:linear-gradient(90deg,var(--gold),var(--gold-br)) !important;color:var(--on-gold) !important;font-family:'Montserrat',sans-serif !important;font-weight:700 !important;font-size:12px !important;letter-spacing:.03em;text-decoration:none !important;padding:11px 20px;border-radius:8px;white-space:nowrap}
+.nav-cta{background:linear-gradient(90deg,var(--gold),var(--gold-br)) !important;color:var(--on-gold) !important;font-family:'Montserrat',sans-serif !important;font-weight:800 !important;font-size:12px !important;text-decoration:none !important;padding:11px 20px;border-radius:8px;white-space:nowrap}
 
-/* hero: split layout, text left, Clint right */
-.hero{position:relative;overflow:hidden;padding:72px 24px 80px;background:radial-gradient(ellipse at 78% 30%,rgba(201,162,75,.16) 0%,transparent 55%),var(--bg)}
-.hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 75%);pointer-events:none}
+/* hero */
+.hero{position:relative;overflow:hidden;padding:76px 24px 84px;background:radial-gradient(ellipse at 78% 30%,rgba(201,162,75,.18) 0%,transparent 55%),var(--bg)}
+.hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 75%);pointer-events:none;animation:gridmove 18s linear infinite}
+@keyframes gridmove{to{background-position:56px 56px}}
+.glow{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,75,.22),transparent 65%);right:-120px;top:-80px;filter:blur(10px);animation:float 9s ease-in-out infinite;pointer-events:none}
+@keyframes float{50%{transform:translate(-40px,30px)}}
 .hero-inner{position:relative;max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
 @media(max-width:920px){.hero-inner{grid-template-columns:1fr;gap:40px;text-align:center}}
-.hero-eyebrow{display:inline-flex;align-items:center;gap:12px;font-weight:700;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:24px}
-.hero-eyebrow::before{content:'';width:8px;height:8px;border-radius:50%;background:#e5484d;box-shadow:0 0 0 4px rgba(229,72,77,.18);animation:pulse 1.8s infinite}
-@media(max-width:560px){.hero-eyebrow{letter-spacing:.16em;font-size:10.5px;line-height:1.6}.hero-eyebrow::before{display:none}}
-@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(229,72,77,0)}}
-.hero-h1-top{display:block;font-family:'Montserrat',sans-serif;font-weight:700;font-size:38px;line-height:1;letter-spacing:.02em;text-transform:uppercase;color:var(--text);margin-bottom:8px}
-.hero-h1{display:block;font-family:'Montserrat',sans-serif;font-weight:900;font-size:92px;line-height:.92;letter-spacing:-.02em;text-transform:uppercase;margin-bottom:24px;background:linear-gradient(90deg,var(--gold),var(--gold-br) 50%,var(--gold));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--gold)}
-@media(max-width:1100px){.hero-h1{font-size:76px}}
-@media(max-width:560px){.hero-h1-top{font-size:24px}.hero-h1{font-size:48px}}
-.hero-tag{font-family:'Montserrat',sans-serif;font-weight:600;font-size:20px;line-height:1.4;color:var(--text);margin-bottom:16px;max-width:560px}
-@media(max-width:920px){.hero-tag{margin-left:auto;margin-right:auto}}
-@media(max-width:560px){.hero-tag{font-size:16.5px}}
-.hero-sub{font-size:16.5px;line-height:1.65;color:var(--muted);max-width:520px;margin-bottom:28px}
+.live-pill{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-br);background:rgba(201,162,75,.1);border:1px solid rgba(201,162,75,.3);padding:8px 14px;border-radius:999px;margin-bottom:24px}
+.live-pill i{width:8px;height:8px;border-radius:50%;background:#e5484d;box-shadow:0 0 0 0 rgba(229,72,77,.6);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(229,72,77,0)}100%{box-shadow:0 0 0 0 rgba(229,72,77,0)}}
+.h1-top{display:block;font-family:'Montserrat',sans-serif;font-weight:700;font-size:36px;line-height:1;letter-spacing:.02em;text-transform:uppercase;margin-bottom:8px}
+.h1{display:block;font-family:'Montserrat',sans-serif;font-weight:900;font-size:96px;line-height:.9;letter-spacing:-.025em;text-transform:uppercase;margin-bottom:22px;background:linear-gradient(90deg,var(--gold),var(--gold-br) 30%,#fff3cf 50%,var(--gold-br) 70%,var(--gold));background-size:200% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--gold);animation:sheen 6s linear infinite}
+@keyframes sheen{to{background-position:200% center}}
+@media(max-width:1100px){.h1{font-size:78px}}
+@media(max-width:560px){.h1-top{font-size:23px}.h1{font-size:50px}}
+.hero-tag{font-family:'Montserrat',sans-serif;font-weight:700;font-size:22px;line-height:1.35;margin-bottom:14px}
+.hero-tag s{text-decoration:none;color:var(--muted-2)}
+@media(max-width:560px){.hero-tag{font-size:18px}}
+.hero-sub{font-size:17px;line-height:1.6;color:var(--muted);max-width:470px;margin-bottom:26px}
 @media(max-width:920px){.hero-sub{margin-left:auto;margin-right:auto}}
-.hero-info{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
-@media(max-width:920px){.hero-info{justify-content:center}}
-.chip{display:flex;align-items:center;gap:9px;background:rgba(21,21,26,.7);border:1px solid rgba(201,162,75,.22);padding:10px 16px;border-radius:999px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+@media(max-width:920px){.chips{justify-content:center}}
+.chip{display:flex;align-items:center;gap:9px;background:rgba(21,21,26,.75);border:1px solid rgba(201,162,75,.22);padding:10px 16px;border-radius:999px}
 .chip svg{width:16px;height:16px;fill:var(--gold);flex-shrink:0}
-.chip span{font-weight:600;font-size:13.5px;color:var(--text)}
-.hero-note{display:block;margin-top:16px;font-size:12.5px;font-weight:600;letter-spacing:.04em;color:var(--muted-2)}
-.hero-note b{color:var(--gold-soft)}
-
-.hero-photo{position:relative;border-radius:18px;overflow:hidden;border:1px solid rgba(201,162,75,.25);aspect-ratio:4/5;max-width:440px;width:100%;justify-self:end;box-shadow:0 30px 80px rgba(0,0,0,.6)}
-@media(max-width:920px){.hero-photo{justify-self:center;max-width:360px}}
-.hero-photo img{width:100%;height:100%;object-fit:cover;display:block}
-.hero-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,10,11,.92) 100%)}
-.hero-photo-cap{position:absolute;left:20px;right:20px;bottom:18px;z-index:2;text-align:left}
-.hero-photo-cap strong{display:block;font-family:'Montserrat',sans-serif;font-weight:800;font-size:19px}
-.hero-photo-cap span{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft)}
-
-/* countdown */
-.countdown{display:flex;gap:10px;margin-bottom:30px}
+.chip span{font-weight:600;font-size:13.5px}
+.countdown{display:flex;gap:10px;margin-bottom:28px}
 @media(max-width:920px){.countdown{justify-content:center}}
-.cd{background:var(--card);border:1px solid var(--line);border-radius:12px;min-width:74px;padding:12px 8px 10px;text-align:center}
-.cd b{display:block;font-family:'Montserrat',sans-serif;font-weight:800;font-size:28px;line-height:1;color:var(--gold-br)}
+.cd{background:var(--card);border:1px solid var(--line);border-radius:12px;min-width:76px;padding:12px 8px 10px;text-align:center}
+.cd b{display:block;font-family:'Montserrat',sans-serif;font-weight:800;font-size:30px;line-height:1;color:var(--gold-br);font-variant-numeric:tabular-nums}
 .cd small{display:block;margin-top:6px;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-2)}
 @media(max-width:400px){.cd{min-width:0;flex:1}.cd b{font-size:24px}}
+.note{display:block;margin-top:14px;font-size:12.5px;font-weight:600;color:var(--muted-2)}
+.note b{color:var(--gold-soft)}
+.hero-photo{position:relative;border-radius:20px;overflow:hidden;border:1px solid rgba(201,162,75,.28);aspect-ratio:4/5;max-width:440px;width:100%;justify-self:end;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+@media(max-width:920px){.hero-photo{justify-self:center;max-width:360px}}
+.hero-photo img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.04);animation:kb 14s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.12) translate(-1%,-1%)}}
+.hero-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,10,11,.92) 100%)}
+.photo-cap{position:absolute;left:20px;right:20px;bottom:18px;z-index:2;text-align:left}
+.photo-cap strong{display:block;font-family:'Montserrat',sans-serif;font-weight:800;font-size:19px}
+.photo-cap span{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft)}
+.badge-float{position:absolute;z-index:3;top:18px;right:18px;background:rgba(10,10,11,.8);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(201,162,75,.35);border-radius:12px;padding:10px 14px;text-align:left;animation:bob 4s ease-in-out infinite}
+.badge-float b{display:block;font-family:'Montserrat',sans-serif;font-weight:900;font-size:22px;line-height:1;color:var(--gold-br)}
+.badge-float span{font-size:11px;font-weight:600;color:var(--muted)}
+@keyframes bob{50%{transform:translateY(-6px)}}
+
+/* ticker */
+.ticker{overflow:hidden;background:linear-gradient(90deg,var(--gold),var(--gold-br));color:var(--on-gold);padding:14px 0;border-top:1px solid rgba(0,0,0,.2);border-bottom:1px solid rgba(0,0,0,.2)}
+.ticker-track{display:flex;width:max-content;animation:tick 32s linear infinite}
+.ticker span{font-family:'Montserrat',sans-serif;font-weight:900;font-size:15px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;padding:0 22px}
+.ticker span::after{content:'✦';margin-left:44px;opacity:.6}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ticker-track{animation:none}}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:760px){.stats{grid-template-columns:1fr}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px 26px;text-align:center}
+.stat b{display:block;font-family:'Montserrat',sans-serif;font-weight:900;font-size:54px;line-height:1;letter-spacing:-.02em}
+.stat span{display:block;margin-top:10px;font-size:14.5px;color:var(--muted)}
 
 /* why now */
 .why{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-@media(max-width:880px){.why-grid{grid-template-columns:1fr;gap:36px}}
-.why p{font-size:16.5px;line-height:1.7;color:var(--muted);margin-top:18px}
+@media(max-width:880px){.why-grid{grid-template-columns:1fr;gap:34px}}
+.why p{font-size:18px;line-height:1.6;color:var(--muted);margin-top:18px}
 .why p strong{color:var(--text)}
-.timeline{display:flex;flex-direction:column;gap:12px}
-.tl{display:flex;gap:18px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
-.tl.hot{border-color:rgba(201,162,75,.45);background:linear-gradient(135deg,rgba(201,162,75,.12),var(--card) 60%)}
-.tl-when{flex-shrink:0;width:92px;font-family:'Montserrat',sans-serif;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
-.tl h3{font-family:'Montserrat',sans-serif;font-weight:700;font-size:16px;margin-bottom:4px}
-.tl p{font-size:14.5px;line-height:1.55;color:var(--muted-2);margin:0}
+.tl{display:flex;flex-direction:column;gap:12px;position:relative}
+.tl-i{display:flex;gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.tl-i.hot{border-color:rgba(201,162,75,.5);background:linear-gradient(135deg,rgba(201,162,75,.14),var(--card) 60%)}
+.tl-when{flex-shrink:0;width:96px;font-family:'Montserrat',sans-serif;font-weight:900;font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--gold)}
+.tl-i h3{font-family:'Montserrat',sans-serif;font-weight:800;font-size:17px}
+.tl-i p{font-size:14.5px;color:var(--muted-2);margin:2px 0 0}
+@media(max-width:420px){.tl-when{width:74px;font-size:12px}}
 
 /* learn */
-.ben-grid{display:flex;flex-wrap:wrap;gap:16px;margin-top:50px}
-.ben{flex:1 1 440px;display:flex;align-items:center;gap:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 26px;transition:border-color .2s}
-.ben:hover{border-color:rgba(201,162,75,.4)}
-.ben-num{font-family:'Montserrat',sans-serif;font-weight:800;font-size:15px;color:var(--gold);flex-shrink:0;width:38px;height:38px;border-radius:10px;background:rgba(201,162,75,.1);display:flex;align-items:center;justify-content:center}
-.ben h3{font-family:'Montserrat',sans-serif;font-weight:700;font-size:16.5px;line-height:1.35;color:var(--text)}
-.ben p{font-size:14.5px;line-height:1.55;color:var(--muted-2);margin-top:4px}
+.learn{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:48px}
+.l-card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px 26px 26px;overflow:hidden;transition:border-color .25s,transform .25s}
+.l-card:hover{border-color:rgba(201,162,75,.5);transform:translateY(-4px)}
+.l-num{position:absolute;right:16px;top:6px;font-family:'Montserrat',sans-serif;font-weight:900;font-size:76px;line-height:1;color:rgba(201,162,75,.09)}
+.l-card h3{position:relative;font-family:'Montserrat',sans-serif;font-weight:800;font-size:20px;line-height:1.25;margin-bottom:8px}
+.l-card p{position:relative;font-size:15px;line-height:1.55;color:var(--muted-2)}
+.l-ico{width:42px;height:42px;border-radius:12px;background:rgba(201,162,75,.12);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.l-ico svg{width:20px;height:20px;fill:var(--gold-br)}
 
 /* info bar */
-.info-bar{background:var(--card);border:1px solid var(--line);border-radius:16px;display:grid;grid-template-columns:repeat(4,1fr);margin-top:56px}
+.info-bar{background:var(--card);border:1px solid var(--line);border-radius:18px;display:grid;grid-template-columns:repeat(4,1fr);margin-top:40px}
 @media(max-width:820px){.info-bar{grid-template-columns:1fr 1fr}}
-.info{display:flex;align-items:center;gap:14px;padding:22px 24px;border-right:1px solid var(--line)}
+.info{padding:22px 24px;border-right:1px solid var(--line)}
 .info:last-child{border-right:none}
 @media(max-width:820px){.info:nth-child(2){border-right:none}.info:nth-child(-n+2){border-bottom:1px solid var(--line)}}
-@media(max-width:420px){.info{padding:18px 16px;gap:10px}}
-.info-ico{width:38px;height:38px;border-radius:10px;background:rgba(201,162,75,.1);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.info-ico svg{width:18px;height:18px;fill:var(--gold)}
+@media(max-width:420px){.info{padding:16px}}
 .info small{display:block;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-2)}
-.info strong{display:block;font-family:'Montserrat',sans-serif;font-weight:700;font-size:14px;color:var(--text)}
+.info strong{display:block;margin-top:4px;font-family:'Montserrat',sans-serif;font-weight:800;font-size:16px}
 
 /* for you */
-.foryou-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
-@media(max-width:880px){.foryou-grid{grid-template-columns:1fr;gap:36px}}
-.fy-photo{border-radius:16px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/5;position:relative}
+.fy-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+@media(max-width:880px){.fy-grid{grid-template-columns:1fr;gap:34px}}
+.fy-photo{border-radius:18px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/5}
 .fy-photo img{width:100%;height:100%;object-fit:cover;display:block}
-.fy-list{list-style:none;margin:28px 0 32px;display:flex;flex-direction:column;gap:14px}
-.fy-list li{display:flex;gap:14px;align-items:flex-start;font-size:16px;line-height:1.55;color:var(--muted)}
-.fy-list li::before{content:'';flex-shrink:0;margin-top:3px;width:20px;height:20px;border-radius:50%;background:rgba(201,162,75,.15) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23C9A24B' d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E") center/13px no-repeat}
+@media(max-width:880px){.fy-photo{aspect-ratio:4/3}}
+.ticks{list-style:none;margin:26px 0 30px;display:flex;flex-direction:column;gap:12px}
+.ticks li{display:flex;gap:14px;align-items:center;font-size:17px;font-weight:600;line-height:1.4;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.ticks li::before{content:'';flex-shrink:0;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-br)) center/14px no-repeat;-webkit-mask:none}
+.ticks li::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%231a1200' d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E") center/14px no-repeat,linear-gradient(135deg,#C9A24B,#E3C478)}
+
+/* results */
+.res-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:46px}
+@media(max-width:880px){.res-grid{grid-template-columns:1fr}}
+.res{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px 26px;text-align:center}
+.res-big{font-family:'Montserrat',sans-serif;font-weight:900;font-size:50px;line-height:1;letter-spacing:-.02em}
+.res-lbl{display:block;margin-top:8px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:15px}
+.res p{font-size:14.5px;line-height:1.55;color:var(--muted-2);margin-top:10px}
+.res-name{display:inline-block;margin-top:16px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-soft);border:1px solid rgba(201,162,75,.3);border-radius:999px;padding:5px 12px}
+.disclaimer{text-align:center;font-size:12px;color:var(--muted-2);margin-top:20px}
 
 /* host */
 .host{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .host-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
-@media(max-width:880px){.host-grid{grid-template-columns:1fr;gap:36px}}
-.host p{font-size:16px;line-height:1.7;color:var(--muted);margin-top:16px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:28px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
-.stat b{display:block;font-family:'Montserrat',sans-serif;font-weight:800;font-size:20px;color:var(--gold)}
-.stat span{font-size:12px;color:var(--muted-2)}
-@media(max-width:420px){.stat{padding:12px}.stat b{font-size:16px}}
-.host-photo{border-radius:16px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/5}
+@media(max-width:880px){.host-grid{grid-template-columns:1fr;gap:34px}}
+.host p{font-size:17px;line-height:1.65;color:var(--muted);margin-top:16px}
+.host-photo{border-radius:18px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/5}
 .host-photo img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:880px){.host-photo{aspect-ratio:4/3}}
+.journey{display:flex;align-items:center;gap:12px;margin-top:26px;flex-wrap:wrap}
+.journey div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.journey b{display:block;font-family:'Montserrat',sans-serif;font-weight:900;font-size:20px;color:var(--gold-br)}
+.journey span{font-size:12px;color:var(--muted-2)}
+.journey i{font-style:normal;color:var(--gold);font-weight:900}
 
-/* results */
-.res-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
-@media(max-width:880px){.res-grid{grid-template-columns:1fr}}
-.res{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px}
-.res-big{font-family:'Montserrat',sans-serif;font-weight:900;font-size:30px;line-height:1.1;background:linear-gradient(90deg,var(--gold),var(--gold-br));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--gold)}
-.res p{font-size:15px;line-height:1.6;color:var(--muted);margin-top:10px}
-.res-name{display:block;margin-top:16px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-2)}
-.disclaimer{text-align:center;font-size:12px;color:var(--muted-2);margin-top:20px}
+/* final */
+.final{text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(201,162,75,.16),transparent 60%)}
+.final .h2{font-size:60px}
+@media(max-width:600px){.final .h2{font-size:36px}}
+.final-meta{font-weight:600;color:var(--muted);margin:18px 0 30px}
 
-/* final cta */
-.final{text-align:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,rgba(201,162,75,.14),transparent 60%)}
-.final .h2{font-size:52px}
-@media(max-width:600px){.final .h2{font-size:34px}}
-.final-meta{font-weight:600;color:var(--muted);margin:18px 0 32px}
-
-/* footer */
 .foot{border-top:1px solid var(--line);padding:28px 24px}
 .foot-inner{max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .foot-logo img{height:30px !important;display:block}
 .foot small{font-size:12px;color:var(--muted-2)}
 
+/* sticky bar (phones) */
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:70;display:none;align-items:center;gap:12px;background:rgba(21,21,26,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(201,162,75,.35);border-radius:16px;padding:10px 10px 10px 16px;box-shadow:0 14px 40px rgba(0,0,0,.5);transform:translateY(140%);transition:transform .45s var(--ease)}
+.sticky.show{transform:none}
+.sticky div{flex:1;min-width:0}
+.sticky b{display:block;font-family:'Montserrat',sans-serif;font-weight:800;font-size:13.5px}
+.sticky span{font-size:12px;color:var(--muted-2)}
+.sticky a{flex-shrink:0;background:linear-gradient(90deg,var(--gold),var(--gold-br));color:var(--on-gold) !important;text-decoration:none !important;font-family:'Montserrat',sans-serif;font-weight:800;font-size:13.5px;padding:12px 16px;border-radius:10px}
+@media(max-width:760px){.sticky{display:flex}}
+
 /* modal (same :target pop-up as Clint's event page) */
 .modal-overlay{display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.88);align-items:center;justify-content:center;padding:20px}
 .modal-overlay:target{display:flex}
-.modal-box{background:#141418;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:14px;width:100%;max-width:520px;overflow:hidden}
+.modal-box{background:#141418;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:14px;width:100%;max-width:520px;overflow:hidden;animation:pop .35s var(--ease)}
+@keyframes pop{from{opacity:0;transform:scale(.95) translateY(10px)}}
 .modal-header{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid var(--line)}
 .modal-title{font-family:'Montserrat',sans-serif;font-weight:800;font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--gold)}
 .modal-close{font-size:26px;line-height:1;color:var(--muted-2) !important;text-decoration:none !important;padding:0 4px}
@@ -192,7 +236,6 @@ html{scroll-behavior:smooth}
 <body>
 <div style="position:relative;z-index:100;background:#000;border-bottom:1px solid #262630;font:600 13px Inter,sans-serif;color:#8a8a94"><div style="max-width:1180px;margin:0 auto;padding:10px 24px;display:flex;gap:18px;align-items:center;flex-wrap:wrap"><a href="index.html" style="color:#E3C478;text-decoration:none">← Back to the overview</a><span style="margin-left:auto">Preview for Clint · not live yet</span></div></div>
 
-<!-- NAV -->
 <nav class="nav">
   <div class="nav-inner">
     <a class="nav-logo" href="#"><img src="https://assets.cdn.filesafe.space/rYR1Dh19KleTpnCmpgdk/media/6ad8f8a2fdcb71bb8257eac4.png" alt="Frequency"></a>
@@ -205,163 +248,157 @@ html{scroll-behavior:smooth}
 
 <!-- HERO -->
 <section class="hero">
+  <div class="glow"></div>
   <div class="hero-inner">
     <div>
-      <span class="hero-eyebrow">Free live workshop for online fitness coaches</span>
-      <span class="hero-h1-top">How to hit your</span>
-      <span class="hero-h1">First £10K Month</span>
-      <p class="hero-tag">Before 31st January, even if December was dead.</p>
-      <p class="hero-sub">January is when more people go looking for a coach than any other time of year. Join Clint live and he'll show you how to turn that rush into your first £10k month.</p>
+      <span class="live-pill" data-r><i></i>Free live workshop for online coaches</span>
+      <span class="h1-top" data-r style="--d:1">How to hit your</span>
+      <span class="h1" data-r style="--d:2">First £10K Month</span>
+      <p class="hero-tag" data-r style="--d:3">Before 31st January. Even if December was dead.</p>
+      <p class="hero-sub" data-r style="--d:4">One evening with Clint. A clear plan for the busiest month of the year.</p>
 
-      <div class="hero-info">
-        <div class="chip"><svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5C3.9 4 3 4.9 3 6v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/></svg><span>Tuesday 22 December</span></div>
+      <div class="chips" data-r style="--d:5">
+        <div class="chip"><svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5C3.9 4 3 4.9 3 6v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/></svg><span>Tue 22 December</span></div>
         <!-- TODO: workshop start time -->
-        <div class="chip"><svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg><span>7pm UK time</span></div>
+        <div class="chip"><svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg><span>7pm UK</span></div>
         <div class="chip"><svg viewBox="0 0 24 24"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg><span>Live on Zoom</span></div>
       </div>
 
-      <div class="countdown" id="countdown" aria-label="Time until the workshop">
+      <div class="countdown" id="countdown" data-r style="--d:6" aria-label="Time until the workshop">
         <div class="cd"><b data-cd="d">00</b><small>Days</small></div>
         <div class="cd"><b data-cd="h">00</b><small>Hours</small></div>
         <div class="cd"><b data-cd="m">00</b><small>Mins</small></div>
         <div class="cd"><b data-cd="s">00</b><small>Secs</small></div>
       </div>
 
-      <a class="btn" href="#reg-modal">Save My Free Seat <svg viewBox="0 0 24 24"><path d="M12 4l-1.4 1.4 5.6 5.6H4v2h12.2l-5.6 5.6L12 20l8-8z"/></svg></a>
-      <span class="hero-note"><b>Free to attend</b> · Live with Clinton Lewis · For online coaches and PTs</span>
+      <div data-r style="--d:7">
+        <a class="btn" id="hero-cta" href="#reg-modal">Save My Free Seat <svg viewBox="0 0 24 24"><path d="M12 4l-1.4 1.4 5.6 5.6H4v2h12.2l-5.6 5.6L12 20l8-8z"/></svg></a>
+        <span class="note"><b>100% free</b> · Takes 20 seconds to sign up</span>
+      </div>
     </div>
 
-    <div class="hero-photo">
+    <div class="hero-photo" data-r="zoom" style="--d:3">
       <img src="https://assets.cdn.filesafe.space/rYR1Dh19KleTpnCmpgdk/media/6a1ec6ebe2e735bbc360e328.jpeg" alt="Clinton Lewis">
-      <div class="hero-photo-cap"><strong>Clinton Lewis</strong><span>Head Mentor · Frequency</span></div>
+      <div class="badge-float"><b>1,000+</b><span>clients coached</span></div>
+      <div class="photo-cap"><strong>Clinton Lewis</strong><span>Head Mentor · Frequency</span></div>
     </div>
   </div>
 </section>
+
+<!-- TICKER (TODO: start time) -->
+<div class="ticker" aria-hidden="true"><div class="ticker-track">
+  <span>Free live workshop</span><span>Tuesday 22 December</span><span>7pm UK</span><span>Your first £10K month</span><span>Before 31st January</span>
+  <span>Free live workshop</span><span>Tuesday 22 December</span><span>7pm UK</span><span>Your first £10K month</span><span>Before 31st January</span>
+</div></div>
+
+<!-- STATS -->
+<section><div class="wrap sec" style="padding-bottom:0">
+  <div class="stats">
+    <div class="stat" data-r style="--d:0"><b class="gold-t">£<span data-count="10">0</span></b><span>What Clint charged for his first plans</span></div>
+    <div class="stat" data-r style="--d:1"><b class="gold-t"><span data-count="1000" data-sep>0</span>+</b><span>Clients coached since</span></div>
+    <div class="stat" data-r style="--d:2"><b class="gold-t"><span data-count="7">0</span> yrs</b><span>Building online coaching businesses</span></div>
+  </div>
+</div></section>
 
 <!-- WHY NOW -->
-<section class="why">
-  <div class="wrap section">
-    <div class="why-grid">
-      <div>
-        <span class="kicker">Why this matters now</span>
-        <h2 class="h2">January is the <span class="gold">busiest month</span> of the year for coaches</h2>
-        <p>Every new year, people decide this is the year they get help with their training. They start searching, scrolling and messaging coaches, and they're ready to pay.</p>
-        <p>The coaches who do well in January are the ones who got ready in December. <strong>Their content is warming people up, their offer is clear and their diary has space for calls</strong> before the rush even starts.</p>
-        <p>This workshop is about getting you ready in time, so January becomes the month you finally hit £10k.</p>
-      </div>
-      <div class="timeline">
-        <div class="tl hot">
-          <div class="tl-when">22 Dec</div>
-          <div><h3>The workshop</h3><p>Clint walks you through what to set up before New Year.</p></div>
-        </div>
-        <div class="tl">
-          <div class="tl-when">Christmas</div>
-          <div><h3>You get ready</h3><p>Your content, offer and sales process are ready while everyone else switches off.</p></div>
-        </div>
-        <div class="tl">
-          <div class="tl-when">January</div>
-          <div><h3>The rush</h3><p>People come looking for a coach and you're ready to sign them.</p></div>
-        </div>
-      </div>
+<section><div class="wrap sec">
+  <div class="why-grid">
+    <div>
+      <span class="kicker" data-r>Why now</span>
+      <h2 class="h2" data-r style="--d:1">January is the <span class="gold">busiest month</span> of the year.</h2>
+      <p data-r style="--d:2">People decide this is their year. They start looking for a coach and they're <strong>ready to pay.</strong></p>
+      <p data-r style="--d:3">The coaches who cash in got ready in December. This is how you get ready.</p>
+    </div>
+    <div class="tl">
+      <div class="tl-i hot" data-r="right" style="--d:1"><div class="tl-when">22 Dec</div><div><h3>The workshop</h3><p>Clint shows you the plan</p></div></div>
+      <div class="tl-i" data-r="right" style="--d:2"><div class="tl-when">Christmas</div><div><h3>You get set up</h3><p>While everyone else switches off</p></div></div>
+      <div class="tl-i" data-r="right" style="--d:3"><div class="tl-when">January</div><div><h3>The rush hits</h3><p>You're ready to sign clients</p></div></div>
+      <div class="tl-i" data-r="right" style="--d:4"><div class="tl-when">31 Jan</div><div><h3>Your first £10k month</h3><p>That's the goal</p></div></div>
     </div>
   </div>
-</section>
+</div></section>
 
 <!-- WHAT YOU'LL LEARN (TODO: confirm topics with Clint) -->
-<section>
-  <div class="wrap section">
-    <div class="center">
-      <span class="kicker">What Clint will cover</span>
-      <h2 class="h2">What you'll <span class="gold">walk away</span> with</h2>
-      <p class="sub">Practical steps you can put in place over Christmas, from someone who built his own coaching business from £10 plans to over 1,000 clients.</p>
-    </div>
-    <div class="ben-grid">
-      <div class="ben"><div class="ben-num">01</div><div><h3>Plan January before December is out</h3><p>Know your target for the month and what it takes to hit it.</p></div></div>
-      <div class="ben"><div class="ben-num">02</div><div><h3>What to post over Christmas</h3><p>The content that gets people ready to buy the minute January starts.</p></div></div>
-      <div class="ben"><div class="ben-num">03</div><div><h3>Fill your diary with sales calls</h3><p>How to line up conversations for the first week of January.</p></div></div>
-      <div class="ben"><div class="ben-num">04</div><div><h3>Turn more of those calls into clients</h3><p>What to change on your calls so more people say yes.</p></div></div>
-      <div class="ben" style="flex-basis:100%"><div class="ben-num">05</div><div><h3>Keep your January clients past February</h3><p>So the rush builds your business instead of leaving you back where you started by spring.</p></div></div>
-    </div>
-
-    <div class="info-bar">
-      <div class="info"><div class="info-ico"><svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5C3.9 4 3 4.9 3 6v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10z"/></svg></div><div><small>Date</small><strong>Tuesday 22 December</strong></div></div>
-      <!-- TODO: workshop start time -->
-      <div class="info"><div class="info-ico"><svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg></div><div><small>Time</small><strong>7pm UK time</strong></div></div>
-      <div class="info"><div class="info-ico"><svg viewBox="0 0 24 24"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg></div><div><small>Where</small><strong>Live on Zoom</strong></div></div>
-      <div class="info"><div class="info-ico"><svg viewBox="0 0 24 24"><path d="M20 6h-2.18c.11-.31.18-.65.18-1a2.996 2.996 0 0 0-5.5-1.65l-.5.67-.5-.68C10.96 2.54 10.05 2 9 2 7.34 2 6 3.34 6 5c0 .35.07.69.18 1H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm0 13H4v-2h16v2zm0-5H4V8h5.08L7 10.83 8.62 12 12 7.4l3.38 4.6L17 10.83 14.92 8H20v6z"/></svg></div><div><small>Cost</small><strong>Free</strong></div></div>
-    </div>
+<section class="why"><div class="wrap sec">
+  <div class="center">
+    <span class="kicker" data-r>On the night</span>
+    <h2 class="h2" data-r style="--d:1">What you'll <span class="gold">walk away</span> with</h2>
   </div>
-</section>
+  <div class="learn">
+    <div class="l-card" data-r style="--d:0"><span class="l-num">01</span><div class="l-ico"><svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5C3.9 4 3 4.9 3 6v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10z"/></svg></div><h3>Your January plan</h3><p>Your number for the month and exactly what it takes to hit it.</p></div>
+    <div class="l-card" data-r style="--d:1"><span class="l-num">02</span><div class="l-ico"><svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 14H3V5h18v12z"/></svg></div><h3>What to post over Christmas</h3><p>Content that gets people ready to buy the minute January starts.</p></div>
+    <div class="l-card" data-r style="--d:2"><span class="l-num">03</span><div class="l-ico"><svg viewBox="0 0 24 24"><path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57a1 1 0 0 0-1.02.24l-2.2 2.2a15.07 15.07 0 0 1-6.59-6.59l2.2-2.21a1 1 0 0 0 .25-1.01A11.36 11.36 0 0 1 8.5 4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1 17 17 0 0 0 17 17 1 1 0 0 0 1-1v-3.5a1 1 0 0 0-1-1z"/></svg></div><h3>A full diary of sales calls</h3><p>How to line up conversations for the first week of January.</p></div>
+    <div class="l-card" data-r style="--d:3"><span class="l-num">04</span><div class="l-ico"><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg></div><h3>More yeses on your calls</h3><p>What to change so more people sign up.</p></div>
+    <div class="l-card" data-r style="--d:4"><span class="l-num">05</span><div class="l-ico"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 14.93V15h-2v1.93A8 8 0 0 1 4.07 13H6v-2H4.07A8 8 0 0 1 11 4.07V6h2V4.07A8 8 0 0 1 19.93 11H18v2h1.93A8 8 0 0 1 13 16.93z"/></svg></div><h3>Clients who stay</h3><p>So the January rush builds your business for the whole year.</p></div>
+    <div class="l-card" data-r style="--d:5;border-style:dashed"><span class="l-num">+</span><div class="l-ico"><svg viewBox="0 0 24 24"><path d="M20 6h-2.18c.11-.31.18-.65.18-1a3 3 0 0 0-5.5-1.65l-.5.67-.5-.68A3 3 0 0 0 6 5c0 .35.07.69.18 1H4c-1.11 0-2 .89-2 2v11c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2z"/></svg></div><h3>Something for people who come live</h3><p>Turn up on the night and you'll see what we mean.</p></div>
+  </div>
+  <!-- TODO: workshop start time -->
+  <div class="info-bar" data-r>
+    <div class="info"><small>Date</small><strong>Tue 22 December</strong></div>
+    <div class="info"><small>Time</small><strong>7pm UK</strong></div>
+    <div class="info"><small>Where</small><strong>Live on Zoom</strong></div>
+    <div class="info"><small>Cost</small><strong class="gold-t">Free</strong></div>
+  </div>
+</div></section>
 
 <!-- WHO IT'S FOR -->
-<section class="host" style="background:var(--bg);border:none">
-  <div class="wrap section" style="padding-top:0">
-    <div class="foryou-grid">
-      <div class="fy-photo"><img src="https://assets.cdn.filesafe.space/rYR1Dh19KleTpnCmpgdk/media/6a8c0f5667f8d8c86bf758ae.jpeg" alt="Clinton Lewis working with a coach"></div>
-      <div>
-        <span class="kicker">Who this is for</span>
-        <h2 class="h2">This is for you <span class="gold">if...</span></h2>
-        <ul class="fy-list">
-          <li>You're an online coach or PT and you've never had a £10k month, but you know you're close</li>
-          <li>You've had good months before, then dropped straight back down</li>
-          <li>DMs are coming in, but not enough of them turn into paying clients</li>
-          <li>You're working every hour and can't see what to do next</li>
-          <li>You want to go into 2027 with a clear plan instead of hoping it works out</li>
-        </ul>
-        <a class="btn" href="#reg-modal">Save My Free Seat</a>
-      </div>
+<section><div class="wrap sec">
+  <div class="fy-grid">
+    <div class="fy-photo" data-r="left"><img src="https://assets.cdn.filesafe.space/rYR1Dh19KleTpnCmpgdk/media/6a8c0f5667f8d8c86bf758ae.jpeg" alt="Clinton Lewis working with a coach"></div>
+    <div>
+      <span class="kicker" data-r>Is this for you?</span>
+      <h2 class="h2" data-r style="--d:1">You're an online coach or PT and...</h2>
+      <ul class="ticks">
+        <li data-r style="--d:2">You've never had a £10k month</li>
+        <li data-r style="--d:3">Your good months never last</li>
+        <li data-r style="--d:4">DMs come in but don't turn into clients</li>
+        <li data-r style="--d:5">You want 2027 to be different</li>
+      </ul>
+      <div data-r style="--d:6"><a class="btn" href="#reg-modal">That's Me. Save My Seat</a></div>
     </div>
   </div>
-</section>
-
-<!-- HOST -->
-<section class="host">
-  <div class="wrap section">
-    <div class="host-grid">
-      <div>
-        <span class="kicker">Your host</span>
-        <h2 class="h2">Meet <span class="gold">Clinton Lewis</span></h2>
-        <p>Clint started out in 2019 selling £10 training plans. Over the next seven years he built that into a high six-figure coaching business, with more than 1,000 clients coached along the way.</p>
-        <p>He's been through every January rush there is. Now he mentors online coaches through Frequency, and he personally reviews their chats, sales calls and content to help them grow.</p>
-        <div class="stats">
-          <div class="stat"><b>1,000+</b><span>Clients coached</span></div>
-          <div class="stat"><b>High 6-Fig</b><span>Coaching business</span></div>
-          <div class="stat"><b>7 years</b><span>Online coaching</span></div>
-        </div>
-      </div>
-      <!-- TODO: upload assets/speaking-event.jpg to GHL Media and paste its URL here -->
-      <div class="host-photo"><img src="assets/speaking-event.jpg" alt="Clinton Lewis speaking at a Frequency event" style="object-position:62% center"></div>
-    </div>
-  </div>
-</section>
+</div></section>
 
 <!-- RESULTS -->
-<section>
-  <div class="wrap section">
-    <div class="center">
-      <span class="kicker">Coaches Clint works with</span>
-      <h2 class="h2">What happens when you <span class="gold">get it right</span></h2>
-    </div>
-    <div class="res-grid">
-      <div class="res"><div class="res-big">1 to 16 clients</div><p>Went from 1 online client to 16 in two months, and from £2.5k to nearly £14k a month.</p><span class="res-name">Lamaar</span></div>
-      <div class="res"><div class="res-big">£10k to £15k months</div><p>After 12 years of trying to build his brand, now having £10k to £15k months.</p><span class="res-name">Jay</span></div>
-      <div class="res"><div class="res-big">Left his 9 to 5</div><p>Walked away from his job after 14 years to coach full time.</p><span class="res-name">Danny</span></div>
-    </div>
-    <p class="disclaimer">Individual results. Not typical and not a guarantee of earnings. Your results depend on your business and the work you put in.</p>
+<section class="why"><div class="wrap sec">
+  <div class="center">
+    <span class="kicker" data-r>Coaches Clint works with</span>
+    <h2 class="h2" data-r style="--d:1">When it <span class="gold">clicks</span></h2>
   </div>
-</section>
+  <div class="res-grid">
+    <div class="res" data-r style="--d:0"><div class="res-big gold-t">1 → <span data-count="16">0</span></div><span class="res-lbl">online clients in 2 months</span><p>From £2.5k to nearly £14k a month.</p><span class="res-name">Lamaar</span></div>
+    <div class="res" data-r style="--d:1"><div class="res-big gold-t">£<span data-count="15">0</span>k</div><span class="res-lbl">months, after 12 years</span><p>Now having £10k to £15k months.</p><span class="res-name">Jay</span></div>
+    <div class="res" data-r style="--d:2"><div class="res-big gold-t"><span data-count="14">0</span> yrs</div><span class="res-lbl">in a 9 to 5. Now he's out.</span><p>Left his job to coach full time.</p><span class="res-name">Danny</span></div>
+  </div>
+  <p class="disclaimer">Individual results. Not typical and not a guarantee of earnings. Your results depend on your business and the work you put in.</p>
+</div></section>
+
+<!-- HOST -->
+<section><div class="wrap sec">
+  <div class="host-grid">
+    <div>
+      <span class="kicker" data-r>Your host</span>
+      <h2 class="h2" data-r style="--d:1">Meet <span class="gold">Clinton Lewis</span></h2>
+      <p data-r style="--d:2">Clint started in 2019 selling £10 plans. Seven years later he's built a high six-figure coaching business and now mentors coaches to do the same.</p>
+      <div class="journey" data-r style="--d:3">
+        <div><b>£10</b><span>2019</span></div><i>→</i>
+        <div><b>1,000+</b><span>clients</span></div><i>→</i>
+        <div><b>High 6-fig</b><span>business</span></div>
+      </div>
+    </div>
+    <!-- TODO: upload assets/speaking-event.jpg to GHL Media and paste its URL here -->
+    <div class="host-photo" data-r="zoom"><img src="assets/speaking-event.jpg" alt="Clinton Lewis speaking at a Frequency event" style="object-position:62% center"></div>
+  </div>
+</div></section>
 
 <!-- FINAL CTA -->
-<section class="final">
-  <div class="wrap section">
-    <span class="kicker">Your seat is waiting</span>
-    <h2 class="h2">Make January your<br><span class="gold">first £10K month</span></h2>
-    <!-- TODO: workshop start time -->
-    <p class="final-meta">Tuesday 22 December · 7pm UK time · Live on Zoom</p>
-    <a class="btn" href="#reg-modal">Save My Free Seat</a>
-    <span class="hero-note">Free to attend. Turn up live to get the most out of it.</span>
-  </div>
-</section>
+<section class="final"><div class="wrap sec">
+  <span class="kicker" data-r>Your seat is waiting</span>
+  <h2 class="h2" data-r style="--d:1">Make January your<br><span class="gold">first £10K month</span></h2>
+  <!-- TODO: workshop start time -->
+  <p class="final-meta" data-r style="--d:2">Tue 22 December · 7pm UK · Live on Zoom · Free</p>
+  <div data-r style="--d:3"><a class="btn" href="#reg-modal">Save My Free Seat <svg viewBox="0 0 24 24"><path d="M12 4l-1.4 1.4 5.6 5.6H4v2h12.2l-5.6 5.6L12 20l8-8z"/></svg></a></div>
+</div></section>
 
 <footer class="foot">
   <div class="foot-inner">
@@ -369,6 +406,8 @@ html{scroll-behavior:smooth}
     <small>© 2026 Frequency. All rights reserved.</small>
   </div>
 </footer>
+
+<div class="sticky" id="sticky"><div><b>Your first £10K month</b><span>Free · Tue 22 Dec · 7pm</span></div><a href="#reg-modal">Save My Seat</a></div>
 
 <!-- REGISTRATION POP-UP -->
 <div class="modal-overlay" id="reg-modal">
@@ -386,22 +425,53 @@ html{scroll-behavior:smooth}
 
 <script>
 (function(){
-  // TODO: set the real start time. Format: YYYY-MM-DDTHH:MM:SS with UK offset (Z = GMT in December).
+  var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.documentElement.classList.add('js');
+
+  /* fade-ins on scroll */
+  var items = [].slice.call(document.querySelectorAll('[data-r]'));
+  if ('IntersectionObserver' in window && !reduced) {
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, {threshold:.12, rootMargin:'0px 0px -6% 0px'});
+    items.forEach(function(el){ io.observe(el); });
+  } else { items.forEach(function(el){ el.classList.add('in'); }); }
+  setTimeout(function(){ items.forEach(function(el){ if(el.getBoundingClientRect().top < innerHeight) el.classList.add('in'); }); }, 1200);
+
+  /* numbers count up when they scroll into view */
+  function fmt(n, sep){ return sep ? n.toLocaleString('en-GB') : String(n); }
+  var counters = [].slice.call(document.querySelectorAll('[data-count]'));
+  function run(el){
+    var end = +el.getAttribute('data-count'), sep = el.hasAttribute('data-sep');
+    if (reduced) { el.textContent = fmt(end, sep); return; }
+    var t0 = null, dur = 1600;
+    function step(t){ if(!t0) t0 = t; var p = Math.min(1,(t-t0)/dur); p = 1-Math.pow(1-p,3); el.textContent = fmt(Math.round(end*p), sep); if(p<1) requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+  if ('IntersectionObserver' in window) {
+    var co = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ run(e.target); co.unobserve(e.target); } }); }, {threshold:.6});
+    counters.forEach(function(el){ co.observe(el); });
+  } else { counters.forEach(run); }
+
+  /* countdown. TODO: set the real start time (UK is on GMT in December, so Z = UK time) */
   var target = new Date('2026-12-22T19:00:00Z').getTime();
   var box = document.getElementById('countdown');
-  if(!box) return;
-  var el = {}; ['d','h','m','s'].forEach(function(k){ el[k] = box.querySelector('[data-cd="'+k+'"]'); });
-  function pad(n){ return (n<10?'0':'')+n; }
-  function tick(){
-    var diff = Math.max(0, target - Date.now());
-    if(diff === 0){ box.style.display = 'none'; return; }
-    var s = Math.floor(diff/1000);
-    el.d.textContent = pad(Math.floor(s/86400));
-    el.h.textContent = pad(Math.floor(s%86400/3600));
-    el.m.textContent = pad(Math.floor(s%3600/60));
-    el.s.textContent = pad(s%60);
+  if (box) {
+    var el = {}; ['d','h','m','s'].forEach(function(k){ el[k] = box.querySelector('[data-cd="'+k+'"]'); });
+    var pad = function(n){ return (n<10?'0':'')+n; };
+    var tick = function(){
+      var diff = Math.max(0, target - Date.now());
+      if (diff === 0) { box.style.display = 'none'; return; }
+      var s = Math.floor(diff/1000);
+      el.d.textContent = pad(Math.floor(s/86400)); el.h.textContent = pad(Math.floor(s%86400/3600));
+      el.m.textContent = pad(Math.floor(s%3600/60)); el.s.textContent = pad(s%60);
+    };
+    tick(); setInterval(tick, 1000);
   }
-  tick(); setInterval(tick, 1000);
+
+  /* sticky sign-up bar on phones once the hero button has scrolled away */
+  var sticky = document.getElementById('sticky'), hero = document.getElementById('hero-cta');
+  if (sticky && hero && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function(es){ sticky.classList.toggle('show', !es[0].isIntersecting && es[0].boundingClientRect.top < 0); }).observe(hero);
+  }
 })();
 </script>
 </body>

@@ -13,49 +13,94 @@
   Paste everything from <style> to the closing </script> into one GHL Custom HTML/JS element.
 
   BEFORE GOING LIVE, search this file for "TODO":
-  1. Workshop start time (2 places + the calendar links in the script)
-  2. Zoom link, if you want it on this page as well as in the emails
+  1. Clint's video embed (replace the placeholder block)
+  2. The quick questions: connect to GHL (see the note above the form). This preview version does NOT send answers anywhere.
+  3. Workshop start time (header + calendar links in the script)
 -->
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --bg:#0a0a0b;--panel:#0f0f11;--card:#15151a;--line:#262630;
-  --gold:#C9A24B;--gold-soft:#D5B26A;--gold-br:#E3C478;--on-gold:#1a1200;
-  --text:#ffffff;--muted:#c4c4cc;--muted-2:#8a8a94;
-}
+:root{--bg:#0a0a0b;--panel:#0f0f11;--card:#15151a;--card-2:#1a1a20;--line:#262630;--gold:#C9A24B;--gold-soft:#D5B26A;--gold-br:#E3C478;--on-gold:#1a1200;--text:#fff;--muted:#c4c4cc;--muted-2:#8a8a94;--ease:cubic-bezier(.2,.7,.2,1)}
 html,body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;margin:0;padding:0;width:100%;overflow-x:hidden;line-height:1.5}
 .c-section,.c-row,.c-column,.c-wrapper,.row,.hl_page-preview--content,.item-content,.c-column-inner,.inner,.element-instance,.html-element,.c-html{padding:0 !important;margin:0 !important;max-width:100% !important;width:100% !important}
-.nav-logo img,.foot-logo img{width:auto !important}
+.nav-logo img{width:auto !important}
+
+.js [data-r]{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:calc(var(--d,0) * 90ms)}
+.js [data-r].in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js [data-r]{opacity:1;transform:none;transition:none}}
 
 .nav{border-bottom:1px solid rgba(201,162,75,.12);padding:14px 24px}
 .nav-inner{max-width:900px;margin:0 auto;display:flex;align-items:center;justify-content:center}
-.nav-logo img{height:40px !important;display:block}
+.nav-logo img{height:38px !important;display:block}
 
-.top{text-align:center;padding:64px 24px 40px;background:radial-gradient(ellipse at 50% 0%,rgba(201,162,75,.16),transparent 60%)}
-.badge{display:inline-flex;align-items:center;gap:10px;background:rgba(201,162,75,.12);border:1px solid rgba(201,162,75,.35);color:var(--gold-br);font-weight:700;font-size:12px;letter-spacing:.18em;text-transform:uppercase;padding:9px 18px;border-radius:999px;margin-bottom:26px}
-.badge svg{width:16px;height:16px;fill:var(--gold-br)}
-h1{font-family:'Montserrat',sans-serif;font-weight:900;font-size:58px;line-height:1;letter-spacing:-.02em;text-transform:uppercase}
-h1 .gold{background:linear-gradient(90deg,var(--gold),var(--gold-br) 50%,var(--gold));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--gold)}
-@media(max-width:560px){h1{font-size:38px}}
-.lead{font-size:17px;line-height:1.65;color:var(--muted);max-width:540px;margin:18px auto 0}
-.when{display:inline-block;margin-top:24px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:15px;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 20px}
+.top{text-align:center;padding:52px 20px 34px;background:radial-gradient(ellipse at 50% 0%,rgba(201,162,75,.18),transparent 60%)}
+.tick{width:64px;height:64px;border-radius:50%;margin:0 auto 22px;background:linear-gradient(135deg,var(--gold),var(--gold-br));display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px rgba(201,162,75,.12);animation:popin .7s var(--ease) both}
+.tick svg{width:32px;height:32px}
+.tick path{fill:none;stroke:var(--on-gold);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:30;animation:draw .5s .45s ease forwards}
+@keyframes popin{from{transform:scale(.4);opacity:0}}
+@keyframes draw{to{stroke-dashoffset:0}}
+h1{font-family:'Montserrat',sans-serif;font-weight:900;font-size:56px;line-height:1;letter-spacing:-.02em;text-transform:uppercase}
+@media(max-width:560px){h1{font-size:40px}}
+.lead{font-size:18px;color:var(--muted);margin-top:14px}
+.lead b{color:var(--text)}
+.when{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:20px}
+.when span{font-weight:700;font-size:13.5px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px}
 
-.wrap{max-width:900px;margin:0 auto;padding:0 24px 80px}
-.kicker{display:block;text-align:center;font-weight:700;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-soft);margin:30px 0 18px}
-.steps{display:flex;flex-direction:column;gap:14px}
-.step{display:flex;gap:20px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 26px}
-@media(max-width:520px){.step{padding:20px 18px;gap:14px}}
-.step-num{flex-shrink:0;width:40px;height:40px;border-radius:10px;background:rgba(201,162,75,.12);display:flex;align-items:center;justify-content:center;font-family:'Montserrat',sans-serif;font-weight:800;color:var(--gold)}
-.step h2{font-family:'Montserrat',sans-serif;font-weight:700;font-size:18px;margin-bottom:6px}
-.step p{font-size:15px;line-height:1.6;color:var(--muted)}
-.cal-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.cal{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(90deg,var(--gold),var(--gold-br));color:var(--on-gold) !important;font-family:'Montserrat',sans-serif;font-weight:800;font-size:13px;text-decoration:none !important;padding:12px 18px;border-radius:8px}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px 80px}
+.step-lbl{display:flex;align-items:center;gap:12px;margin:34px 0 14px}
+.step-lbl b{flex-shrink:0;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--gold),var(--gold-br));color:var(--on-gold);font-family:'Montserrat',sans-serif;font-weight:900;display:flex;align-items:center;justify-content:center}
+.step-lbl h2{font-family:'Montserrat',sans-serif;font-weight:800;font-size:21px;line-height:1.2}
+.step-lbl span{display:block;font-family:'Inter',sans-serif;font-weight:500;font-size:14px;color:var(--muted-2)}
+
+/* video placeholder (TODO: swap for Clint's video embed) */
+.video{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:1px solid rgba(201,162,75,.3);background:linear-gradient(135deg,#1a1a20,#0f0f11);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;text-align:center;padding:20px}
+.video img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
+.play{position:relative;width:78px;height:78px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-br));display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 0 rgba(201,162,75,.5);animation:ring 2s infinite}
+.play::after{content:'';margin-left:6px;border-left:22px solid var(--on-gold);border-top:14px solid transparent;border-bottom:14px solid transparent}
+@keyframes ring{70%{box-shadow:0 0 0 18px rgba(201,162,75,0)}100%{box-shadow:0 0 0 0 rgba(201,162,75,0)}}
+.video p{position:relative;font-family:'Montserrat',sans-serif;font-weight:800;font-size:16px}
+.video small{position:relative;font-size:12.5px;color:var(--muted)}
+
+/* quick questions */
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.bar{height:6px;background:#22222a}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-br));transition:width .5s var(--ease)}
+.q-head{display:flex;justify-content:space-between;align-items:center;padding:16px 22px 0;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2)}
+.q-head button{background:none;border:0;color:var(--muted-2);font:inherit;cursor:pointer;letter-spacing:.14em;visibility:hidden}
+.q-head button.on{visibility:visible}
+.q-wrap{position:relative;min-height:330px}
+.q{position:absolute;inset:0;padding:12px 22px 24px;opacity:0;transform:translateX(40px);pointer-events:none;transition:opacity .4s var(--ease),transform .4s var(--ease)}
+.q.on{position:relative;opacity:1;transform:none;pointer-events:auto}
+.q.out{transform:translateX(-40px)}
+.q h3{font-family:'Montserrat',sans-serif;font-weight:800;font-size:22px;line-height:1.25;margin:8px 0 18px}
+@media(max-width:560px){.q h3{font-size:19px}}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:480px){.opts{grid-template-columns:1fr}}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card-2);border:1px solid var(--line);border-radius:12px;padding:15px 16px;color:var(--text);font:600 15px 'Inter',sans-serif;cursor:pointer;transition:border-color .2s,background .2s,transform .15s}
+.opt:hover{border-color:rgba(201,162,75,.6);transform:translateY(-1px)}
+.opt.sel{border-color:var(--gold);background:rgba(201,162,75,.14)}
+.opt kbd{flex-shrink:0;width:24px;height:24px;border-radius:6px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font:700 11px 'Inter',sans-serif;color:var(--muted-2)}
+.opt.sel kbd{background:var(--gold);border-color:var(--gold);color:var(--on-gold)}
+.txt{width:100%;background:var(--card-2);border:1px solid var(--line);border-radius:12px;padding:15px 16px;color:var(--text);font:500 16px 'Inter',sans-serif;outline:none;margin-top:10px}
+.txt:focus{border-color:var(--gold)}
+.txt.hide{display:none}
+.next{margin-top:16px;display:inline-flex;align-items:center;gap:8px;background:linear-gradient(90deg,var(--gold),var(--gold-br));color:var(--on-gold);border:0;border-radius:10px;padding:14px 22px;font:800 15px 'Montserrat',sans-serif;cursor:pointer}
+.next[disabled]{opacity:.4;cursor:default}
+.done{text-align:center;padding:30px 22px 34px}
+.done .tick{width:54px;height:54px;margin-bottom:16px}
+.done h3{font-family:'Montserrat',sans-serif;font-weight:800;font-size:24px;margin-bottom:8px}
+.done p{color:var(--muted)}
+
+/* extras */
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.mini{grid-template-columns:1fr}}
+.m-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.m-card h3{font-family:'Montserrat',sans-serif;font-weight:800;font-size:17px;margin-bottom:6px}
+.m-card p{font-size:14.5px;color:var(--muted);line-height:1.55}
+.cal-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.cal{display:inline-flex;background:linear-gradient(90deg,var(--gold),var(--gold-br));color:var(--on-gold) !important;font:800 13px 'Montserrat',sans-serif;text-decoration:none !important;padding:11px 14px;border-radius:8px}
 .cal.ghost{background:transparent;border:1px solid rgba(201,162,75,.45);color:var(--gold-br) !important}
-
-.note{margin-top:28px;text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px}
-.note p{font-size:15.5px;line-height:1.65;color:var(--muted);max-width:560px;margin:0 auto}
-.note strong{color:var(--text)}
-.sign{display:block;margin-top:12px;font-family:'Montserrat',sans-serif;font-weight:700;color:var(--gold-soft)}
+.sign{margin-top:28px;text-align:center;color:var(--muted)}
+.sign b{display:block;margin-top:4px;font-family:'Montserrat',sans-serif;color:var(--gold-soft)}
 
 .foot{border-top:1px solid var(--line);padding:24px;text-align:center}
 .foot small{font-size:12px;color:var(--muted-2)}
@@ -67,64 +112,191 @@ h1 .gold{background:linear-gradient(90deg,var(--gold),var(--gold-br) 50%,var(--g
 <nav class="nav"><div class="nav-inner"><span class="nav-logo"><img src="https://assets.cdn.filesafe.space/rYR1Dh19KleTpnCmpgdk/media/6ad8f8a2fdcb71bb8257eac4.png" alt="Frequency"></span></div></nav>
 
 <section class="top">
-  <span class="badge"><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>Your seat is saved</span>
-  <h1>You're in.<br><span class="gold">Let's make January your first £10K month</span></h1>
-  <p class="lead">Nice one. I'll see you live on Zoom, where I'll show you how to turn the January rush into your first £10k month, even if December has been quiet.</p>
+  <div class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+  <h1 data-r>You're in!</h1>
+  <p class="lead" data-r style="--d:1">Your seat is saved. <b>Two quick things before you go.</b></p>
   <!-- TODO: workshop start time -->
-  <span class="when">Tuesday 22 December · 7pm UK time · Live on Zoom</span>
+  <div class="when" data-r style="--d:2"><span>Tue 22 December</span><span>7pm UK</span><span>Live on Zoom</span></div>
 </section>
 
 <div class="wrap">
-  <span class="kicker">Three quick things to do now</span>
-  <div class="steps">
-    <div class="step">
-      <div class="step-num">1</div>
-      <div>
-        <h2>Put it in your calendar</h2>
-        <p>It's a busy week with Christmas around the corner, so block the time out now.</p>
-        <div class="cal-btns">
-          <a class="cal" id="gcal" href="#" target="_blank" rel="noopener">Add to Google Calendar</a>
-          <a class="cal ghost" id="ical" href="#" download="win-the-january-rush.ics">Apple / Outlook</a>
-        </div>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-num">2</div>
-      <div>
-        <h2>Check your email</h2>
-        <p>Your Zoom link is on its way. If you can't see it in a few minutes, check your spam or promotions folder and move it to your inbox so you get the reminders.</p>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-num">3</div>
-      <div>
-        <h2>Bring your numbers</h2>
-        <p>Have a rough idea of how many paying clients you have now, what they pay you each month and what you'd love January to look like. We'll use them on the night.</p>
-      </div>
-    </div>
+
+  <div class="step-lbl" data-r><b>1</b><h2>Watch this quick message from Clint<span>Under 2 minutes</span></h2></div>
+  <!-- TODO: replace this whole .video block with Clint's video embed (e.g. a 16:9 YouTube, Vimeo or GHL video iframe) -->
+  <div class="video" data-r style="--d:1">
+    <img src="https://assets.cdn.filesafe.space/rYR1Dh19KleTpnCmpgdk/media/6a1ec6ebe2e735bbc360e328.jpeg" alt="">
+    <div class="play"></div>
+    <p>Clint's video goes here</p>
+    <small>Placeholder until he records it</small>
   </div>
 
-  <div class="note">
-    <p><strong>Come live if you can.</strong> You'll be able to ask questions as we go, and I'll be sharing something at the end that you won't want to miss.</p>
-    <span class="sign">Clint</span>
+  <div class="step-lbl" id="questions" data-r><b>2</b><h2>Answer 7 quick questions<span>Tap your answers. Takes about 60 seconds, and it helps Clint shape the night around you.</span></h2></div>
+
+  <!--
+    TODO (Liam): connect these answers to GHL. Either rebuild as a GHL form/survey with the same fields,
+    or POST them to a GHL inbound webhook in submitAnswers() below, matched to the contact by email
+    (pass ?email={{contact.email}} on the redirect from the registration form).
+    Field keys: revenue, clients_now, clients_goal, niche, niche_detail, time_coaching, team, blocker
+    This preview does not send anything.
+  -->
+  <form class="quiz" id="quiz" data-r style="--d:1" onsubmit="return false">
+    <div class="bar"><i id="bar"></i></div>
+    <div class="q-head"><span id="count">Question 1 of 7</span><button type="button" id="back">← Back</button></div>
+    <div class="q-wrap" id="qwrap">
+
+      <div class="q on" data-key="revenue">
+        <h3>Roughly how much does your coaching business make a month right now?</h3>
+        <div class="opts">
+          <button type="button" class="opt"><kbd>A</kbd>Under £1k</button>
+          <button type="button" class="opt"><kbd>B</kbd>£1k to £3k</button>
+          <button type="button" class="opt"><kbd>C</kbd>£3k to £5k</button>
+          <button type="button" class="opt"><kbd>D</kbd>£5k to £8k</button>
+          <button type="button" class="opt"><kbd>E</kbd>£8k to £10k</button>
+          <button type="button" class="opt"><kbd>F</kbd>Over £10k</button>
+        </div>
+      </div>
+
+      <div class="q" data-key="clients_now">
+        <h3>How many paying clients do you have right now?</h3>
+        <div class="opts">
+          <button type="button" class="opt"><kbd>A</kbd>0 to 5</button>
+          <button type="button" class="opt"><kbd>B</kbd>6 to 10</button>
+          <button type="button" class="opt"><kbd>C</kbd>11 to 20</button>
+          <button type="button" class="opt"><kbd>D</kbd>21 to 30</button>
+          <button type="button" class="opt"><kbd>E</kbd>30+</button>
+        </div>
+      </div>
+
+      <div class="q" data-key="clients_goal">
+        <h3>How many clients would you love to have?</h3>
+        <div class="opts">
+          <button type="button" class="opt"><kbd>A</kbd>Up to 15</button>
+          <button type="button" class="opt"><kbd>B</kbd>15 to 25</button>
+          <button type="button" class="opt"><kbd>C</kbd>25 to 40</button>
+          <button type="button" class="opt"><kbd>D</kbd>40+</button>
+        </div>
+      </div>
+
+      <div class="q" data-key="niche">
+        <h3>Do you coach a specific type of person?</h3>
+        <div class="opts">
+          <button type="button" class="opt" data-more><kbd>A</kbd>Yes, I have a niche</button>
+          <button type="button" class="opt"><kbd>B</kbd>Not really, I coach anyone</button>
+        </div>
+        <input class="txt hide" name="niche_detail" placeholder="Who do you coach? e.g. busy dads, women over 40" aria-label="Your niche">
+        <button type="button" class="next hide-next" style="display:none">Next →</button>
+      </div>
+
+      <div class="q" data-key="time_coaching">
+        <h3>How long have you been coaching online?</h3>
+        <div class="opts">
+          <button type="button" class="opt"><kbd>A</kbd>Under 6 months</button>
+          <button type="button" class="opt"><kbd>B</kbd>6 to 12 months</button>
+          <button type="button" class="opt"><kbd>C</kbd>1 to 2 years</button>
+          <button type="button" class="opt"><kbd>D</kbd>2 to 5 years</button>
+          <button type="button" class="opt"><kbd>E</kbd>5 years+</button>
+        </div>
+      </div>
+
+      <div class="q" data-key="team">
+        <h3>Who's in your team?</h3>
+        <div class="opts">
+          <button type="button" class="opt"><kbd>A</kbd>Just me</button>
+          <button type="button" class="opt"><kbd>B</kbd>Me and an assistant or VA</button>
+          <button type="button" class="opt"><kbd>C</kbd>Me and other coaches</button>
+          <button type="button" class="opt"><kbd>D</kbd>A full team</button>
+        </div>
+      </div>
+
+      <div class="q" data-key="blocker">
+        <h3>What's holding you back the most right now?</h3>
+        <div class="opts">
+          <button type="button" class="opt"><kbd>A</kbd>Not enough leads</button>
+          <button type="button" class="opt"><kbd>B</kbd>Turning calls into clients</button>
+          <button type="button" class="opt"><kbd>C</kbd>Keeping clients longer</button>
+          <button type="button" class="opt"><kbd>D</kbd>My prices are too low</button>
+          <button type="button" class="opt"><kbd>E</kbd>No time, doing it all myself</button>
+        </div>
+      </div>
+
+      <div class="q done" data-done>
+        <div class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h3>Nice one, that's all done</h3>
+        <p>Clint will look through these before the night. See you on the 22nd.</p>
+      </div>
+
+    </div>
+  </form>
+
+  <div class="step-lbl" data-r><b>3</b><h2>Don't miss it<span>Your Zoom link is on its way to your inbox</span></h2></div>
+  <div class="mini">
+    <div class="m-card" data-r>
+      <h3>Lock it in your calendar</h3>
+      <p>It's a busy week, so block the time now.</p>
+      <div class="cal-btns"><a class="cal" id="gcal" href="#" target="_blank" rel="noopener">Google</a><a class="cal ghost" id="ical" href="#" download="first-10k-month-workshop.ics">Apple / Outlook</a></div>
+    </div>
+    <div class="m-card" data-r style="--d:1">
+      <h3>Come live</h3>
+      <p>Ask questions as we go, and stay to the end. I'll be sharing something you won't want to miss.</p>
+    </div>
   </div>
+  <p class="sign" data-r>See you on the 22nd,<b>Clint</b></p>
 </div>
 
 <footer class="foot"><small>© 2026 Frequency. All rights reserved.</small></footer>
 
 <script>
 (function(){
-  // TODO: set the real start and end times (UTC; UK is on GMT in December).
+  var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.documentElement.classList.add('js');
+  var items = [].slice.call(document.querySelectorAll('[data-r]'));
+  if ('IntersectionObserver' in window && !reduced) {
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, {threshold:.1});
+    items.forEach(function(el){ io.observe(el); });
+  } else { items.forEach(function(el){ el.classList.add('in'); }); }
+  setTimeout(function(){ items.forEach(function(el){ if(el.getBoundingClientRect().top < innerHeight) el.classList.add('in'); }); }, 1000);
+
+  /* quick questions: one at a time, tap to answer, moves on by itself */
+  var qs = [].slice.call(document.querySelectorAll('#qwrap .q')), total = qs.length - 1, i = 0, answers = {};
+  var bar = document.getElementById('bar'), count = document.getElementById('count'), back = document.getElementById('back');
+  function show(n){
+    qs[i].classList.remove('on'); qs[i].classList.add('out');
+    var prev = qs[i]; setTimeout(function(){ prev.classList.remove('out'); }, 400);
+    i = n; qs[i].classList.add('on');
+    bar.style.width = (Math.min(i, total) / total * 100) + '%';
+    count.textContent = i < total ? 'Question ' + (i + 1) + ' of ' + total : 'All done';
+    back.classList.toggle('on', i > 0 && i < total);
+    if (i === total) submitAnswers();
+  }
+  qs.forEach(function(q, n){
+    var key = q.getAttribute('data-key'); if (!key) return;
+    var txt = q.querySelector('.txt'), nextBtn = q.querySelector('.next');
+    q.querySelectorAll('.opt').forEach(function(b){
+      b.addEventListener('click', function(){
+        q.querySelectorAll('.opt').forEach(function(x){ x.classList.remove('sel'); });
+        b.classList.add('sel');
+        answers[key] = b.textContent.replace(/^[A-F]/, '').trim();
+        if (b.hasAttribute('data-more') && txt) { txt.classList.remove('hide'); nextBtn.style.display = 'inline-flex'; txt.focus(); return; }
+        if (txt) { txt.classList.add('hide'); nextBtn.style.display = 'none'; }
+        setTimeout(function(){ show(n + 1); }, 320);
+      });
+    });
+    if (nextBtn) nextBtn.addEventListener('click', function(){ answers.niche_detail = txt.value.trim(); show(n + 1); });
+    if (txt) txt.addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); nextBtn.click(); } });
+  });
+  back.addEventListener('click', function(){ if (i > 0) show(i - 1); });
+
+  function submitAnswers(){
+    /* TODO (Liam): send `answers` to GHL here. The preview deliberately sends nothing. */
+    window.workshopAnswers = answers;
+  }
+
+  /* calendar links. TODO: set the real start and end times (UTC; UK is on GMT in December) */
   var start = '20261222T190000Z', end = '20261222T203000Z';
   var title = 'How to Hit Your First £10K Month: live workshop with Clint';
   var details = 'Your Zoom link is in your email from Clint. Bring your numbers: paying clients now, monthly price and your January goal.';
-  var g = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(title) +
-          '&dates=' + start + '/' + end + '&details=' + encodeURIComponent(details) + '&location=Zoom';
-  document.getElementById('gcal').href = g;
-  var ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Frequency//Workshop//EN','BEGIN:VEVENT',
-    'UID:win-the-january-rush-20261222@frequencymentor.co.uk','DTSTAMP:20261203T000000Z',
-    'DTSTART:' + start,'DTEND:' + end,'SUMMARY:' + title,'DESCRIPTION:' + details,'LOCATION:Zoom',
-    'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  document.getElementById('gcal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(title) + '&dates=' + start + '/' + end + '&details=' + encodeURIComponent(details) + '&location=Zoom';
+  var ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Frequency//Workshop//EN','BEGIN:VEVENT','UID:first-10k-month-20261222@frequencymentor.co.uk','DTSTAMP:20261203T000000Z','DTSTART:' + start,'DTEND:' + end,'SUMMARY:' + title,'DESCRIPTION:' + details,'LOCATION:Zoom','END:VEVENT','END:VCALENDAR'].join('\r\n');
   document.getElementById('ical').href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
 })();
 </script>

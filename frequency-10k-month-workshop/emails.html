@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Workshop emails · Frequency</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0a0a0b;--panel:#0f0f11;--card:#15151a;--card-2:#1a1a20;--line:#262630;--gold:#C9A24B;--gold-soft:#D5B26A;--gold-br:#E3C478;--on-gold:#1a1200;--text:#fff;--muted:#c4c4cc;--muted-2:#8a8a94}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+@media(max-width:600px){.container{padding:0 16px}}
+/* preview strip + nav (same as the overview) */
+.pv{background:#000;border-bottom:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--muted-2);padding:9px 0}
+.pv .container{display:flex;align-items:center;gap:10px}
+.pv-dot{width:7px;height:7px;border-radius:50%;background:var(--gold-br)}
+.nav{position:sticky;top:0;z-index:50;background:rgba(10,10,11,.86);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid rgba(201,162,75,.14)}
+.nav .container{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+.logo img{height:36px;display:block}
+.nav-links{display:flex;gap:6px}
+.nav-links a{font-size:13.5px;font-weight:600;color:var(--muted);padding:8px 12px;border-radius:8px}
+.nav-links a:hover{color:var(--text)}
+.nav-links a[aria-current]{color:var(--gold-br);background:rgba(201,162,75,.1)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(90deg,var(--gold),var(--gold-br));color:var(--on-gold);font-family:'Montserrat',sans-serif;font-weight:800;font-size:13px;padding:11px 18px;border-radius:9px;white-space:nowrap}
+@media(max-width:860px){.nav-links{display:none}}
+/* hero */
+.hero{text-align:center;padding:70px 0 40px;background:radial-gradient(ellipse at 50% 0%,rgba(201,162,75,.15),transparent 60%)}
+.eyebrow{display:block;font-size:11.5px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:18px}
+h1{font-family:'Montserrat',sans-serif;font-weight:900;font-size:56px;line-height:1.04;letter-spacing:-.02em;max-width:900px;margin:0 auto;text-wrap:balance}
+h1 .gold{background:linear-gradient(90deg,var(--gold),var(--gold-br) 50%,var(--gold));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--gold)}
+@media(max-width:700px){h1{font-size:36px}}
+.hero p{font-size:16.5px;line-height:1.65;color:var(--muted);max-width:640px;margin:18px auto 0}
+.jump{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:26px}
+.jump a{font-size:13px;font-weight:600;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px}
+.jump a:hover{border-color:rgba(201,162,75,.5);color:var(--text)}
+/* phases */
+.phase{margin-top:40px}
+.phase-head{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.phase-pill{font-family:'Montserrat',sans-serif;font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:8px 14px;border-radius:999px;background:var(--card-2);border:1px solid var(--line);color:var(--gold-br);white-space:nowrap}
+.phase.after .phase-pill{background:linear-gradient(90deg,var(--gold),var(--gold-br));color:var(--on-gold);border:none}
+.phase-line{flex:1;border-top:1px dashed rgba(201,162,75,.4)}
+.phase-sub{color:var(--muted-2);font-size:14.5px;margin-bottom:8px}
+.stream{padding:34px 0 10px}
+.st-head{max-width:720px;margin-bottom:22px}
+.st-tag{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft)}
+.st-head h2{font-family:'Montserrat',sans-serif;font-weight:800;font-size:30px;line-height:1.15;margin:8px 0 8px}
+@media(max-width:600px){.st-head h2{font-size:24px}}
+.st-head p{color:var(--muted);font-size:15.5px;line-height:1.6}
+.em-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:18px}
+.em{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}
+.em-meta{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.em-id{font-family:'Montserrat',sans-serif;font-weight:800;font-size:12px;color:var(--on-gold);background:linear-gradient(90deg,var(--gold),var(--gold-br));border-radius:7px;padding:4px 8px}
+.em-when{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft)}
+.em-subj{font-family:'Montserrat',sans-serif;font-weight:800;font-size:18px;line-height:1.3}
+.em-pre{font-size:13.5px;color:var(--muted-2);margin:4px 0 14px}
+.frame{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#0a0a0b}
+.frame iframe{display:block;width:100%;height:760px;border:0;background:#0a0a0b}
+@media(max-width:600px){.em{padding:14px}.frame iframe{height:640px}}
+.em-open{display:inline-block;margin-top:12px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:13.5px;color:var(--gold-br)}
+.note{margin:44px 0 80px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;color:var(--muted);font-size:14.5px;line-height:1.65}
+.note b{color:var(--text)}
+.note code{font-size:13px;color:var(--gold-br);background:#1a1a20;padding:1px 6px;border-radius:5px;word-break:break-all}
+.foot{border-top:1px solid var(--line);padding:26px 0}
+.foot .container{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.foot img{height:26px;display:block}
+.foot span{font-size:12.5px;color:var(--muted-2)}
+</style>
+</head>
+<body>
+
+<div class="pv"><div class="container"><span class="pv-dot"></span>Preview for Clint · not live yet</div></div>
+
+<nav class="nav"><div class="container">
+  <a class="logo" href="index.html"><img src="https://assets.cdn.filesafe.space/rYR1Dh19KleTpnCmpgdk/media/6ad8f8a2fdcb71bb8257eac4.png" alt="Frequency"></a>
+  <div class="nav-links">
+    <a href="index.html">Overview</a>
+    <a href="registration.html">Registration page</a>
+    <a href="thank-you.html">Thank-you page</a>
+    <a href="emails.html" aria-current="page">Emails</a>
+    <a href="replay.html">Replay page</a>
+  </div>
+  <a class="btn" href="#stream-a">See the emails &darr;</a>
+</div></nav>
+
+<main>
+<section class="hero"><div class="container">
+  <span class="eyebrow">Workshop emails &middot; 17 emails, 4 streams</span>
+  <h1>Every email, <span class="gold">from invite to close.</span></h1>
+  <p>Hey Clint, here are all the emails for the workshop. The first three streams get people signed up and on the call. The last one starts after the workshop and closes the offer.</p>
+  <div class="jump">
+    <a href="#stream-a">A &middot; Announcement</a><a href="#stream-b">B &middot; Confirmation</a><a href="#stream-c">C &middot; Reminders</a><a href="#stream-d">D &middot; Replay and close</a>
+  </div>
+</div></section>
+
+<div class="container">
+  <div class="phase before">
+    <div class="phase-head"><span class="phase-pill">Before the workshop</span><span class="phase-line"></span></div>
+    <p class="phase-sub">9 to 22 December. Getting people signed up, then getting them to turn up live.</p>
+  </div>
+  
+  <section class="stream" id="stream-a">
+    <div class="st-head">
+      <span class="st-tag">Stream A &middot; 3 emails</span>
+      <h2>Workshop announcement</h2>
+      <p>Your current email list, before the workshop. Three emails that get people registered.</p>
+    </div>
+    <div class="em-grid">
+      <article class="em">
+        <div class="em-meta">
+          <span class="em-id">A1</span>
+          <span class="em-when">Wed 9 Dec, 10am</span>
+        </div>
+        <h3 class="em-subj">January could be your first £10k month</h3>
+        <p class="em-pre">Free live workshop with me, Tuesday 22 December. Save your seat.</p>
+        <div class="frame"><iframe src="emails/A1-workshop-announcement.html" title="January could be your first £10k month" loading="lazy" onload="fit(this)"></iframe></div>
+        <a class="em-open" href="emails/A1-workshop-announcement.html" target="_blank">Open full email &#8599;</a>
+      </article>
+      <article class="em">
+        <div class="em-meta">
+          <span class="em-id">A2</span>
+          <span class="em-when">Mon 14 Dec, 10am</span>
+        </div>
+        <h3 class="em-subj">I started on £10 plans</h3>
+        <p class="em-pre">What I&#39;d do this January if I was starting again.</p>
+        <div class="frame"><iframe src="emails/A2-ten-pound-plans.html" title="I started on £10 plans" loading="lazy" onload="fit(this)"></iframe></div>
+        <a class="em-open" href="emails/A2-ten-pound-plans.html" target="_blank">Open full email &#8599;</a>
+      </article>
+      <article class="em">
+        <div class="em-meta">
+          <span class="em-id">A3</span>
+          <span class="em-when">Fri 18 Dec, 10am</span>
+        </div>
+        <h3 class="em-subj">Tuesday. Are you in?</h3>
+        <p class="em-pre">Free workshop, Tuesday at 7pm. Last chance to grab a seat.</p>
+        <div class="frame"><iframe src="emails/A3-last-call.html" title="Tuesday. Are you in?" loading="lazy" onload="fit(this)"></iframe></div>
+        <a class="em-open" href="emails/A3-last-call.html" target="_blank">Open full email &#8599;</a>
+      </article>
+    </div>
+  </section>
+  
+  <section class="stream" id="stream-b">
+    <div class="st-head">
+      <span class="st-tag">Stream B &middot; 1 email</span>
+      <h2>Confirmation</h2>
+      <p>Everyone who signs up, straight away. Zoom link, date and time, and what to bring.</p>
+    </div>
+    <div class="em-grid">
+      <article class="em">
+        <div class="em-meta">
+          <span class="em-id">B1</span>
+          <span class="em-when">Straight after sign-up</span>
+        </div>
+        <h3 class="em-subj">You&#39;re in. Here&#39;s your Zoom link</h3>
+        <p class="em-pre">Tuesday 22 December, 7pm UK time. Save this email.</p>
+        <div class="frame"><iframe src="emails/B1-confirmation.html" title="You&amp;#39;re in. Here&amp;#39;s your Zoom link" loading="lazy" onload="fit(this)"></iframe></div>
+        <a class="em-open" href="emails/B1-confirmation.html" target="_blank">Open full email &#8599;</a>
+      </article>
+    </div>
+  </section>
+  
+  <section class="stream" id="stream-c">
+    <div class="st-head">
+      <span class="st-tag">Stream C &middot; 7 emails</span>
+      <h2>Reminders</h2>
+      <p>Everyone who signs up, counting down to the live workshop so people actually turn up.</p>
+    </div>
+    <div class="em-grid">
+      <article class="em">
+        <div class="em-meta">
+          <span class="em-id">C1</span>
+          <span class="em-when">Sun 20 Dec, 7pm</span>
+        </div>
+        <h3 class="em-subj">48 hours to go</h3>
+        <p class="em-pre">This time on Tuesday we&#39;re live. Here&#39;s your link.</p>
+        <div class="frame"><iframe src="emails/C1-48-hours.html" title="48 hours to go" loading="lazy" onload="fit(this)"></iframe></div>
+        <a class="em-open" href="emails/C1-48-hours.html" target="_blank">Open full email &#8599;</a>
+      </article>
+      <article class="em">
+        <div class="em-meta">
+          <span class="em-id">C2</span>
+          <span class="em-when">Mon 21 Dec, 7pm</span>
+        </div>
+        <h3 class="em-subj">Tomorrow, 7pm</h3>
+        <p class="em-pre">Come live if you can. Here&#39;s why.</p>
+        <div class="frame"><iframe src="emails/C2-tomorrow.html" title="Tomorrow, 7pm" loading="lazy" onload="fit(this)"></iframe></div>
+        <a class="em-open" href="emails/C2-tomorrow.html" target="_blank">Open full email &#8599;</a>
+      </article>
+      <article class="em">
+        <div class="em-meta">
+          <span class="em-id">C3</span>
+          <span class="em-when">Tue 22 Dec, 8am</span>
+        </div>
+        <h3 class="em-subj">Tonight at 7pm</h3>
+        <p class="em-pre">It&#39;s today. Grab a pen before tonight.</p>
+        <div class="frame"><iframe src="emails/C3-morning-of.html" title="Tonight at 7pm" loading="lazy" onload="fit(this)"></iframe></div>
+        <a class="em-open" href="emails/C3-morning-of.html" target="_blank">Open full email &#8599;</a>
+      </article>
+      <article class="em">
+        <div class="em-meta">
+          <span class="em-id">C4</span>
+          <span class="em-when">Tue 22 Dec, 12:30pm</span>
+        </div>
+        <h3 class="em-subj">Your link for tonight</h3>
+        <p class="em-pre">So you don&#39;t have to go looking for it later.</p>
+        <div class="frame"><iframe src="emails/C4-lunchtime.html" title="Your link for tonight" loading="lazy" onload="fit(this)"></iframe></div>
+        <a class="em-open" href="emails/C4-lunchtime.html" target="_blank">Open full email &#8599;</a>
+      </article>
+      <article class="em">
+        <div class="em-meta">
+          <span class="em-id">C5</span>
+          <span class="em-when">Tue 22 Dec, 6pm</span>
+        </div>
+        <h3 class="em-subj">We start in 1 hour</h3>
+        <p class="em-pre">Grab a drink and a pen. Link inside.</p>
+        <div class="frame"><iframe src="emails/C5-one-hour.html" title="We start in 1 hour" loading="lazy" onload="fit(this)"></iframe></div>
+        <a class="em-open" href="emails/C5-one-hour.html" target="_blank">Open full email &#8599;</a>
+      </article>
+      <article class="em">
+        <div class="em-meta">
+          <span class="em-id">C6</span>
+          <span class="em-when">Tue 22 Dec, 6:30pm</span>
+        </div>
+        <h3 class="em-subj">30 minutes</h3>
+        <p class="em-pre">Doors open soon. Here&#39;s the link.</p>
+        <div class="frame"><iframe src="emails/C6-30-minutes.html" title="30 minutes" loading="lazy" onload="fit(this)"></iframe></div>
+        <a class="em-open" href="emails/C6-30-minutes.html" target="_blank">Open full email &#8599;</a>
+      </article>
+      <article class="em">
+        <div class="em-meta">
+          <span class="em-id">C7</span>
+          <span class="em-when">Tue 22 Dec, 7pm</span>
+        </div>
+        <h3 class="em-subj">We&#39;re live now &#128308;</h3>
+        <p class="em-pre">Jump in now.</p>
+        <div class="frame"><iframe src="emails/C7-live-now.html" title="We&amp;#39;re live now &amp;#128308;" loading="lazy" onload="fit(this)"></iframe></div>
+        <a class="em-open" href="emails/C7-live-now.html" target="_blank">Open full email &#8599;</a>
+      </article>
+    </div>
+  </section>
+
+  <div class="phase after">
+    <div class="phase-head"><span class="phase-pill">After the workshop</span><span class="phase-line"></span></div>
+    <p class="phase-sub">22 to 24 December. A separate stream for everyone who signed up, live or not. It sends them to the replay page and closes the offer.</p>
+  </div>
+  
+  <section class="stream" id="stream-d">
+    <div class="st-head">
+      <span class="st-tag">Stream D &middot; 6 emails</span>
+      <h2>Replay and 48-hour close</h2>
+      <p>Everyone who signed up, whether they came live or not. The replay, then the offer until it closes.</p>
+    </div>
+    <div class="em-grid">
+      <article class="em">
+        <div class="em-meta">
+          <span class="em-id">D1</span>
+          <span class="em-when">Tue 22 Dec, 9:30pm</span>
+        </div>
+        <h3 class="em-subj">The replay (and the offer, 48 hours only)</h3>
+        <p class="em-pre">Missed it or want to watch again? It&#39;s here, plus what I shared at the end.</p>
+        <div class="frame"><iframe src="emails/D1-replay-ready.html" title="The replay (and the offer, 48 hours only)" loading="lazy" onload="fit(this)"></iframe></div>
+        <a class="em-open" href="emails/D1-replay-ready.html" target="_blank">Open full email &#8599;</a>
+      </article>
+      <article class="em">
+        <div class="em-meta">
+          <span class="em-id">D2</span>
+          <span class="em-when">Wed 23 Dec, 9am</span>
+        </div>
+        <h3 class="em-subj">What you get for 6 months</h3>
+        <p class="em-pre">Everything that comes with the 6 months for £4k offer.</p>
+        <div class="frame"><iframe src="emails/D2-whats-included.html" title="What you get for 6 months" loading="lazy" onload="fit(this)"></iframe></div>
+        <a class="em-open" href="emails/D2-whats-included.html" target="_blank">Open full email &#8599;</a>
+      </article>
+      <article class="em">
+        <div class="em-meta">
+          <span class="em-id">D3</span>
+          <span class="em-when">Wed 23 Dec, 7pm</span>
+        </div>
+        <h3 class="em-subj">Lamaar went from 1 client to 16</h3>
+        <p class="em-pre">He was sceptical too. Two months later he was nearly at £14k a month.</p>
+        <div class="frame"><iframe src="emails/D3-lamaar.html" title="Lamaar went from 1 client to 16" loading="lazy" onload="fit(this)"></iframe></div>
+        <a class="em-open" href="emails/D3-lamaar.html" target="_blank">Open full email &#8599;</a>
+      </article>
+      <article class="em">
+        <div class="em-meta">
+          <span class="em-id">D4</span>
+          <span class="em-when">Thu 24 Dec, 9am</span>
+        </div>
+        <h3 class="em-subj">Closes tonight at 9pm</h3>
+        <p class="em-pre">Last day for 6 months for £4k.</p>
+        <div class="frame"><iframe src="emails/D4-last-day.html" title="Closes tonight at 9pm" loading="lazy" onload="fit(this)"></iframe></div>
+        <a class="em-open" href="emails/D4-last-day.html" target="_blank">Open full email &#8599;</a>
+      </article>
+      <article class="em">
+        <div class="em-meta">
+          <span class="em-id">D5</span>
+          <span class="em-when">Thu 24 Dec, 3pm</span>
+        </div>
+        <h3 class="em-subj">6 hours left</h3>
+        <p class="em-pre">After 9pm it goes back to 3 months for £4k.</p>
+        <div class="frame"><iframe src="emails/D5-six-hours.html" title="6 hours left" loading="lazy" onload="fit(this)"></iframe></div>
+        <a class="em-open" href="emails/D5-six-hours.html" target="_blank">Open full email &#8599;</a>
+      </article>
+      <article class="em">
+        <div class="em-meta">
+          <span class="em-id">D6</span>
+          <span class="em-when">Thu 24 Dec, 8pm</span>
+        </div>
+        <h3 class="em-subj">Last hour</h3>
+        <p class="em-pre">The 6 months for £4k offer goes at 9pm.</p>
+        <div class="frame"><iframe src="emails/D6-final-hour.html" title="Last hour" loading="lazy" onload="fit(this)"></iframe></div>
+        <a class="em-open" href="emails/D6-final-hour.html" target="_blank">Open full email &#8599;</a>
+      </article>
+    </div>
+  </section>
+
+  <div class="note"><b>Placeholders to swap in GHL:</b> <code>{{zoom_link}}</code>, <code>{{registration_link}}</code>, <code>{{thank_you_link}}</code>, <code>{{replay_link}}</code>, <code>{{application_link}}</code> and <code>{{unsubscribe_link}}</code>. The start time (7pm) and the close time (9pm on Christmas Eve) are placeholders until they&#39;re confirmed.</div>
+</div>
+</main>
+
+<footer class="foot"><div class="container">
+  <img src="https://assets.cdn.filesafe.space/rYR1Dh19KleTpnCmpgdk/media/6ad8f8a2fdcb71bb8257eac4.png" alt="Frequency">
+  <span>Preview by Base Brands · not live yet</span>
+</div></footer>
+
+<script>
+function fit(f){
+  try{
+    var d=f.contentDocument||f.contentWindow.document;
+    var h=Math.max(d.body.scrollHeight,d.documentElement.scrollHeight);
+    if(h>200) f.style.height=(h+4)+'px';
+  }catch(e){/* cross-origin or file:// view: keep the fixed height and let it scroll */}
+}
+window.addEventListener('resize',function(){document.querySelectorAll('.frame iframe').forEach(fit);});
+</script>
+</body>
+</html>

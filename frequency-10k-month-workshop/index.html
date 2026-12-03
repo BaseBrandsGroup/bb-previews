@@ -48,6 +48,15 @@ h1 .gold{background:linear-gradient(90deg,var(--gold),var(--gold-br) 50%,var(--g
 .todo-tx span{font-size:14px;color:var(--muted)}
 .todo-go{font-family:'Montserrat',sans-serif;font-weight:800;font-size:14px;color:var(--gold-br);white-space:nowrap}
 @media(max-width:700px){.todo{flex-wrap:wrap}.todo-go{width:100%;padding-left:64px}}
+/* parts */
+main{padding:56px 0 90px}
+.part{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.part h2{font-family:'Montserrat',sans-serif;font-weight:900;font-size:30px;line-height:1.1}
+.part .tag{margin:0;align-self:center}
+.part-sub{font-size:15px;color:var(--muted-2)}
+@media(max-width:600px){.part h2{font-size:24px}}
+.flow{margin-bottom:56px}
+.todo{margin:64px 0 0}
 /* phases */
 .phase{padding:10px 0 70px}
 .phase-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:26px;padding-bottom:18px;border-bottom:1px solid var(--line)}
@@ -95,7 +104,7 @@ a.card:hover{border-color:rgba(201,162,75,.55);transform:translateY(-5px)}
 }
 
 /* the workshop divider */
-.live{position:relative;margin:0 0 70px;border-radius:24px;padding:34px 30px;text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(201,162,75,.22),var(--card) 70%);border:1px solid rgba(201,162,75,.5)}
+.live{position:relative;margin:0 0 56px;border-radius:24px;padding:34px 30px;text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(201,162,75,.22),var(--card) 70%);border:1px solid rgba(201,162,75,.5)}
 .live .dot{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#ffd9d9}
 .live .dot::before{content:'';width:8px;height:8px;border-radius:50%;background:#e5484d;box-shadow:0 0 0 4px rgba(229,72,77,.2)}
 .live h2{font-family:'Montserrat',sans-serif;font-weight:900;font-size:32px;margin:10px 0 8px}
@@ -124,77 +133,50 @@ a.card:hover{border-color:rgba(201,162,75,.55);transform:translateY(-5px)}
   <a class="btn" href="registration.html">Start the walkthrough ↗</a>
 </div></nav>
 
-<main>
-<section class="hero"><div class="container">
-  <span class="eyebrow">First £10K Month workshop · Tuesday 22 December</span>
-  <h1>Your workshop funnel, <span class="gold">step by step.</span></h1>
-  <p>Hey Clint, here's the whole journey in two halves. The first half gets people into the room. The second half turns them into applications. Click any step to open it.</p>
-</div></section>
+<main><div class="container">
 
-<section><div class="container">
-  <a class="todo" href="filming.html">
-    <span class="todo-ic">▶</span>
-    <span class="todo-tx"><b>Clint, your bit: film a short thank-you video and a few ads</b><span>Scripts, ad ideas and the Drive folder to upload to. Please have them in before 16 December.</span></span>
-    <span class="todo-go">See what to film ↗</span>
-  </a>
-</div></section>
-
-<section><div class="container">
-
-  <div class="phase">
-    <div class="phase-head">
-      <div><span class="tag before">Part 1 · Before the workshop</span><h2>Get them signed up and turning up</h2></div>
-      <div><p>Everything here is free and about one thing: a seat on the call. No price, no offer.</p><span class="goal">Goal: <b>registrations, then live attendees</b></span></div>
-    </div>
-    <ol class="flow">
-      <li class="step"><span class="num">1</span>
-        <div class="card"><div class="thumb"><div class="row"><b style="border-radius:50%"></b><i style="width:45%"></i></div><div class="box"></div><i class="w" style="width:80%"></i></div>
-          <div class="body"><span class="when">From around 8 December</span><h3>Meta ads</h3><p>Ads to online coaches and PTs, all pointing to the registration page.</p><span class="soon">Coming next</span></div></div></li>
-      <li class="step"><span class="num">2</span>
-        <a class="card" href="registration.html"><div class="thumb"><i class="w" style="width:60%;margin:0 auto"></i><i class="g" style="width:75%;height:12px;margin:0 auto"></i><i style="width:50%;margin:0 auto"></i><i class="g" style="width:36%;height:14px;margin:6px auto 0;border-radius:5px"></i></div>
-          <div class="body"><span class="when">From the ads and your list</span><h3>Registration page</h3><p>They save a free seat with name, email and phone.</p><span class="go">Open the page ↗</span></div></a></li>
-      <li class="step"><span class="num">3</span>
-        <a class="card" href="thank-you.html"><div class="thumb"><div class="play"></div><div class="row"><b></b><i style="flex:1"></i></div><div class="row"><b></b><i style="width:70%"></i></div></div>
-          <div class="body"><span class="when">Straight after sign-up</span><h3>Thank-you page</h3><p>A short video from you, then 7 quick tap questions so you know who's coming.</p><span class="go">Open the page ↗</span></div></a></li>
-      <li class="step"><span class="num">4</span>
-        <a class="card" href="emails.html#stream-a"><div class="thumb"><div class="row"><b></b><i style="flex:1"></i></div><div class="row"><b></b><i style="width:70%"></i></div><div class="row"><b></b><i style="flex:1"></i></div><div class="row"><b></b><i style="width:60%"></i></div></div>
-          <div class="body"><span class="when">9 to 22 December</span><h3>11 emails</h3><p>3 to your current list, the Zoom link on sign-up, then 7 reminders so people actually show up.</p><span class="go">Read the emails ↗</span></div></a></li>
-    </ol>
-  </div>
+  <div class="part"><span class="tag before">Part 1</span><h2>Before the workshop</h2><span class="part-sub">Get people signed up and turning up</span></div>
+  <ol class="flow">
+    <li class="step"><span class="num">1</span>
+      <div class="card"><div class="thumb"><div class="row"><b style="border-radius:50%"></b><i style="width:45%"></i></div><div class="box"></div><i class="w" style="width:80%"></i></div>
+        <div class="body"><h3>Ads</h3><p>Coaches see an ad.</p><span class="soon">Coming next</span></div></div></li>
+    <li class="step"><span class="num">2</span>
+      <a class="card" href="registration.html"><div class="thumb"><i class="w" style="width:60%;margin:0 auto"></i><i class="g" style="width:75%;height:12px;margin:0 auto"></i><i style="width:50%;margin:0 auto"></i><i class="g" style="width:36%;height:14px;margin:6px auto 0;border-radius:5px"></i></div>
+        <div class="body"><h3>Registration page</h3><p>They save a free seat.</p><span class="go">Open ↗</span></div></a></li>
+    <li class="step"><span class="num">3</span>
+      <a class="card" href="thank-you.html"><div class="thumb"><div class="play"></div><div class="row"><b></b><i style="flex:1"></i></div><div class="row"><b></b><i style="width:70%"></i></div></div>
+        <div class="body"><h3>Thank-you page</h3><p>Your video, then 7 quick questions.</p><span class="go">Open ↗</span></div></a></li>
+    <li class="step"><span class="num">4</span>
+      <a class="card" href="emails.html#stream-a"><div class="thumb"><div class="row"><b></b><i style="flex:1"></i></div><div class="row"><b></b><i style="width:70%"></i></div><div class="row"><b></b><i style="flex:1"></i></div><div class="row"><b></b><i style="width:60%"></i></div></div>
+        <div class="body"><h3>Emails</h3><p>Zoom link and reminders.</p><span class="go">Open ↗</span></div></a></li>
+  </ol>
 
   <div class="live">
-    <span class="dot">Tuesday 22 December · 8pm · Zoom</span>
+    <span class="dot">Tue 22 December · 8pm · Zoom</span>
     <h2>The workshop</h2>
-    <p>You teach for most of it, then share the offer at the end: <b style="color:#fff">6 months of mentorship for £4k instead of 3</b>, open for 48 hours. This is the switch from Part 1 to Part 2.</p>
+    <p>You teach, then reveal the offer at the end.</p>
   </div>
 
-  <div class="phase">
-    <div class="phase-head">
-      <div><span class="tag after">Part 2 · After the workshop</span><h2>Sell the offer for 48 hours</h2></div>
-      <div><p>Only people who registered see this. It's all about the offer, with a clock on it.</p><span class="goal">Goal: <b>applications, then calls with you</b></span></div>
-    </div>
-    <ol class="flow after-flow">
-      <li class="step"><span class="num">5</span>
-        <a class="card" href="replay.html"><div class="thumb"><div class="play"></div><i class="r" style="width:40%;margin:4px auto 0"></i><i class="g" style="width:55%;height:12px;margin:0 auto"></i></div>
-          <div class="body"><span class="when">From 10:30pm on 22 December</span><h3>Replay page</h3><p>The recording, then the offer laid out in full with a 48-hour countdown and the apply button.</p><span class="go">Open the page ↗</span></div></a></li>
-      <li class="step"><span class="num">6</span>
-        <a class="card" href="emails.html#stream-d"><div class="thumb"><div class="row"><b></b><i style="flex:1"></i></div><div class="row"><b></b><i class="r" style="width:50%"></i></div><div class="row"><b></b><i style="flex:1"></i></div></div>
-          <div class="body"><span class="when">22 to 24 December</span><h3>6 replay emails</h3><p>Replay link, what's included, a client story, then the countdown to the 10pm close.</p><span class="go">Read the emails ↗</span></div></a></li>
-      <li class="step"><span class="num">7</span>
-        <div class="card"><div class="thumb"><div class="box" style="height:14px"></div><div class="box" style="height:14px"></div><i class="g" style="width:40%;height:12px"></i></div>
-          <div class="body"><span class="when">Christmas to New Year</span><h3>Application and calls</h3><p>They apply inside the 48 hours to lock it in, then book a call with you.</p><span class="soon">Your current application form</span></div></div></li>
-    </ol>
-  </div>
+  <div class="part"><span class="tag after">Part 2</span><h2>After the workshop</h2><span class="part-sub">Sell the offer for 48 hours</span></div>
+  <ol class="flow after-flow">
+    <li class="step"><span class="num">5</span>
+      <a class="card" href="replay.html"><div class="thumb"><div class="play"></div><i class="r" style="width:40%;margin:4px auto 0"></i><i class="g" style="width:55%;height:12px;margin:0 auto"></i></div>
+        <div class="body"><h3>Replay page</h3><p>The recording and the offer.</p><span class="go">Open ↗</span></div></a></li>
+    <li class="step"><span class="num">6</span>
+      <a class="card" href="emails.html#stream-d"><div class="thumb"><div class="row"><b></b><i style="flex:1"></i></div><div class="row"><b></b><i class="r" style="width:50%"></i></div><div class="row"><b></b><i style="flex:1"></i></div></div>
+        <div class="body"><h3>Replay emails</h3><p>Countdown to the close.</p><span class="go">Open ↗</span></div></a></li>
+    <li class="step"><span class="num">7</span>
+      <div class="card"><div class="thumb"><div class="box" style="height:14px"></div><div class="box" style="height:14px"></div><i class="g" style="width:40%;height:12px"></i></div>
+        <div class="body"><h3>Apply and call</h3><p>They apply, then book a call with you.</p></div></div></li>
+  </ol>
 
-  <h2 class="why-title">Why are they separate?</h2>
-  <div class="why">
-    <div><b>Different jobs</b><p>Part 1 sells a free seat. Mention a price there and fewer people sign up. Part 2 sells the mentorship, so it can talk about nothing else.</p></div>
-    <div><b>Different people</b><p>Part 1 goes to anyone the ads reach. Part 2 only goes to people who registered, so the offer stays with people who've heard you teach.</p></div>
-    <div><b>A real deadline</b><p>The replay page and its emails run on one 48-hour clock. When it hits zero the page shows the offer has closed, so "48 hours" actually means it.</p></div>
-  </div>
+  <a class="todo" href="filming.html">
+    <span class="todo-ic">▶</span>
+    <span class="todo-tx"><b>Your bit: film a thank-you video and a few ads</b><span>Before 16 December</span></span>
+    <span class="todo-go">What to film ↗</span>
+  </a>
 
-</div></section>
-</main>
+</div></main>
 
 <footer class="foot"><div class="container">
   <img src="https://assets.cdn.filesafe.space/rYR1Dh19KleTpnCmpgdk/media/6ad8f8a2fdcb71bb8257eac4.png" alt="Frequency">

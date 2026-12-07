@@ -13,7 +13,7 @@
   Paste everything from <style> to the closing </script> into one GHL Custom HTML/JS element.
 
   BEFORE GOING LIVE, search this file for "TODO":
-  1. Clint's video embed (replace the placeholder block)
+  1. Clint's video: done (YouTube embed)
   2. The quick questions: connect to GHL (see the note above the form). This preview version does NOT send answers anywhere.
   3. Workshop start time (header + calendar links in the script)
 -->
@@ -60,6 +60,8 @@ h1{font-family:'Montserrat',sans-serif;font-weight:900;font-size:56px;line-heigh
 .play::after{content:'';margin-left:6px;border-left:22px solid var(--on-gold);border-top:14px solid transparent;border-bottom:14px solid transparent}
 @keyframes ring{70%{box-shadow:0 0 0 18px rgba(201,162,75,0)}100%{box-shadow:0 0 0 0 rgba(201,162,75,0)}}
 .video p{position:relative;font-family:'Montserrat',sans-serif;font-weight:800;font-size:16px}
+.vid-live{padding:0;background:#000}
+.vid-live iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .video small{position:relative;font-size:12.5px;color:var(--muted)}
 
 /* quick questions */
@@ -128,13 +130,10 @@ h1{font-family:'Montserrat',sans-serif;font-weight:900;font-size:56px;line-heigh
 
 <div class="wrap">
 
-  <div class="step-lbl" data-r><b>1</b><h2>Watch this quick message from Clint<span>Under 2 minutes</span></h2></div>
-  <!-- TODO: replace this whole .video block with Clint's video embed (e.g. a 16:9 YouTube, Vimeo or GHL video iframe) -->
-  <div class="video" data-r style="--d:1">
-    <img src="https://assets.cdn.filesafe.space/rYR1Dh19KleTpnCmpgdk/media/6a1ec6ebe2e735bbc360e328.jpeg" alt="">
-    <div class="play"></div>
-    <p>Clint's video goes here</p>
-    <small>Placeholder until he records it</small>
+  <div class="step-lbl" data-r><b>1</b><h2>Watch this quick message from Clint<span>Just a few minutes</span></h2></div>
+  <!-- Clint's thank-you video (YouTube) -->
+  <div class="video vid-live" data-r style="--d:1">
+    <iframe src="https://www.youtube-nocookie.com/embed/Yl1XzHMMXfE?rel=0&modestbranding=1&playsinline=1" title="A quick message from Clint" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
   </div>
 
   <div class="step-lbl" id="questions" data-r><b>2</b><h2>Answer 7 quick questions<span>Tap your answers. Takes about 60 seconds, and it helps Clint shape the night around you.</span></h2></div>

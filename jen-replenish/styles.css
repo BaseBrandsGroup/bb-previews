@@ -726,3 +726,14 @@ html.lenis, html.lenis body { height: auto; }
 
 .em-doc { margin-top: 1.6rem; display: grid; gap: .8rem; justify-items: start; max-width: 46ch; }
 .em-doc p { font-size: .95rem; opacity: .85; margin: 0; }
+
+/* Jen's photos */
+.frame.has-photo { background: var(--teal); }
+.frame-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+.frame.has-photo::before { z-index: 1; opacity: .18; }
+.frame.has-photo .person-tag { z-index: 2; }
+.frame.has-photo .video-stack { z-index: 2; }
+.frame.has-photo.center-lbl::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(18,63,76,.05) 30%, rgba(18,63,76,.55)); }
+.frame.has-photo.center-lbl { align-items: end; padding-bottom: clamp(18px, 3vw, 36px); }
+.frame.has-photo .video-stack { gap: 12px; }
+.panel-dark.has-bg-photo { background-image: linear-gradient(rgba(18,63,76,.66), rgba(18,63,76,.78)), var(--bg); background-size: cover; background-position: center 25%; }

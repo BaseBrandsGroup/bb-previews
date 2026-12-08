@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stephen Johnson : Organic Social Strategy</title>
+<meta name="robots" content="noindex, nofollow">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy:   #00143F;
+  --cream:  #EFEAE7;
+  --white:  #FFFFFF;
+  --teal:   #578A8B;
+  --gold:   #DCAD67;
+  --slate:  #9CAAAD;
+  --blush:  #E5C3B9;
+  --border: #DDD8D4;
+  --dgray:  #4A4540;
+  --lgray:  #7a7169;
+  --ff: 'Montserrat', system-ui, -apple-system, sans-serif;
+  --serif: 'DM Serif Display', serif;
+  --tight: -0.04em;
+  --gut: 60px;
+  --nav-h: 64px;
+}
+
+html { scroll-behavior: smooth; }
+html, body { background: var(--cream); }
+body {
+  font-family: var(--ff);
+  font-size: 16px; line-height: 1.6em;
+  color: var(--navy);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+a { text-decoration: none; color: inherit; }
+ul, ol { list-style: none; }
+
+/* Accent bar */
+.accent-bar { display: flex; height: 6px; width: 100%; position: relative; z-index: 50; }
+.accent-bar > div:nth-child(1) { background: var(--gold); flex: 1.2; }
+.accent-bar > div:nth-child(2) { background: var(--teal); flex: 2.5; }
+.accent-bar > div:nth-child(3) { background: var(--blush); flex: 1.4; }
+.accent-bar > div:nth-child(4) { background: var(--slate); flex: 1.4; }
+
+/* Nav */
+.nav-bar {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--navy);
+  border-bottom: 1px solid rgba(220,173,103,.18);
+  height: var(--nav-h);
+  display: flex; align-items: stretch;
+  transition: box-shadow .25s;
+}
+.nav-bar.scrolled { box-shadow: 0 4px 20px rgba(0,20,63,.12); }
+.nav-bar-inner {
+  max-width: 1080px; width: 100%; margin: 0 auto;
+  padding: 0 var(--gut);
+  display: flex; align-items: center; gap: 32px;
+}
+.wordmark { font-family: var(--ff); font-weight: 700; letter-spacing: var(--tight); }
+.nav-bar .wordmark { font-size: 18px; color: var(--cream); flex-shrink: 0; }
+.nav-bar .wordmark span { font-weight: 400; color: rgba(239,234,231,.6); }
+.nav-links { display: flex; align-items: stretch; margin-left: auto; height: 100%; }
+.nav-link {
+  height: 100%; padding: 0 16px;
+  display: flex; align-items: center; gap: 8px;
+  font-size: 11px; font-weight: 500;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: rgba(239,234,231,.5);
+  border-bottom: 2px solid transparent;
+  transition: color .25s; white-space: nowrap;
+}
+.nav-link-num { font-size: 9px; font-weight: 600; color: rgba(220,173,103,.5); letter-spacing: .08em; transition: color .25s; }
+.nav-link:hover { color: rgba(239,234,231,.85); }
+.nav-link:hover .nav-link-num { color: var(--gold); }
+.nav-link.active { color: var(--cream); border-bottom-color: var(--gold); }
+.nav-link.active .nav-link-num { color: var(--gold); }
+
+/* Layout */
+.page { max-width: 1080px; margin: 0 auto; padding: 0 var(--gut); }
+
+/* Doc head */
+.doc-head {
+  padding: 56px 0 28px;
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 40px; flex-wrap: wrap;
+}
+.doc-head .wordmark { font-size: 22px; color: var(--navy); }
+.doc-head .wordmark span { font-weight: 400; color: rgba(0,20,63,.5); }
+.doc-head-meta {
+  text-align: right;
+  font-size: 11px; font-weight: 500;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: rgba(0,20,63,.5); line-height: 1.9em;
+}
+.doc-head-meta strong { color: var(--navy); font-weight: 700; margin-left: 6px; }
+
+/* Engagement strip */
+.engage {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 40px; padding: 32px 0 8px;
+  border-top: 1px solid rgba(0,20,63,.08);
+}
+.engage-col { display: flex; flex-direction: column; gap: 4px; }
+.engage-col.right { text-align: right; }
+.engage-lbl { font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: rgba(0,20,63,.5); }
+.engage-name { font-size: 16px; font-weight: 700; letter-spacing: var(--tight); line-height: 1.2em; }
+.engage-sub { font-size: 12px; font-weight: 500; color: rgba(0,20,63,.55); line-height: 1.4em; }
+
+/* Hero */
+.hero { padding: 64px 0 72px; }
+.eye {
+  display: inline-flex; align-items: center; gap: 14px;
+  font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .16em;
+  color: var(--teal); margin-bottom: 22px;
+}
+.eye::before { content: ''; display: block; width: 26px; height: 2px; background: var(--gold); flex-shrink: 0; }
+.hero h1 {
+  font-weight: 700;
+  font-size: clamp(42px, 6.4vw, 84px);
+  letter-spacing: var(--tight);
+  line-height: 1em; margin-bottom: 32px;
+}
+.hero h1 em {
+  display: block;
+  font-family: var(--serif); font-style: italic; font-weight: 400;
+  color: var(--gold); letter-spacing: -0.02em;
+}
+.hero-sub { font-size: 17px; line-height: 1.8em; color: rgba(0,20,63,.72); max-width: 680px; }
+.hero-sub + .hero-sub { margin-top: 16px; }
+.hero-sub strong { color: var(--navy); font-weight: 600; }
+.scope-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
+.pill {
+  font-size: 11px; font-weight: 600; letter-spacing: .06em;
+  padding: 6px 14px; border-radius: 20px;
+  border: 1px solid var(--border);
+  color: var(--navy); background: var(--white);
+  white-space: nowrap;
+}
+.pill.navy  { background: var(--navy); color: var(--cream); border-color: var(--navy); }
+.pill.gold  { background: var(--gold); border-color: var(--gold); }
+.pill.teal  { background: var(--teal); color: var(--cream); border-color: var(--teal); }
+.pill.blush { background: var(--blush); border-color: var(--blush); }
+.pill.slate { background: var(--slate); border-color: var(--slate); }
+
+/* Sections */
+.section { padding: 72px 0 24px; scroll-margin-top: var(--nav-h); }
+.section-head { display: flex; align-items: flex-start; gap: 24px; margin-bottom: 32px; }
+.section-num {
+  flex-shrink: 0; width: 56px; height: 56px;
+  background: var(--navy); color: var(--cream);
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 14px;
+}
+.section-num.gold { background: var(--gold); color: var(--navy); }
+.section-num.teal { background: var(--teal); }
+.section-head-text { flex: 1; padding-top: 4px; }
+.section-h2 {
+  font-weight: 700;
+  font-size: clamp(28px, 3.4vw, 42px);
+  letter-spacing: var(--tight);
+  line-height: 1.08em; margin-bottom: 8px;
+  text-wrap: balance;
+}
+.section-h2 em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--teal); letter-spacing: -0.02em; }
+.section-meta { font-size: 12px; font-weight: 500; letter-spacing: .1em; color: rgba(0,20,63,.5); text-transform: uppercase; margin-top: 6px; }
+.prose { max-width: 740px; }
+.prose p { font-size: 16px; line-height: 1.85em; color: rgba(0,20,63,.74); }
+.prose p + p { margin-top: 18px; }
+.prose strong { color: var(--navy); font-weight: 600; }
+
+/* Big quote */
+.quote {
+  margin: 40px 0 8px;
+  padding: 44px 48px;
+  background: var(--navy); color: var(--cream);
+  border-radius: 20px;
+  position: relative; overflow: hidden;
+}
+.quote::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 4px;
+  background: linear-gradient(to right, var(--gold) 0 18%, var(--teal) 18% 55%, var(--blush) 55% 76%, var(--slate) 76% 100%);
+}
+.quote-text {
+  font-family: var(--serif); font-style: italic;
+  font-size: clamp(26px, 3.2vw, 38px); line-height: 1.25em;
+  color: var(--gold); text-wrap: balance;
+}
+.quote-sub { margin-top: 16px; font-size: 14px; line-height: 1.7em; color: rgba(239,234,231,.72); max-width: 620px; }
+
+/* Cards */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.card {
+  background: var(--white);
+  border: 1px solid rgba(0,20,63,.08);
+  border-radius: 16px;
+  padding: 28px 28px 30px;
+}
+.card h3 { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.3em; margin-bottom: 10px; }
+.card p { font-size: 14px; line-height: 1.75em; color: rgba(0,20,63,.7); }
+.card p + p { margin-top: 10px; }
+.card-lbl { font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--teal); margin-bottom: 12px; display: block; }
+
+.stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px; }
+.stat {
+  background: var(--white); border: 1px solid rgba(0,20,63,.08);
+  border-radius: 16px; padding: 24px 26px;
+}
+.stat-big { font-family: var(--serif); font-style: italic; font-size: 34px; line-height: 1.1em; color: var(--navy); }
+.stat-lbl { margin-top: 8px; font-size: 13px; line-height: 1.6em; color: rgba(0,20,63,.65); }
+
+/* Pillars */
+.pillar { border-top: 4px solid var(--gold); display: flex; flex-direction: column; }
+.pillar.p2 { border-top-color: var(--teal); }
+.pillar.p3 { border-top-color: var(--blush); }
+.pillar.p4 { border-top-color: var(--slate); }
+.pillar-num { font-family: var(--serif); font-style: italic; font-size: 44px; line-height: 1em; color: var(--gold); margin-bottom: 14px; }
+.pillar.p2 .pillar-num { color: var(--teal); }
+.pillar.p3 .pillar-num { color: #c99a8c; }
+.pillar.p4 .pillar-num { color: #7f8f93; }
+.pillar h3 { font-size: 18px; margin-bottom: 4px; }
+.pillar .pillar-tag { font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: rgba(0,20,63,.45); margin-bottom: 14px; display: block; }
+
+/* Formats */
+.formats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.format { background: var(--white); border: 1px solid rgba(0,20,63,.08); border-radius: 16px; padding: 24px; }
+.format .pill { display: inline-block; margin-bottom: 14px; }
+.format h3 { font-size: 16px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; }
+.format p { font-size: 13.5px; line-height: 1.7em; color: rgba(0,20,63,.7); }
+
+.callout {
+  margin-top: 24px;
+  background: var(--white);
+  border: 1px solid rgba(0,20,63,.08);
+  border-left: 3px solid var(--gold);
+  border-radius: 12px;
+  padding: 28px 32px;
+}
+.callout-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .16em; color: var(--gold); margin-bottom: 12px; }
+.callout p { font-size: 15px; line-height: 1.8em; color: rgba(0,20,63,.74); max-width: 760px; }
+.callout ul { margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+.callout li { position: relative; padding-left: 24px; font-size: 14.5px; line-height: 1.7em; color: rgba(0,20,63,.74); }
+.callout li::before { content: ''; position: absolute; left: 0; top: 12px; width: 12px; height: 1px; background: var(--gold); }
+.callout li strong { color: var(--navy); font-weight: 600; }
+
+/* Rhythm */
+.rhythm { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.rhythm .card { position: relative; }
+.rhythm-time { font-family: var(--serif); font-style: italic; font-size: 26px; line-height: 1.1em; color: var(--navy); margin-bottom: 4px; }
+.rhythm .card:nth-child(1) { border-top: 4px solid var(--navy); }
+.rhythm .card:nth-child(2) { border-top: 4px solid var(--teal); }
+.rhythm .card:nth-child(3) { border-top: 4px solid var(--gold); }
+.week-mix { margin-top: 24px; background: var(--navy); color: var(--cream); border-radius: 16px; padding: 28px 32px; display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+.week-mix-lbl { font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+.week-mix-items { display: flex; gap: 10px; flex-wrap: wrap; }
+.week-mix .pill { border-color: rgba(239,234,231,.2); background: rgba(239,234,231,.06); color: var(--cream); }
+.week-mix-note { font-size: 13px; color: rgba(239,234,231,.65); flex-basis: 100%; }
+
+/* Starter posts */
+.starter { display: flex; flex-direction: column; gap: 12px; }
+.post {
+  display: grid; grid-template-columns: 64px 1fr auto; gap: 20px; align-items: start;
+  background: var(--white); border: 1px solid rgba(0,20,63,.08);
+  border-radius: 16px; padding: 22px 26px;
+}
+.post-num { font-family: var(--serif); font-style: italic; font-size: 36px; line-height: 1em; color: var(--gold); }
+.post h3 { font-size: 16px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 6px; }
+.post p { font-size: 14px; line-height: 1.7em; color: rgba(0,20,63,.7); }
+.post-tags { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
+
+/* Measure */
+.signals { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.signal { background: var(--white); border: 1px solid rgba(0,20,63,.08); border-radius: 14px; padding: 20px; }
+.signal h3 { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+.signal p { font-size: 12.5px; line-height: 1.6em; color: rgba(0,20,63,.65); }
+.signal.key { background: var(--navy); border-color: var(--navy); }
+.signal.key h3 { color: var(--gold); }
+.signal.key p { color: rgba(239,234,231,.75); }
+
+/* Footer */
+.doc-foot { margin-top: 64px; padding: 60px 0 80px; text-align: center; }
+.doc-foot::before { content: ''; display: block; width: 60px; height: 1px; background: var(--gold); margin: 0 auto 32px; }
+.doc-foot-tagline { font-weight: 700; font-size: clamp(20px, 2.4vw, 28px); letter-spacing: var(--tight); }
+.doc-foot-tagline span { color: var(--gold); margin: 0 4px; }
+.doc-foot-tagline span:nth-child(2) { color: var(--teal); }
+.doc-foot-tagline span:nth-child(3) { color: var(--blush); }
+.doc-foot-meta { font-size: 11px; font-weight: 500; color: rgba(0,20,63,.45); letter-spacing: .12em; text-transform: uppercase; margin-top: 28px; line-height: 2em; }
+
+/* Reveal */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1); }
+.reveal.in { opacity: 1; transform: none; }
+
+@media (max-width: 1000px) {
+  .grid-4, .formats { grid-template-columns: 1fr 1fr; }
+  .signals { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 880px) {
+  :root { --gut: 24px; }
+  .nav-link { padding: 0 10px; font-size: 10px; letter-spacing: .1em; }
+  .nav-link-num { display: none; }
+  .nav-links { overflow-x: auto; scrollbar-width: none; }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-bar-inner { gap: 16px; }
+  .doc-head { padding-top: 36px; }
+  .doc-head-meta { text-align: left; }
+  .engage { grid-template-columns: 1fr; gap: 20px; }
+  .engage-col.right { text-align: left; }
+  .grid-2, .rhythm, .stat-row { grid-template-columns: 1fr; }
+  .section-head { gap: 16px; }
+  .section-num { width: 44px; height: 44px; border-radius: 12px; font-size: 13px; }
+  .quote { padding: 32px 26px; }
+  .post { grid-template-columns: 44px 1fr; }
+  .post-tags { grid-column: 2; flex-direction: row; align-items: flex-start; flex-wrap: wrap; }
+  .callout { padding: 22px 24px; }
+}
+@media (max-width: 560px) {
+  .grid-4, .formats { grid-template-columns: 1fr; }
+  .signals { grid-template-columns: 1fr 1fr; }
+  .nav-bar .wordmark { display: none; }
+  .nav-links { margin-left: 0; }
+}
+@media print {
+  .nav-bar { display: none; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  .section { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<div class="accent-bar"><div></div><div></div><div></div><div></div></div>
+
+<nav class="nav-bar" id="navbar">
+  <div class="nav-bar-inner">
+    <div class="wordmark">base<span>brands</span></div>
+    <div class="nav-links">
+      <a class="nav-link" href="#idea"><span class="nav-link-num">01</span><span>The idea</span></a>
+      <a class="nav-link" href="#pillars"><span class="nav-link-num">04</span><span>Pillars</span></a>
+      <a class="nav-link" href="#rhythm"><span class="nav-link-num">06</span><span>Rhythm</span></a>
+      <a class="nav-link" href="#start"><span class="nav-link-num">07</span><span>First posts</span></a>
+      <a class="nav-link" href="#measure"><span class="nav-link-num">08</span><span>Measuring</span></a>
+    </div>
+  </div>
+</nav>
+
+<div class="page">
+
+  <header class="doc-head">
+    <div class="wordmark">base<span>brands</span></div>
+    <div class="doc-head-meta">
+      Document: <strong>Organic Social Strategy</strong><br>
+      Date: <strong>December 2026</strong>
+    </div>
+  </header>
+
+  <section class="engage">
+    <div class="engage-col">
+      <span class="engage-lbl">Partner</span>
+      <span class="engage-name">Stephen Johnson</span>
+      <span class="engage-sub">Artist · Original paintings and prints</span>
+    </div>
+    <div class="engage-col right">
+      <span class="engage-lbl">Prepared by</span>
+      <span class="engage-name">Fee Chandler-Nolze</span>
+      <span class="engage-sub">Base Brands</span>
+    </div>
+  </section>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="eye reveal">Stephen Johnson · Organic Social</div>
+    <h1 class="reveal">Notice the<em>small things.</em></h1>
+    <p class="hero-sub reveal">Stephen, this is your social plan in one place. It's built around the way you already work, the mornings in the studio and the paintings themselves, so posting feels like a small extension of your day and never a second job.</p>
+    <div class="scope-row reveal">
+      <span class="pill navy">Instagram</span>
+      <span class="pill navy">Facebook</span>
+      <span class="pill">3 posts a week</span>
+      <span class="pill">Organic only</span>
+      <span class="pill">Prints first</span>
+    </div>
+  </section>
+
+  <!-- 01 IDEA -->
+  <section class="section" id="idea">
+    <div class="section-head reveal">
+      <div class="section-num gold">01</div>
+      <div class="section-head-text">
+        <h2 class="section-h2">The idea at <em>the centre.</em></h2>
+        <div class="section-meta">One line that everything comes back to</div>
+      </div>
+    </div>
+    <div class="prose reveal">
+      <p>Your paintings remind people to notice the small things. The wilting flowers in the jar, an ordinary object made strange and beautiful. That feeling is the reason someone hangs your work on their wall.</p>
+      <p>So when we share a print, what we're really offering is a daily reminder to slow down and enjoy a life that goes quickly. It comes straight from the work (the vanitas tradition, in your own language), it suits the people who buy from you, and it gives every post a reason to exist. We'll always frame it around presence and noticing, and keep it well away from anything morbid.</p>
+    </div>
+    <div class="quote reveal">
+      <div class="quote-text">A daily reminder to slow down, hanging on your wall.</div>
+      <div class="quote-sub">This is the thread through every caption, reel and carousel. If a post doesn't connect back to it in some small way, we leave it out.</div>
+    </div>
+  </section>
+
+  <!-- 02 AUDIENCE -->
+  <section class="section" id="audience">
+    <div class="section-head reveal">
+      <div class="section-num">02</div>
+      <div class="section-head-text">
+        <h2 class="section-h2">Who we're <em>talking to.</em></h2>
+        <div class="section-meta">Your buyers</div>
+      </div>
+    </div>
+    <div class="prose reveal">
+      <p>Your buyers are mostly women aged 35 to 54, across Northern Ireland, Ireland and the UK. They buy art for what it means to them as much as how it looks, and they're at the stage of life where "don't blink or you'll miss it" lands hardest. We talk to them quietly and warmly, the way you'd talk to someone standing in front of a painting at an exhibition. There's no hard sell anywhere in this plan.</p>
+    </div>
+    <div class="stat-row reveal">
+      <div class="stat"><div class="stat-big">35 to 54</div><div class="stat-lbl">Mostly women, buying for meaning as well as décor</div></div>
+      <div class="stat"><div class="stat-big">NI · IE · UK</div><div class="stat-lbl">Where your buyers live, and where the content speaks to</div></div>
+      <div class="stat"><div class="stat-big">Quiet</div><div class="stat-lbl">Warm, calm and understated, the same as the work</div></div>
+    </div>
+  </section>
+
+  <!-- 03 APPROACH -->
+  <section class="section" id="approach">
+    <div class="section-head reveal">
+      <div class="section-num teal">03</div>
+      <div class="section-head-text">
+        <h2 class="section-h2">The <em>approach.</em></h2>
+        <div class="section-meta">Prints first, and the paintings do the talking</div>
+      </div>
+    </div>
+    <div class="grid-2 reveal">
+      <div class="card">
+        <span class="card-lbl">What the audit showed</span>
+        <h3>You, the process and the meaning</h3>
+        <p>The strongest content you've had is the studio reel Gormleys made. It outperformed everything else and brought in the follows. It works because it's you, quietly at work, with the painting carrying the story.</p>
+        <p>That's good news, because it's the kind of content you're already comfortable with. You don't need to perform for the camera for any of this to work.</p>
+      </div>
+      <div class="card">
+        <span class="card-lbl">Commissions</span>
+        <h3>Shown as craft for now</h3>
+        <p>Commission enquiries are already finding you without being advertised. While you settle pricing with your accountant, commissions will appear in your content as work in progress, a sign of the craft behind every piece.</p>
+        <p>We won't invite enquiries or post about a waiting list until you're happy with where pricing lands. Prints stay the focus.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 PILLARS -->
+  <section class="section" id="pillars">
+    <div class="section-head reveal">
+      <div class="section-num gold">04</div>
+      <div class="section-head-text">
+        <h2 class="section-h2">The four <em>content pillars.</em></h2>
+        <div class="section-meta">Every post sits under one of these</div>
+      </div>
+    </div>
+    <div class="grid-4 reveal">
+      <div class="card pillar">
+        <div class="pillar-num">1</div>
+        <h3>In the Making</h3>
+        <span class="pillar-tag">Process</span>
+        <p>Time-lapses of a painting coming to life, detail close-ups, the studio, your technique.</p>
+        <p>A finished piece takes weeks, and those weeks become content. One painting can carry you for a long time.</p>
+      </div>
+      <div class="card pillar p2">
+        <div class="pillar-num">2</div>
+        <h3>The Meaning</h3>
+        <span class="pillar-tag">Story</span>
+        <p>The "notice the small things" posts. Why this object, what the piece is really about, a reflective line over a detail shot.</p>
+        <p>It needs no new finished work, and it's what makes someone want the print.</p>
+      </div>
+      <div class="card pillar p3">
+        <div class="pillar-num">3</div>
+        <h3>On Your Wall</h3>
+        <span class="pillar-tag">Prints, softly</span>
+        <p>Print runs, signing and packing, a piece framed in a real home, how a painting becomes a print.</p>
+        <p>This is where people quietly buy. Once your print shop is live, it links straight there.</p>
+      </div>
+      <div class="card pillar p4">
+        <div class="pillar-num">4</div>
+        <h3>The Quiet Hours</h3>
+        <span class="pillar-tag">You, occasionally</span>
+        <p>Glimpses of the life the art comes from. The early starts, the stillness before the house wakes.</p>
+        <p>Only as much as you're comfortable with. It's the human thread that makes people follow along.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 FORMATS -->
+  <section class="section" id="formats">
+    <div class="section-head reveal">
+      <div class="section-num">05</div>
+      <div class="section-head-text">
+        <h2 class="section-h2">Formats and <em>kit.</em></h2>
+        <div class="section-meta">Matched to what you already have</div>
+      </div>
+    </div>
+    <div class="formats reveal">
+      <div class="format">
+        <span class="pill gold">Main format</span>
+        <h3>Reels</h3>
+        <p>Time-lapse with text on screen, or a quiet voiceover. Edited in CapCut, which you already know.</p>
+      </div>
+      <div class="format">
+        <span class="pill teal">For The Meaning</span>
+        <h3>Carousels</h3>
+        <p>Detail shots from the Canon with the story told across the slides. These are the posts people save and share.</p>
+      </div>
+      <div class="format">
+        <span class="pill blush">Finished work</span>
+        <h3>Photo posts</h3>
+        <p>Finished paintings and framed prints, shot on the Canon 5DS R.</p>
+      </div>
+      <div class="format">
+        <span class="pill slate">Everyday</span>
+        <h3>Stories</h3>
+        <p>Raw, daily and low stakes. The offcuts from the studio that don't need to be perfect.</p>
+      </div>
+    </div>
+    <div class="callout reveal">
+      <div class="callout-title">The one fix: sound</div>
+      <p>The studio is echoey, and that will work against your RØDE shotgun mic. Any of these will sort it:</p>
+      <ul>
+        <li><strong>A cheap clip-on lav mic</strong> worn close to your mouth.</li>
+        <li><strong>Record voiceovers on your walk with Axel</strong>, away from the studio echo.</li>
+        <li><strong>Go caption-led with music.</strong> Plenty of these posts need no talking at all.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 06 RHYTHM -->
+  <section class="section" id="rhythm">
+    <div class="section-head reveal">
+      <div class="section-num teal">06</div>
+      <div class="section-head-text">
+        <h2 class="section-h2">A rhythm that <em>fits your day.</em></h2>
+        <div class="section-meta">Your 5 to 11:30am painting time stays untouched</div>
+      </div>
+    </div>
+    <div class="rhythm reveal">
+      <div class="card">
+        <span class="card-lbl">While you paint</span>
+        <div class="rhythm-time">Mornings</div>
+        <p>Phone on the gimbal or stand, recording a time-lapse and a couple of detail clips while you work. Nothing to stop for, and it costs you no extra time.</p>
+      </div>
+      <div class="card">
+        <span class="card-lbl">Twice a week, 30 to 40 mins</span>
+        <div class="rhythm-time">Afternoons</div>
+        <p>The thinking side. Record a voiceover, photograph a framed print, and do the CapCut edits from the morning footage.</p>
+      </div>
+      <div class="card">
+        <span class="card-lbl">Instagram and Facebook</span>
+        <div class="rhythm-time">3 a week</div>
+        <p>Every post goes to both. You're not on Facebook yet, so this is an easy early win: the same content reaching a whole new set of people.</p>
+      </div>
+    </div>
+    <div class="week-mix reveal">
+      <span class="week-mix-lbl">Each week</span>
+      <div class="week-mix-items">
+        <span class="pill">1 process reel</span>
+        <span class="pill">1 Meaning post</span>
+        <span class="pill">1 print post</span>
+      </div>
+      <div class="week-mix-note">We only build on this once three a week feels like habit.</div>
+    </div>
+  </section>
+
+  <!-- 07 FIRST TWO WEEKS -->
+  <section class="section" id="start">
+    <div class="section-head reveal">
+      <div class="section-num gold">07</div>
+      <div class="section-head-text">
+        <h2 class="section-h2">Your first <em>two weeks.</em></h2>
+        <div class="section-meta">Six posts to get you started</div>
+      </div>
+    </div>
+    <div class="starter reveal">
+      <div class="post">
+        <div class="post-num">1</div>
+        <div>
+          <h3>Your anchor reel: "notice the small things"</h3>
+          <p>A time-lapse under your own voice, talking about the idea behind the work. Alongside this, we'll ask Gormleys for the original studio reel file so you can post it on your own page too, since it's already proven.</p>
+        </div>
+        <div class="post-tags"><span class="pill teal">The Meaning</span><span class="pill">Reel</span></div>
+      </div>
+      <div class="post">
+        <div class="post-num">2</div>
+        <div>
+          <h3>The wilting flowers</h3>
+          <p>A Meaning carousel built around the flowers piece. It's the clearest example of the whole idea.</p>
+        </div>
+        <div class="post-tags"><span class="pill teal">The Meaning</span><span class="pill">Carousel</span></div>
+      </div>
+      <div class="post">
+        <div class="post-num">3</div>
+        <div>
+          <h3>How a painting becomes a print</h3>
+          <p>From the original to the printed, signed and packed piece.</p>
+        </div>
+        <div class="post-tags"><span class="pill blush">On Your Wall</span><span class="pill">Reel</span></div>
+      </div>
+      <div class="post">
+        <div class="post-num">4</div>
+        <div>
+          <h3>One detail, up close</h3>
+          <p>Craft and texture, set to music, with no talking.</p>
+        </div>
+        <div class="post-tags"><span class="pill gold">In the Making</span><span class="pill">Reel</span></div>
+      </div>
+      <div class="post">
+        <div class="post-num">5</div>
+        <div>
+          <h3>A framed print in a home</h3>
+          <p>The reminder on your wall, shown for real.</p>
+        </div>
+        <div class="post-tags"><span class="pill blush">On Your Wall</span><span class="pill">Photo</span></div>
+      </div>
+      <div class="post">
+        <div class="post-num">6</div>
+        <div>
+          <h3>5am in the studio</h3>
+          <p>A first gentle step into The Quiet Hours, as a story or a short reel. We'll see how it feels and how people respond.</p>
+        </div>
+        <div class="post-tags"><span class="pill slate">The Quiet Hours</span><span class="pill">Story / Reel</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 MEASURE -->
+  <section class="section" id="measure">
+    <div class="section-head reveal">
+      <div class="section-num">08</div>
+      <div class="section-head-text">
+        <h2 class="section-h2">How we'll know <em>it's working.</em></h2>
+        <div class="section-meta">Simple to check, no ad spend</div>
+      </div>
+    </div>
+    <div class="signals reveal">
+      <div class="signal key"><h3>Saves</h3><p>The one that matters most. Someone saving a post is telling you "I want that on my wall".</p></div>
+      <div class="signal"><h3>Reach</h3><p>How many new people are seeing the work.</p></div>
+      <div class="signal"><h3>Profile visits</h3><p>People curious enough to look further.</p></div>
+      <div class="signal"><h3>New follows</h3><p>People choosing to keep seeing it.</p></div>
+      <div class="signal"><h3>Link clicks</h3><p>Visits to the print pages, once the shop is live.</p></div>
+    </div>
+    <div class="callout reveal">
+      <div class="callout-title">Coming up</div>
+      <ul>
+        <li><strong>Your print shop.</strong> Once it's live, we'll add the link to your bio and to the On Your Wall posts.</li>
+        <li><strong>The Gormleys reel.</strong> We'll request the original file so you can share it on your own page.</li>
+        <li><strong>Questions about any of this?</strong> Just message me, happy to talk any of it through.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="doc-foot">
+    <div class="doc-foot-tagline">Create<span>/</span>Attract<span>/</span>Systemise<span>/</span></div>
+    <div class="doc-foot-meta">Base Brands · Organic Social Strategy · Stephen Johnson · 2026<br>Prepared by Fee Chandler-Nolze</div>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  var nav = document.getElementById('navbar');
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav-link'));
+  var targets = links.map(function (l) { return document.querySelector(l.getAttribute('href')); });
+  function onScroll() {
+    nav.classList.toggle('scrolled', window.scrollY > 10);
+    var y = window.scrollY + window.innerHeight * 0.35, idx = -1;
+    targets.forEach(function (t, i) { if (t && t.offsetTop <= y) idx = i; });
+    links.forEach(function (l, i) { l.classList.toggle('active', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { threshold: 0.12 });
+  els.forEach(function (e) { io.observe(e); });
+})();
+</script>
+</body>
+</html>

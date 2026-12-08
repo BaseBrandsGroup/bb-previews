@@ -723,3 +723,6 @@ html.lenis, html.lenis body { height: auto; }
 .answer-line.wide { max-width: 40ch; font-size: var(--step-1); line-height: 1.5; font-weight: 500; }
 .answer-line.wide .kw { font-size: 1.2em; }
 .body-cols .col { display: grid; gap: 1rem; }
+
+.em-doc { margin-top: 1.6rem; display: grid; gap: .8rem; justify-items: start; max-width: 46ch; }
+.em-doc p { font-size: .95rem; opacity: .85; margin: 0; }

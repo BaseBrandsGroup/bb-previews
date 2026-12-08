@@ -185,6 +185,26 @@ h1 em, h2 em { font-family: var(--serif); font-style: italic; font-weight: 500; 
 .divider { padding: 120px 0 130px; }
 .divider .lead { max-width: 620px; }
 
+.pcard.c5 { background: var(--gold); color: var(--ink); }
+.pcard.c5 .pcard-n { color: var(--ink); }
+.pcard.c5 h3 em { color: #fff; }
+.pcard.c5 .pcard-main > p { color: rgba(0,11,38,.78); }
+.pcard.c5 .pcard-side { background: var(--ink); color: #fff; }
+.pcard.c5 .k { color: var(--gold); }
+.pcard.c5 .cta-line { background: rgba(255,255,255,.06); border-left: 3px solid var(--gold); border-radius: 0 12px 12px 0; padding: 13px 16px; font-size: 15px; line-height: 1.45; color: rgba(255,255,255,.88); font-style: normal; }
+.pcard.c5 .cta-line small { display: block; font-size: 10.5px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.45); margin-bottom: 4px; }
+.pcard.c5 .pcard-why { color: var(--gold); font-size: 21px; }
+.pcard-how { margin-top: 22px; display: flex; flex-direction: column; gap: 8px; max-width: 460px; }
+.pcard-how div { display: flex; gap: 12px; font-size: 15px; line-height: 1.45; color: rgba(0,11,38,.8); }
+.pcard-how div b { color: var(--ink); }
+.pcard-how div::before { content: '+'; font-weight: 700; }
+
+.goal.sell { background: rgba(220,173,103,.12); }
+.sell-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 16px; }
+.sell-status { font-size: 14px; color: rgba(0,20,63,.65); }
+.sell-status b { color: var(--navy); }
+.ptick.sellbtn .tk { border-color: var(--ink); }
+
 /* word brighten */
 .brighten { margin-top: 30px; font-family: var(--head); font-weight: 700; font-size: clamp(26px, 3.3vw, 40px); letter-spacing: -0.04em; line-height: 1.15; max-width: 640px; }
 .brighten .bw { color: rgba(0,20,63,.16); transition: color .4s ease; }
@@ -468,7 +488,7 @@ footer .tag i { font-style: normal; color: var(--gold); margin: 0 6px; }
     </div>
     <div class="stats rv" id="stats">
       <div class="stat"><b>1</b><span>idea that every post comes back to</span></div>
-      <div class="stat"><b>4</b><span>content pillars, so you always know what to post</span></div>
+      <div class="stat"><b>5</b><span>content pillars, so you always know what to post</span></div>
       <div class="stat"><b>3<i>/wk</i></b><span>posts to start with, shared to both platforms</span></div>
       <div class="stat"><b>6</b><span>starter posts so you can begin straight away</span></div>
     </div>
@@ -503,6 +523,11 @@ footer .tag i { font-style: normal; color: var(--gold); margin: 0 6px; }
             <button class="ptick blush" data-post="print" aria-pressed="false"><span class="tk"></span>A print post</button>
           </div>
         </div>
+        <div class="goal sell">
+          <div class="goal-h"><h3>Invite people to buy</h3><span class="aim">Every week or two</span></div>
+          <p>One Bring One Home post with a clear ask. A print, a line on what it means, and how to get one.</p>
+          <div class="sell-row"><button class="ptick sellbtn" id="sellTick" aria-pressed="false"><span class="tk"></span>I've posted a sell post</button><span class="sell-status" id="sellStatus"></span></div>
+        </div>
         <div class="goals-foot"><span>Your ticks save on this device and clear each Monday.</span><button id="wkReset">Clear this week</button></div>
       </div>
 
@@ -526,7 +551,7 @@ footer .tag i { font-style: normal; color: var(--gold); margin: 0 6px; }
   <div class="wrap">
     <span class="eyebrow rv">The thinking behind it</span>
     <h2 class="rv">Read this once. <em>Come back to the top each day.</em></h2>
-    <p class="lead rv">Everything below explains why the week looks the way it does: the idea, who it's for, the four types of post and your first six posts.</p>
+    <p class="lead rv">Everything below explains why the week looks the way it does: the idea, who it's for, the five types of post and your first six posts.</p>
   </div>
 </section>
 
@@ -584,8 +609,8 @@ footer .tag i { font-style: normal; color: var(--gold); margin: 0 6px; }
 
 <section class="band cream round" id="pillars">
   <div class="wrap">
-    <span class="eyebrow rv">The four content pillars</span>
-    <h2 class="rv">Four things to post about. <em>Every week.</em></h2>
+    <span class="eyebrow rv">The five content pillars</span>
+    <h2 class="rv">Five things to post about. <em>One of them sells.</em></h2>
     <p class="lead rv">Every post sits under one of these, so you'll never be staring at your phone wondering what to share.</p>
     <div class="stack">
       <article class="pcard c1" data-pcard>
@@ -625,7 +650,7 @@ footer .tag i { font-style: normal; color: var(--gold); margin: 0 6px; }
           <div class="pcard-main">
             <div class="pcard-top"><span class="pcard-n">03</span><span class="chip plain">Prints, softly</span></div>
             <h3>On Your <em>Wall</em></h3>
-            <p>Where people quietly buy. Once your print shop is live, these posts link straight to it.</p>
+            <p>Prints, softly. These posts help people picture your work in their home, so the ask in pillar five feels natural.</p>
           </div>
           <div class="pcard-side">
             <div class="k">Looks like</div>
@@ -648,6 +673,27 @@ footer .tag i { font-style: normal; color: var(--gold); margin: 0 6px; }
             <div class="idea">The early starts</div>
             <div class="idea">The stillness before the house wakes</div>
             <div class="pcard-why">The human thread that makes people follow along.</div>
+          </div>
+        </div>
+      </article>
+      <article class="pcard c5" data-pcard>
+        <div class="pcard-inner">
+          <div class="pcard-main">
+            <div class="pcard-top"><span class="pcard-n">05</span><span class="chip" style="background:var(--ink);color:var(--gold)">The ask · every week or two</span></div>
+            <h3>Bring One <em>Home</em></h3>
+            <p>The one post where you simply invite people to buy a print. Everything else builds up to this, and it only works because the other four are doing their job.</p>
+            <div class="pcard-how">
+              <div><span><b>One print, front and centre.</b> Framed on a wall if you can, so people can picture it in their own home.</span></div>
+              <div><span><b>A line on what it means</b>, then a plain, friendly ask.</span></div>
+              <div><span><b>No prices in the post.</b> Let the shop or a message handle that for now.</span></div>
+            </div>
+          </div>
+          <div class="pcard-side">
+            <div class="k">Ways to ask</div>
+            <div class="cta-line"><small>Once the shop is live</small>Prints of this one are in my shop. The link's in my bio if you'd like one for your wall.</div>
+            <div class="cta-line"><small>Until then</small>A few prints of this one are available. Send me a message if you'd like one.</div>
+            <div class="cta-line"><small>Around Christmas or birthdays</small>A print makes a thoughtful gift. Message me and I'll get one signed and sent out.</div>
+            <div class="pcard-why">People often just need asking. Once every week or two is plenty.</div>
           </div>
         </div>
       </article>
@@ -730,6 +776,7 @@ footer .tag i { font-style: normal; color: var(--gold); margin: 0 6px; }
         <span class="chip gold">1 process reel</span>
         <span class="chip teal">1 Meaning post</span>
         <span class="chip blush">1 print post</span>
+        <span class="chip plain">+ a sell post every week or two</span>
       </div>
       <small>We only build on this once three a week feels like habit.</small>
     </div>
@@ -801,7 +848,7 @@ footer .tag i { font-style: normal; color: var(--gold); margin: 0 6px; }
       <div class="sig rv"><h3>Reach</h3><p>How many new people are seeing the work.</p></div>
       <div class="sig rv"><h3>Profile visits</h3><p>People curious enough to look further.</p></div>
       <div class="sig rv"><h3>New follows</h3><p>People choosing to keep seeing your work.</p></div>
-      <div class="sig rv"><h3>Link clicks</h3><p>Visits to your print pages, once the shop is live.</p></div>
+      <div class="sig rv"><h3>Enquiries and clicks</h3><p>Messages about prints now, and clicks to your print pages once the shop is live. Check these after each sell post.</p></div>
     </div>
     <div class="next-wrap">
       <div class="next rv">
@@ -867,7 +914,24 @@ footer .tag i { font-style: normal; color: var(--gold); margin: 0 6px; }
   var pticks=[].slice.call(document.querySelectorAll('.ptick'));
   pticks.forEach(function(b){b.addEventListener('click',function(){var k=b.dataset.post;wk.post[k]=!wk.post[k];saveWk();renderWk()})});
   document.getElementById('wkReset').addEventListener('click',function(){wk={week:monday(),film:0,make:0,post:{}};saveWk();renderWk()});
+  var SK='bb-sj-lastsell', lastSell=null;
+  try{lastSell=localStorage.getItem(SK)}catch(e){}
+  function daysSinceSell(){if(!lastSell)return null;var d=new Date();d.setHours(0,0,0,0);return Math.round((d-new Date(lastSell+'T00:00:00'))/864e5)}
+  function sellDue(){var n=daysSinceSell();return n===null||n>=10}
+  var sellTick=document.getElementById('sellTick');
+  sellTick.addEventListener('click',function(){
+    if(wk.post.sell){wk.post.sell=false;lastSell=wk.prevSell||null;}
+    else {wk.prevSell=lastSell;var d=new Date();lastSell=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');wk.post.sell=true;}
+    try{lastSell?localStorage.setItem(SK,lastSell):localStorage.removeItem(SK)}catch(e){}
+    saveWk();renderWk();
+  });
   function renderWk(){
+    sellTick.setAttribute('aria-pressed',!!wk.post.sell);
+    var n=daysSinceSell(), st=document.getElementById('sellStatus');
+    if(wk.post.sell) st.innerHTML='<b>Done this week.</b> Next one in a week or two.';
+    else if(n===null) st.innerHTML='<b>Due now.</b> This would be your first one.';
+    else if(n>=10) st.innerHTML='<b>Due now.</b> Your last one was '+n+' days ago.';
+    else st.innerHTML='Last one '+(n===0?'today':n===1?'yesterday':n+' days ago')+'. <b>Not due yet.</b>';
     dotBoxes.forEach(function(box){var g=box.dataset.goal;[].forEach.call(box.children,function(b,i){b.setAttribute('aria-pressed',i<(wk[g]||0))})});
     pticks.forEach(function(b){b.setAttribute('aria-pressed',!!wk.post[b.dataset.post])});
     var done=Math.min(5,wk.film||0)+Math.min(2,wk.make||0)+['process','meaning','print'].filter(function(k){return wk.post[k]}).length;
@@ -885,12 +949,14 @@ footer .tag i { font-style: normal; color: var(--gold); margin: 0 6px; }
       if(!wk.post.process){h='Edit a reel.';p='Open CapCut and turn some of your morning footage into a process reel. Text on screen and music is enough. If you want your voice on it, record it on your walk with Axel.';}
       else if(!wk.post.meaning){h='Make a Meaning post.';p='Pick a few detail shots of one piece and write a line or two about why you painted it. That’s a carousel ready to share.';}
       else if(!wk.post.print){h='Photograph a framed print.';p='In good light, ideally somewhere in your home. That’s a print post ready to go.';}
+      else if(sellDue()&&!wk.post.sell){h='Get a sell post ready.';p='Photograph one print framed on a wall in good light and write a line about what it means. That\u2019s your Bring One Home post ready to go.';}
       else {h='Get ahead for next week.';p='Record a voiceover on your walk, or edit some footage. Whatever you make now gives you an easy start on Monday.';}
     }
     if(a==='post'){
       var left=['process','meaning','print'].filter(function(k){return !wk.post[k]});
-      if(left.length){var k=left[0];h='Post '+NAMES[k][0]+'.';p=NAMES[k][1]+' Share it to Instagram and Facebook.';}
-      else {h='You’ve done all three this week.';p='Anything else is a bonus. A story from the studio is a lovely extra.';}
+      if(sellDue() && !wk.post.sell){h='Invite people to buy a print.';p='It\u2019s been a week or two, so today\u2019s a good day for a Bring One Home post. One print, a line on what it means, and a friendly ask: send me a message, or the link in my bio once the shop is live. No prices in the post.';left=[];}
+      else if(left.length){var k=left[0];h='Post '+NAMES[k][0]+'.';p=NAMES[k][1]+' Share it to Instagram and Facebook.';}
+      else if(!h){h='You’ve done all three this week.';p='Anything else is a bonus. A story from the studio is a lovely extra.';}
       var ns=nextStarter(); if(ns&&left.length) extra='<div class="nextup">Still on your first six? Try <a href="#start">'+ns+' →</a></div>';
     }
     if(a==='none'){h='That’s completely fine.';p='Paint, rest, and pick it back up tomorrow. Nothing here runs on a deadline.';}

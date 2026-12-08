@@ -718,3 +718,8 @@ html.lenis, html.lenis body { height: auto; }
 .date-item.hot .date-day { background: var(--orange-deep); color: #fff; }
 .date-item span.t { font-size: 15px; line-height: 1.45; }
 .date-item span.t b { display: block; font-weight: 600; }
+
+/* Longer statement under the pain cards */
+.answer-line.wide { max-width: 40ch; font-size: var(--step-1); line-height: 1.5; font-weight: 500; }
+.answer-line.wide .kw { font-size: 1.2em; }
+.body-cols .col { display: grid; gap: 1rem; }

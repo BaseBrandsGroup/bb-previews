@@ -83,6 +83,15 @@ footer{padding-block:40px 100px;color:var(--muted);font-size:14px}
   ol.track li{padding:4px 0 0 46px}
   ol.track li::after{top:30px;left:14px;width:2px;height:calc(100% + 18px - 30px);right:auto}
 }
+
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.tabs a{color:#fff;text-decoration:none;border:1px solid var(--line);padding:10px 16px;font-size:15px;font-weight:700}
+.tabs a.on{background:var(--pink);border-color:var(--pink)}
+.newads{display:flex;flex-wrap:wrap;gap:24px;align-items:center;background:var(--panel);border:1px solid var(--pink);padding:24px}
+.newads .imgs{display:flex;gap:8px;flex:1 1 320px;min-width:0}
+.newads .imgs img{width:25%;min-width:0;height:auto;aspect-ratio:4/5;object-fit:cover;display:block}
+.newads .txt{flex:1 1 280px;min-width:0}
+.newads p{margin:6px 0 12px;color:var(--soft)}
 </style>
 </head>
 <body>
@@ -92,6 +101,7 @@ footer{padding-block:40px 100px;color:var(--muted);font-size:14px}
 <span class="logo"><img src="images/logo.png" alt="The Theatre Workshop logo" width="44" height="44"><span>The<br>Theatre<br>Workshop</span></span>
 <span>× Base Brands · Updated 8 December 2026</span>
 </div>
+<nav class="tabs" aria-label="Sections"><a class="on" href="overview.html">Overview</a><a href="ad-content.html">Ad content</a><a href="playbook/">Review doc</a></nav>
 <span class="label">Campaign checkpoint</span>
 <h1>Your January campaign: <strong>where we're at</strong></h1>
 <p class="intro">A quick look at everything we've built so far, what's coming next, and the few things we need from you to go live.</p>
@@ -127,17 +137,25 @@ footer{padding-block:40px 100px;color:var(--muted);font-size:14px}
 </section>
 
 <section>
+<p class="kicker">New</p>
+<h2>Your launch graphics are ready</h2>
+<div class="newads"><div class="imgs"><img src="ads/ttw-a-feed.jpg" alt=""><img src="ads/ttw-b-feed.jpg" alt=""><img src="ads/ttw-c-feed.jpg" alt=""><img src="ads/ttw-d-feed.jpg" alt=""></div>
+<div class="txt"><h3>4 photo ads, made from your photos</h3><p>In feed and story sizes, ready to run alongside your videos.</p><a href="ad-content.html" style="font-weight:700">See your ad content →</a></div></div>
+</section>
+
+<section>
 <p class="kicker">Status</p>
 <h2>Where everything stands</h2>
 <div class="board">
 <div class="col done">
-<h3>Done <small>10</small></h3>
+<h3>Done <small>11</small></h3>
 <ul>
 <li>Campaign plan and key dates</li>
 <li>Birmingham focus, with the afternoon class featured</li>
 <li>Waitlist and thank-you pages drafted</li>
 <li>All 5 emails written in your voice</li>
 <li>4 video scripts written for you and the team</li>
+<li>4 launch graphics made from your photos</li>
 <li>Your Growth Engine account set up</li>
 <li>Your feedback added<small>Exams, venues, what to wear, Email 3</small></li>
 <li>Places, term date and trial details<small>20 afternoon places · term starts Sat 9 Jan · £50 two-week trial, then £93 a month</small></li>

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Ad Content | The Theatre Workshop × Base Brands</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#050407;--panel:#120B14;--pink:#E30050;--pinkHi:#FF3D7F;--line:#3A1A2C;--soft:#E9E4EE;--muted:#B7AEBF;--green:#3FCB7E}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Mulish,Muli,system-ui,sans-serif;color:#fff;background:var(--ink);line-height:1.55;font-size:17px}
+a{color:var(--pinkHi)}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+header{padding-block:28px 56px}
+.brand{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--muted)}
+.brand .logo{display:flex;align-items:center;gap:12px;color:#fff;font-weight:900;text-transform:uppercase;font-size:14px;line-height:1.05}
+.brand img{width:44px;height:44px;display:block}
+.label{display:inline-block;background:var(--pink);color:#fff;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:7px 12px;margin-top:44px}
+h1{font-weight:300;font-size:clamp(36px,6vw,62px);line-height:1.05;margin:18px 0 14px;text-wrap:balance}
+h1 strong{font-weight:900}
+.intro{font-size:19px;font-weight:300;color:var(--soft);max-width:660px;margin:0}
+.kicker{font-size:13px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--pinkHi);margin:0 0 6px}
+h2{font-weight:900;font-size:clamp(26px,3.6vw,36px);line-height:1.1;margin:0 0 20px;text-wrap:balance}
+h3{font-weight:900;font-size:19px;margin:0 0 6px}
+section{padding-block:56px;border-top:1px solid var(--line)}
+
+/* progress */
+ol.track{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:0;counter-reset:s}
+ol.track li{position:relative;padding:44px 10px 0 0;min-width:0;font-size:15px;font-weight:600;color:var(--muted);counter-increment:s}
+ol.track li::before{content:counter(s);position:absolute;top:0;left:0;width:30px;height:30px;border-radius:50%;border:2px solid var(--line);background:var(--ink);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:var(--muted);z-index:1}
+ol.track li::after{content:"";position:absolute;top:14px;left:30px;right:0;height:2px;background:var(--line)}
+ol.track li:last-child::after{display:none}
+ol.track li small{display:block;font-weight:400;font-size:13px;margin-top:2px}
+ol.track li.done{color:#fff}
+ol.track li.done::before{content:"✓";background:var(--pink);border-color:var(--pink);color:#fff}
+ol.track li.done::after{background:var(--pink)}
+ol.track li.now{color:#fff}
+ol.track li.now::before{background:#fff;border-color:#fff;color:var(--pink)}
+ol.track li.now span{display:inline-block;background:#fff;color:var(--pink);font-size:11px;font-weight:900;letter-spacing:1px;text-transform:uppercase;padding:2px 6px;margin-top:6px}
+
+/* walkthrough */
+.walk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+a.stop{display:flex;gap:16px;align-items:flex-start;text-decoration:none;color:#fff;background:var(--panel);border:1px solid var(--line);padding:22px;min-width:0;transition:border-color .2s}
+a.stop:hover{border-color:var(--pink)}
+a.stop .n{flex:0 0 auto;width:40px;height:40px;background:var(--pink);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px}
+a.stop p{margin:0;font-size:15px;color:var(--muted)}
+a.stop .go{display:block;margin-top:8px;font-size:14px;font-weight:700;color:var(--pinkHi)}
+
+/* status board */
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.col{background:var(--panel);border-top:4px solid var(--line);padding:22px;min-width:0}
+.col.done{border-top-color:var(--green)}
+.col.prog{border-top-color:#F5B83D}
+.col.you{border-top-color:var(--pink)}
+.col h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.col h3 small{font-size:13px;font-weight:700;color:var(--muted)}
+.col ul{list-style:none;margin:12px 0 0;padding:0}
+.col li{padding:10px 0 10px 26px;border-top:1px solid var(--line);font-size:15px;position:relative;color:var(--soft)}
+.col li::before{position:absolute;left:0;top:10px;font-weight:900}
+.col.done li::before{content:"✓";color:var(--green)}
+.col.prog li::before{content:"◐";color:#F5B83D}
+.col.you li::before{content:"→";color:var(--pinkHi)}
+.col li small{display:block;color:var(--muted);font-size:13px}
+
+/* dates */
+.dates{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:0;border:1px solid var(--pink)}
+.dates div{padding:18px;border:1px solid var(--pink);min-width:0}
+.dates b{display:block;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--pinkHi);margin-bottom:4px}
+.dates .key{background:var(--pink)}
+.dates .key b{color:#fff}
+
+.next{background:var(--pink);padding:32px;margin-top:8px}
+.next h2{margin-bottom:10px}
+.next p{margin:0 0 10px;max-width:700px}
+.next a{color:#fff;font-weight:700}
+footer{padding-block:40px 100px;color:var(--muted);font-size:14px}
+
+@media (max-width:860px){
+  ol.track{grid-template-columns:1fr;gap:18px}
+  ol.track li{padding:4px 0 0 46px}
+  ol.track li::after{top:30px;left:14px;width:2px;height:calc(100% + 18px - 30px);right:auto}
+}
+
+/* ad content */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.tabs a{color:#fff;text-decoration:none;border:1px solid var(--line);padding:10px 16px;font-size:15px;font-weight:700}
+.tabs a.on{background:var(--pink);border-color:var(--pink)}
+.ads{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px}
+.ad{background:var(--panel);border:1px solid var(--line);min-width:0;display:flex;flex-direction:column}
+.ad img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.ad div{padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.ad h3{font-size:17px}
+.ad p{margin:0;font-size:14px;color:var(--muted)}
+.ad .links{display:flex;gap:14px;font-size:14px;font-weight:700}
+.stories{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:16px}
+.stories img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border:1px solid var(--line)}
+.box{background:var(--panel);border-left:4px solid var(--pink);padding:20px 24px;color:var(--soft);font-size:16px}
+.box p{margin:0 0 8px}.box p:last-child{margin:0}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+<div class="brand">
+<span class="logo"><img src="images/logo.png" alt="The Theatre Workshop logo" width="44" height="44"><span>The<br>Theatre<br>Workshop</span></span>
+<span>× Base Brands · Updated 8 December 2026</span>
+</div>
+<nav class="tabs" aria-label="Sections"><a href="overview.html">Overview</a><a class="on" href="ad-content.html">Ad content</a><a href="playbook/">Review doc</a></nav>
+<span class="label">Ad content</span>
+<h1>Your launch graphics, <strong>made from your photos</strong></h1>
+<p class="intro">Four photo ads to run alongside your video ads. Each one speaks to a different reason parents sign up, so we can see which works best and put the budget behind it.</p>
+</header>
+
+<main class="wrap">
+
+<section>
+<p class="kicker">Feed ads</p>
+<h2>For Facebook and Instagram feeds</h2>
+<div class="ads"><div class="ad"><img src="ads/ttw-a-feed.jpg" alt="Ad: Trials are back" loading="lazy"><div><h3>1 · Trials are back</h3><p>Our main angle: trials were closed this year because of demand, and they reopen in January.</p><span class="links"><a href="ads/ttw-a-feed.jpg" target="_blank" rel="noopener">Feed size</a><a href="ads/ttw-a-story.jpg" target="_blank" rel="noopener">Story size</a></span></div></div><div class="ad"><img src="ads/ttw-b-feed.jpg" alt="Ad: Only 20 places" loading="lazy"><div><h3>2 · Only 20 places</h3><p>Scarcity for the Saturday afternoon class. This one mentions 4 January, so we swap it out once trials open.</p><span class="links"><a href="ads/ttw-b-feed.jpg" target="_blank" rel="noopener">Feed size</a><a href="ads/ttw-b-story.jpg" target="_blank" rel="noopener">Story size</a></span></div></div><div class="ad"><img src="ads/ttw-c-feed.jpg" alt="Ad: Quiet at home, centre stage on Saturdays" loading="lazy"><div><h3>3 · Quiet at home, centre stage on Saturdays</h3><p>For parents who want their child to grow in confidence.</p><span class="links"><a href="ads/ttw-c-feed.jpg" target="_blank" rel="noopener">Feed size</a><a href="ads/ttw-c-story.jpg" target="_blank" rel="noopener">Story size</a></span></div></div><div class="ad"><img src="ads/ttw-d-feed.jpg" alt="Ad: 3 hours, 3 skills" loading="lazy"><div><h3>4 · 3 hours, 3 skills</h3><p>What your child gets every Saturday, plus your three show venues.</p><span class="links"><a href="ads/ttw-d-feed.jpg" target="_blank" rel="noopener">Feed size</a><a href="ads/ttw-d-story.jpg" target="_blank" rel="noopener">Story size</a></span></div></div></div>
+</section>
+
+<section>
+<p class="kicker">Story ads</p>
+<h2>The same four, sized for Stories and Reels</h2>
+<div class="stories"><a href="ads/ttw-a-story.jpg" target="_blank" rel="noopener"><img src="ads/ttw-a-story.jpg" alt="Story ad: Trials are back" loading="lazy"></a><a href="ads/ttw-b-story.jpg" target="_blank" rel="noopener"><img src="ads/ttw-b-story.jpg" alt="Story ad: Only 20 places" loading="lazy"></a><a href="ads/ttw-c-story.jpg" target="_blank" rel="noopener"><img src="ads/ttw-c-story.jpg" alt="Story ad: Quiet at home, centre stage on Saturdays" loading="lazy"></a><a href="ads/ttw-d-story.jpg" target="_blank" rel="noopener"><img src="ads/ttw-d-story.jpg" alt="Story ad: 3 hours, 3 skills" loading="lazy"></a></div>
+</section>
+
+<section>
+<p class="kicker">Video</p>
+<h2>Your video ads are next</h2>
+<div class="box">
+<p>Once Alice has added your footage and filmed scripts to the <a href="https://drive.google.com/drive/folders/1WghOnNG32lqzaaJywfKTWX9ZtzRuwe4S?usp=drive_link" target="_blank" rel="noopener">Drive folder</a>, we'll edit them, add captions and lay your class clips over the top. They'll appear here for you to check.</p>
+<p>Please check: are you happy for the children in these photos to appear in ads? We've only used photos you sent over for this, but it's worth a quick double-check with parents.</p>
+</div>
+</section>
+
+</main>
+
+<footer class="wrap">Prepared by Fee at Base Brands for The Theatre Workshop</footer>
+
+</body>
+</html>

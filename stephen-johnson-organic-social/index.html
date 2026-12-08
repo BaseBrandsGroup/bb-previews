@@ -205,6 +205,13 @@ h1 em, h2 em { font-family: var(--serif); font-style: italic; font-weight: 500; 
 .sell-status b { color: var(--navy); }
 .ptick.sellbtn .tk { border-color: var(--ink); }
 
+.capt { display: block; }
+.capt-list { counter-reset: c; margin-top: 18px; display: flex; flex-direction: column; gap: 12px; }
+.capt-list li { counter-increment: c; position: relative; padding-left: 40px; font-size: 15.5px; color: rgba(0,20,63,.72); line-height: 1.5; }
+.capt-list li b { color: var(--navy); }
+.capt-list li::before { content: '0' counter(c); position: absolute; left: 0; top: 0; font-family: var(--head); font-weight: 700; font-size: 17px; color: var(--gold); letter-spacing: -0.04em; }
+.capt small { display: block; margin-top: 18px; }
+
 /* word brighten */
 .brighten { margin-top: 30px; font-family: var(--head); font-weight: 700; font-size: clamp(26px, 3.3vw, 40px); letter-spacing: -0.04em; line-height: 1.15; max-width: 640px; }
 .brighten .bw { color: rgba(0,20,63,.16); transition: color .4s ease; }
@@ -342,7 +349,8 @@ footer > * { position: relative; }
 .mix h3 { font-size: 24px; }
 .mix h3 em { font-family: var(--serif); font-style: italic; font-weight: 500; color: var(--teal); letter-spacing: -0.01em; }
 .mix-items { display: flex; flex-wrap: wrap; gap: 8px; }
-.mix-items .chip { font-size: 13.5px; padding: 8px 14px; border-radius: 20px; }
+.mix-items { min-width: 0; }
+.mix-items .chip { font-size: 13.5px; padding: 8px 14px; border-radius: 20px; white-space: normal; }
 .mix small { flex-basis: 100%; font-size: 14px; color: rgba(0,20,63,.55); }
 
 /* FIRST POSTS */
@@ -478,16 +486,17 @@ footer .tag i { font-style: normal; color: var(--gold); margin: 0 6px; }
     </div>
     <div class="badge rv"><b>Base Brands</b><span>Organic Social Strategy</span></div>
     <h1 class="rv">Notice the <em>small things.</em></h1>
-    <p class="lead rv">Stephen, this is your social plan in one place. It's built around the way you already work, the early mornings in the studio and the paintings themselves, so posting becomes a small part of your day rather than a second job.</p>
+    <p class="lead rv">Stephen, this is your social plan in one place. It's built around how you already work: the early mornings in the studio and the paintings themselves. Most of it happens while you paint.</p>
     <a class="hero-cta rv" href="#today">What shall I do today? <span>↓</span></a>
     <div class="meta rv">
       <div><span>Prepared for</span><b>Stephen Johnson</b></div>
       <div><span>Prepared by</span><b>Fee, Base Brands</b></div>
       <div><span>Where</span><b>Instagram &amp; Facebook</b></div>
       <div><span>Ad spend</span><b>None, all organic</b></div>
+      <div><span>Date</span><b>December 2026</b></div>
     </div>
     <div class="stats rv" id="stats">
-      <div class="stat"><b>1</b><span>idea that every post comes back to</span></div>
+      <div class="stat"><b>5<i>am</i></b><span>to 11:30am, your painting time, stays untouched</span></div>
       <div class="stat"><b>5</b><span>content pillars, so you always know what to post</span></div>
       <div class="stat"><b>3<i>/wk</i></b><span>posts to start with, shared to both platforms</span></div>
       <div class="stat"><b>6</b><span>starter posts so you can begin straight away</span></div>
@@ -498,7 +507,7 @@ footer .tag i { font-style: normal; color: var(--gold); margin: 0 6px; }
 <section class="band cream round" id="today">
   <div class="wrap">
     <span class="eyebrow rv">Your week, at a glance</span>
-    <h2 class="rv">Your week. <em>Whatever days suit you.</em></h2>
+    <h2 class="rv">Your week, <em>on whatever days suit you.</em></h2>
     <p class="lead rv">No set days and no schedule to keep up with. Here's roughly what a good week looks like. Tick things off as you go, on whichever days work.</p>
 
     <div class="wk">
@@ -516,7 +525,7 @@ footer .tag i { font-style: normal; color: var(--gold); margin: 0 6px; }
         </div>
         <div class="goal">
           <div class="goal-h"><h3>Post</h3><span class="aim">About 3 a week · Instagram + Facebook</span></div>
-          <p>One of each if you can. Any order, any day.</p>
+          <p>Ideally one of each, in any order. Now and then, a Quiet Hours post can stand in for any of them.</p>
           <div class="dots" id="postTicks">
             <button class="ptick" data-post="process" aria-pressed="false"><span class="tk"></span>A process reel</button>
             <button class="ptick teal" data-post="meaning" aria-pressed="false"><span class="tk"></span>A Meaning post</button>
@@ -525,10 +534,10 @@ footer .tag i { font-style: normal; color: var(--gold); margin: 0 6px; }
         </div>
         <div class="goal sell">
           <div class="goal-h"><h3>Invite people to buy</h3><span class="aim">Every week or two</span></div>
-          <p>One Bring One Home post with a clear ask. A print, a line on what it means, and how to get one.</p>
+          <p>One Bring One Home post with a clear ask. In the weeks you do one, it takes the place of your print post.</p>
           <div class="sell-row"><button class="ptick sellbtn" id="sellTick" aria-pressed="false"><span class="tk"></span>I've posted a sell post</button><span class="sell-status" id="sellStatus"></span></div>
         </div>
-        <div class="goals-foot"><span>Your ticks save on this device and clear each Monday.</span><button id="wkReset">Clear this week</button></div>
+        <div class="goals-foot"><span>Ticks are saved on the phone or laptop you tick them on, and clear each Monday.</span><button id="wkReset">Clear this week</button></div>
       </div>
 
       <aside class="helper rv">
@@ -543,15 +552,16 @@ footer .tag i { font-style: normal; color: var(--gold); margin: 0 6px; }
         <div class="answer" id="answer" aria-live="polite"></div>
       </aside>
     </div>
-    <div class="alldays rv"><span><b>Any day, if you fancy it:</b> pop an offcut from the studio on your Instagram stories. Raw and unpolished is perfect.</span></div>
+    <div class="alldays rv"><span><b>A few times a week, about 10 minutes:</b> reply to comments and messages, and leave a genuine comment on a few accounts your buyers follow, such as galleries, framers and other artists. Conversations are one of the main ways a small account grows without ads.</span></div>
+    <div class="alldays rv"><span><b>Any day, if you fancy it:</b> pop an offcut from the studio on your Instagram stories. It doesn't need editing.</span></div>
   </div>
 </section>
 
 <section class="band navy round divider" id="behind">
   <div class="wrap">
-    <span class="eyebrow rv">The thinking behind it</span>
-    <h2 class="rv">Read this once. <em>Come back to the top each day.</em></h2>
-    <p class="lead rv">Everything below explains why the week looks the way it does: the idea, who it's for, the five types of post and your first six posts.</p>
+    <span class="eyebrow rv">Background</span>
+    <h2 class="rv">Why the plan <em>looks like this.</em></h2>
+    <p class="lead rv">You only need to read this part once. Day to day, the section above is all you need. Below is the reasoning: the idea, who it's for, the five kinds of post, the kit and your first six posts.</p>
   </div>
 </section>
 
@@ -559,10 +569,10 @@ footer .tag i { font-style: normal; color: var(--gold); margin: 0 6px; }
   <div class="wrap split">
     <div>
       <span class="eyebrow rv">The idea at the centre</span>
-      <h2 class="rv">One line. <em>Everything flows from it.</em></h2>
+      <h2 class="rv">The idea <em>behind every post.</em></h2>
       <p class="brighten" id="brighten">Your paintings remind people to notice <span class="g">the small things.</span> The wilting flowers in the jar, an ordinary object made strange and beautiful. That feeling is why someone hangs your work on their wall.</p>
       <div class="body-copy rv">
-        <p>So when we share a print, what we're really offering is <b>a daily reminder to slow down</b> and enjoy a life that goes by quickly. It comes straight from the work (the vanitas tradition, in your own language), it suits the people who buy from you, and it gives every post a reason to exist. We'll always frame it around presence and noticing, and keep it well away from anything morbid.</p>
+        <p>So when we share a print, what we're really offering is <b>a daily reminder to slow down</b> and enjoy a life that goes by quickly. It comes straight from what your work is about, it suits the people who buy from you, and it gives every post a reason to exist. We'll always frame it around presence and noticing, and keep it well away from anything morbid.</p>
       </div>
       <div class="pull rv">
         <q>A daily reminder to slow down, hanging on your wall.</q>
@@ -577,9 +587,9 @@ footer .tag i { font-style: normal; color: var(--gold); margin: 0 6px; }
       <ul class="plus">
         <li><b>Mostly women, aged 35 to 54</b>, across Northern Ireland, Ireland and the UK.</li>
         <li><b>They buy art for meaning</b> as much as for how it looks on the wall.</li>
-        <li><b>They're at the stage of life</b> where "don't blink or you'll miss it" lands hardest.</li>
+        <li><b>They're at a stage of life</b> where time can feel like it's going quickly.</li>
         <li><b>We talk to them quietly and warmly</b>, the way you'd chat to someone standing in front of a painting at an exhibition.</li>
-        <li>There's no hard sell anywhere in this plan.</li>
+        <li>When we do ask people to buy, it's always gentle.</li>
       </ul>
     </aside>
   </div>
@@ -588,7 +598,7 @@ footer .tag i { font-style: normal; color: var(--gold); margin: 0 6px; }
 <section class="band navy round" id="approach">
   <div class="wrap">
     <span class="eyebrow rv">The approach</span>
-    <h2 class="rv">Prints first. <em>The painting does the talking.</em></h2>
+    <h2 class="rv">Let the <em>paintings lead.</em></h2>
     <p class="lead rv">Understated and thoughtful, like the work. It's what you're comfortable with, and it's also what your audit showed works best.</p>
     <div class="duo">
       <div class="dark-card rv">
@@ -600,7 +610,7 @@ footer .tag i { font-style: normal; color: var(--gold); margin: 0 6px; }
       <div class="dark-card rv">
         <div class="k">Commissions</div>
         <h3>Shown as craft for now</h3>
-        <p>Commission enquiries are already finding you without being advertised. While you settle pricing with your accountant, commissions will appear in your content as <b>work in progress</b>, a sign of the craft behind every piece.</p>
+        <p>Commission enquiries are already finding you without being advertised. While your pricing is being finalised, commissions will appear in your content as <b>work in progress</b>, a sign of the craft behind every piece.</p>
         <p>We won't invite enquiries or mention a waiting list until you're happy with where pricing lands. Prints stay the focus.</p>
       </div>
     </div>
@@ -610,7 +620,7 @@ footer .tag i { font-style: normal; color: var(--gold); margin: 0 6px; }
 <section class="band cream round" id="pillars">
   <div class="wrap">
     <span class="eyebrow rv">The five content pillars</span>
-    <h2 class="rv">Five things to post about. <em>One of them sells.</em></h2>
+    <h2 class="rv">Five kinds <em>of post.</em></h2>
     <p class="lead rv">Every post sits under one of these, so you'll never be staring at your phone wondering what to share.</p>
     <div class="stack">
       <article class="pcard c1" data-pcard>
@@ -650,14 +660,14 @@ footer .tag i { font-style: normal; color: var(--gold); margin: 0 6px; }
           <div class="pcard-main">
             <div class="pcard-top"><span class="pcard-n">03</span><span class="chip plain">Prints, softly</span></div>
             <h3>On Your <em>Wall</em></h3>
-            <p>Prints, softly. These posts help people picture your work in their home, so the ask in pillar five feels natural.</p>
+            <p>These posts help people picture your work in their own home, so when you do ask them to buy, it feels natural.</p>
           </div>
           <div class="pcard-side">
             <div class="k">Looks like</div>
             <div class="idea">Print runs, signing and packing</div>
             <div class="idea">A piece framed in a real home</div>
             <div class="idea">How a painting becomes a print</div>
-            <div class="pcard-why">The reminder on the wall, made real.</div>
+            <div class="pcard-why">Seeing a print in a real room helps people picture it in theirs.</div>
           </div>
         </div>
       </article>
@@ -672,7 +682,8 @@ footer .tag i { font-style: normal; color: var(--gold); margin: 0 6px; }
             <div class="k">Looks like</div>
             <div class="idea">The early starts</div>
             <div class="idea">The stillness before the house wakes</div>
-            <div class="pcard-why">The human thread that makes people follow along.</div>
+            <div class="idea">Family stays out of shot unless you'd like them in, and children's faces never appear</div>
+            <div class="pcard-why">People tend to follow the person as well as the work.</div>
           </div>
         </div>
       </article>
@@ -693,7 +704,7 @@ footer .tag i { font-style: normal; color: var(--gold); margin: 0 6px; }
             <div class="cta-line"><small>Once the shop is live</small>Prints of this one are in my shop. The link's in my bio if you'd like one for your wall.</div>
             <div class="cta-line"><small>Until then</small>A few prints of this one are available. Send me a message if you'd like one.</div>
             <div class="cta-line"><small>Around Christmas or birthdays</small>A print makes a thoughtful gift. Message me and I'll get one signed and sent out.</div>
-            <div class="pcard-why">People often just need asking. Once every week or two is plenty.</div>
+            <div class="pcard-why">Once every week or two is plenty. Any more often and it stops feeling gentle.</div>
           </div>
         </div>
       </article>
@@ -705,24 +716,24 @@ footer .tag i { font-style: normal; color: var(--gold); margin: 0 6px; }
   <div class="wrap">
     <span class="eyebrow rv">Formats and kit</span>
     <h2 class="rv">Made with what <em>you already have.</em></h2>
-    <p class="lead rv">Your phone, the Canon and CapCut cover everything here. There's just one thing to sort, and that's sound.</p>
+    <p class="lead rv">Your phone, the Canon and CapCut cover nearly everything. There are two small things to sort: sound, and light for the early mornings.</p>
     <div class="fan rv">
       <article class="fcard f1" style="--i:-1.5;--a:1.5">
         <span class="chip">Main format</span>
         <h3>Reels</h3>
-        <p>A time-lapse with text on screen, or a quiet voiceover. Your CapCut wheelhouse.</p>
+        <p>A time-lapse with text on screen, or a quiet voiceover. Edited in CapCut, which you already use.</p>
         <div class="kit">Phone + CapCut</div>
       </article>
       <article class="fcard f2" style="--i:-0.5;--a:0.5">
         <span class="chip teal">The Meaning</span>
         <h3><em>Carousels</em></h3>
-        <p>Detail shots with the story told across the slides. The posts people save and share.</p>
+        <p>Detail shots with the story told across the slides. A good format for saves, because people come back to them.</p>
         <div class="kit">Canon detail shots</div>
       </article>
       <article class="fcard f3" style="--i:0.5;--a:0.5">
         <span class="chip" style="background:rgba(255,255,255,.55);color:#8a4f40">On Your Wall</span>
         <h3>Photo <em>posts</em></h3>
-        <p>Finished paintings and framed prints, shot properly.</p>
+        <p>Finished paintings and framed prints, in good light.</p>
         <div class="kit">Canon 5DS R</div>
       </article>
       <article class="fcard f4" style="--i:1.5;--a:1.5">
@@ -735,14 +746,16 @@ footer .tag i { font-style: normal; color: var(--gold); margin: 0 6px; }
     <p class="fan-hint rv">Hover a card to bring it forward</p>
     <div class="fix rv">
       <div>
-        <div class="k">The one fix</div>
-        <h3>Sorting the <em>sound.</em></h3>
-        <p>The studio is echoey, and that will work against your RØDE shotgun mic. Any one of these will sort it.</p>
+        <div class="k">Two small fixes</div>
+        <h3>Sound <em>and light.</em></h3>
+        <p>The studio is echoey, which works against your RØDE shotgun mic, and 5am is dark for half the year. These sort both.</p>
       </div>
       <ul class="plus">
-        <li><b>A cheap clip-on lav mic</b>, worn close to your mouth.</li>
+        <li><b>A clip-on lav mic</b> (roughly £20 to £60), worn close to your mouth.</li>
         <li><b>Record voiceovers on your walk with Axel</b>, away from the studio echo.</li>
         <li><b>Go caption-led with music.</b> Plenty of these posts need no talking at all.</li>
+        <li><b>A daylight bulb or lamp by the easel</b>, so winter time-lapses don't come out dark or yellow.</li>
+        <li><b>No phone stand yet?</b> A basic tripod with a phone clip does the job.</li>
       </ul>
     </div>
   </div>
@@ -751,13 +764,13 @@ footer .tag i { font-style: normal; color: var(--gold); margin: 0 6px; }
 <section class="band cream round" id="rhythm">
   <div class="wrap">
     <span class="eyebrow rv">A rhythm that fits your day</span>
-    <h2 class="rv">Your painting time <em>stays yours.</em></h2>
+    <h2 class="rv">Built around <em>your painting time.</em></h2>
     <p class="lead rv">Everything is built around your 5am to 11:30am painting flow, which we never interrupt.</p>
     <div class="ladder">
       <div class="step rv">
         <div class="dot">1</div>
         <h4>Mornings <span class="tagx">While you paint</span></h4>
-        <p>Put the phone on the gimbal or stand and let it record a time-lapse and a couple of detail clips while you work. <b>Nothing to stop for</b>, and no extra time.</p>
+        <p>Put the phone on the gimbal or stand and let it record a time-lapse and a couple of detail clips while you work. You don't need to stop or set anything up mid-painting.</p>
       </div>
       <div class="step mid rv">
         <div class="dot">2</div>
@@ -767,7 +780,7 @@ footer .tag i { font-style: normal; color: var(--gold); margin: 0 6px; }
       <div class="step end rv">
         <div class="dot">3</div>
         <h4>Posting <span class="tagx">3 a week</span></h4>
-        <p>Every post goes to <b>Instagram and Facebook</b>. You're not on Facebook yet, so this is an easy early win: the same content reaching a whole new set of people.</p>
+        <p>Every post goes to <b>Instagram and Facebook</b>. You'll need a Facebook Page linked to your Instagram, a one-off setup of about 15 minutes. Once they're linked, you can share to both at once when you post. A new Page starts small, but it reaches people who aren't on Instagram at all.</p>
       </div>
     </div>
     <div class="mix rv">
@@ -776,9 +789,19 @@ footer .tag i { font-style: normal; color: var(--gold); margin: 0 6px; }
         <span class="chip gold">1 process reel</span>
         <span class="chip teal">1 Meaning post</span>
         <span class="chip blush">1 print post</span>
-        <span class="chip plain">+ a sell post every week or two</span>
+        <span class="chip plain">Every week or two, a sell post in place of the print post</span>
       </div>
       <small>We only build on this once three a week feels like habit.</small>
+    </div>
+    <div class="mix rv capt">
+      <h3>Writing <em>a caption</em></h3>
+      <ol class="capt-list">
+        <li><b>One line about what's in front of them.</b> The object, the moment, the light.</li>
+        <li><b>A sentence or two on why it matters to you.</b> This is where the "notice the small things" idea comes in.</li>
+        <li><b>One small true detail.</b> The time of day, where the object came from, how long it took.</li>
+        <li><b>On sell posts only, the ask.</b> Use one of the lines from Bring One Home.</li>
+      </ol>
+      <small>Add 3 to 5 hashtags that describe the work itself, such as the medium and the subject. Short is fine. Some of your best posts may only need the first line.</small>
     </div>
   </div>
 </section>
@@ -786,14 +809,14 @@ footer .tag i { font-style: normal; color: var(--gold); margin: 0 6px; }
 <section class="band navy round" id="start">
   <div class="wrap">
     <span class="eyebrow rv">Your first two weeks</span>
-    <h2 class="rv">Six posts. <em>Start here.</em></h2>
-    <p class="lead rv">So you can get going straight away. Tick each one off as it goes up. Your ticks save on this device.</p>
+    <h2 class="rv">Your first <em>six posts.</em></h2>
+    <p class="lead rv">So you can get going straight away. They start with posts that need no talking, and cover every kind of post at least once. Tick each one off as it goes up.</p>
     <div class="progress rv" aria-live="polite"><div class="bar"><i id="barfill"></i></div><span id="count">0 of 6 posted</span></div>
     <div class="posts">
-      <article class="post rv" data-key="p1">
-        <div class="post-top"><span class="post-n">01</span><div class="post-tags"><span class="chip teal">The Meaning</span><span class="chip plain">Reel</span></div></div>
-        <h3>Your anchor reel</h3>
-        <p>"Notice the small things", in your own words. A time-lapse with your voice over the top, talking about the idea behind the work.</p>
+      <article class="post rv" data-key="p4">
+        <div class="post-top"><span class="post-n">01</span><div class="post-tags"><span class="chip gold">In the Making</span><span class="chip plain">Reel</span></div></div>
+        <h3>One detail, up close</h3>
+        <p>Craft and texture, set to music, with no talking.</p>
         <button class="tick" aria-pressed="false"><span class="tk"></span><span class="tl">Mark as posted</span></button>
       </article>
       <article class="post rv" data-key="p2">
@@ -808,16 +831,16 @@ footer .tag i { font-style: normal; color: var(--gold); margin: 0 6px; }
         <p>From the original to the printed, signed and packed piece.</p>
         <button class="tick" aria-pressed="false"><span class="tk"></span><span class="tl">Mark as posted</span></button>
       </article>
-      <article class="post rv" data-key="p4">
-        <div class="post-top"><span class="post-n">04</span><div class="post-tags"><span class="chip gold">In the Making</span><span class="chip plain">Reel</span></div></div>
-        <h3>One detail, up close</h3>
-        <p>Craft and texture, set to music, with no talking.</p>
+      <article class="post rv" data-key="p5">
+        <div class="post-top"><span class="post-n">04</span><div class="post-tags"><span class="chip blush">On Your Wall</span><span class="chip plain">Photo</span></div></div>
+        <h3>A framed print in a home</h3>
+        <p>One of your prints, framed and hanging in a real room.</p>
         <button class="tick" aria-pressed="false"><span class="tk"></span><span class="tl">Mark as posted</span></button>
       </article>
-      <article class="post rv" data-key="p5">
-        <div class="post-top"><span class="post-n">05</span><div class="post-tags"><span class="chip blush">On Your Wall</span><span class="chip plain">Photo</span></div></div>
-        <h3>A framed print in a home</h3>
-        <p>The reminder on your wall, shown for real.</p>
+      <article class="post rv" data-key="p1">
+        <div class="post-top"><span class="post-n">05</span><div class="post-tags"><span class="chip teal">The Meaning</span><span class="chip plain">Reel</span></div></div>
+        <h3>Your anchor reel</h3>
+        <p>"Notice the small things", in your own words. A time-lapse with your voice over the top, talking about the idea behind the work. Best done once your sound is sorted.</p>
         <button class="tick" aria-pressed="false"><span class="tk"></span><span class="tl">Mark as posted</span></button>
       </article>
       <article class="post rv" data-key="p6">
@@ -827,21 +850,21 @@ footer .tag i { font-style: normal; color: var(--gold); margin: 0 6px; }
         <button class="tick" aria-pressed="false"><span class="tk"></span><span class="tl">Mark as posted</span></button>
       </article>
     </div>
-    <p class="post-note rv">Alongside these, we'll ask Gormleys for the original studio reel file so you can post it on your own page too. It's already proven to work.</p>
+    <p class="post-note rv">Your first sell post comes after these, from week three.</p>
   </div>
 </section>
 
 <section class="band cream round" id="measure">
   <div class="wrap">
-    <span class="eyebrow rv">How we'll know it's working</span>
-    <h2 class="rv">Simple numbers. <em>No ad spend.</em></h2>
+    <span class="eyebrow rv">Measuring it</span>
+    <h2 class="rv">How we'll know <em>it's working.</em></h2>
     <p class="lead rv">We'll keep an eye on a handful of things inside Instagram and Facebook. One of them matters more than the rest.</p>
     <div class="signals">
       <div class="sig key rv">
         <div>
           <div class="k">The one to watch</div>
           <h3><em>Saves</em></h3>
-          <p>When someone saves a post, it's the clearest sign it hit the nerve we're aiming for.</p>
+          <p>When someone saves a post, they mean to come back to it. On posts about your prints, that's often someone picturing it on their wall, and it usually comes before an enquiry.</p>
         </div>
         <q>"I want that on my wall."</q>
       </div>
@@ -860,7 +883,7 @@ footer .tag i { font-style: normal; color: var(--gold); margin: 0 6px; }
       </div>
       <div class="next soft rv">
         <h3>Any questions?</h3>
-        <p>Message me any time. If something here doesn't feel like you, tell me and we'll change it. This plan should fit around your work, never the other way round.</p>
+        <p>Message me any time. If something here doesn't feel like you, tell me and we'll change it.</p>
       </div>
     </div>
     <div class="sign rv"><img src="data:image/webp;base64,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" alt=""><div><em>Fee</em><span>Marketing Director · Base Brands</span></div></div>
@@ -903,7 +926,7 @@ footer .tag i { font-style: normal; color: var(--gold); margin: 0 6px; }
 
 
   /* THIS WEEK */
-  var POSTS={p1:'Your anchor reel',p2:'The wilting flowers',p3:'How a painting becomes a print',p4:'One detail, up close',p5:'A framed print in a home',p6:'5am in the studio'};
+  var POSTS={p4:'One detail, up close',p2:'The wilting flowers',p3:'How a painting becomes a print',p5:'A framed print in a home',p1:'Your anchor reel',p6:'5am in the studio'};
   function monday(){var d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.toISOString().slice(0,10)}
   var WK='bb-sj-week', wk={};
   try{wk=JSON.parse(localStorage.getItem(WK))||{}}catch(e){wk={}}
@@ -917,7 +940,10 @@ footer .tag i { font-style: normal; color: var(--gold); margin: 0 6px; }
   var SK='bb-sj-lastsell', lastSell=null;
   try{lastSell=localStorage.getItem(SK)}catch(e){}
   function daysSinceSell(){if(!lastSell)return null;var d=new Date();d.setHours(0,0,0,0);return Math.round((d-new Date(lastSell+'T00:00:00'))/864e5)}
-  function sellDue(){var n=daysSinceSell();return n===null||n>=10}
+  var SS='bb-sj-start', started=null;
+  try{started=localStorage.getItem(SS);if(!started){var sd=new Date();started=sd.getFullYear()+'-'+String(sd.getMonth()+1).padStart(2,'0')+'-'+String(sd.getDate()).padStart(2,'0');localStorage.setItem(SS,started)}}catch(e){}
+  function daysSinceStart(){if(!started)return 0;var d=new Date();d.setHours(0,0,0,0);return Math.round((d-new Date(started+'T00:00:00'))/864e5)}
+  function sellDue(){var n=daysSinceSell();if(n===null)return daysSinceStart()>=14;return n>=10}
   var sellTick=document.getElementById('sellTick');
   sellTick.addEventListener('click',function(){
     if(wk.post.sell){wk.post.sell=false;lastSell=wk.prevSell||null;}
@@ -929,12 +955,13 @@ footer .tag i { font-style: normal; color: var(--gold); margin: 0 6px; }
     sellTick.setAttribute('aria-pressed',!!wk.post.sell);
     var n=daysSinceSell(), st=document.getElementById('sellStatus');
     if(wk.post.sell) st.innerHTML='<b>Done this week.</b> Next one in a week or two.';
+    else if(n===null&&!sellDue()) st.innerHTML='<b>Starts in week three</b>, after your first six posts.';
     else if(n===null) st.innerHTML='<b>Due now.</b> This would be your first one.';
     else if(n>=10) st.innerHTML='<b>Due now.</b> Your last one was '+n+' days ago.';
     else st.innerHTML='Last one '+(n===0?'today':n===1?'yesterday':n+' days ago')+'. <b>Not due yet.</b>';
     dotBoxes.forEach(function(box){var g=box.dataset.goal;[].forEach.call(box.children,function(b,i){b.setAttribute('aria-pressed',i<(wk[g]||0))})});
     pticks.forEach(function(b){b.setAttribute('aria-pressed',!!wk.post[b.dataset.post])});
-    var done=Math.min(5,wk.film||0)+Math.min(2,wk.make||0)+['process','meaning','print'].filter(function(k){return wk.post[k]}).length;
+    var done=Math.min(5,wk.film||0)+Math.min(2,wk.make||0)+['process','meaning'].filter(function(k){return wk.post[k]}).length+((wk.post.print||wk.post.sell)?1:0);
     document.getElementById('wkCount').textContent=done+' of 10 this week';
     document.getElementById('wkBar').style.width=(done*10)+'%';
     if(cur) answer(cur,false);
@@ -953,8 +980,8 @@ footer .tag i { font-style: normal; color: var(--gold); margin: 0 6px; }
       else {h='Get ahead for next week.';p='Record a voiceover on your walk, or edit some footage. Whatever you make now gives you an easy start on Monday.';}
     }
     if(a==='post'){
-      var left=['process','meaning','print'].filter(function(k){return !wk.post[k]});
-      if(sellDue() && !wk.post.sell){h='Invite people to buy a print.';p='It\u2019s been a week or two, so today\u2019s a good day for a Bring One Home post. One print, a line on what it means, and a friendly ask: send me a message, or the link in my bio once the shop is live. No prices in the post.';left=[];}
+      var left=['process','meaning','print'].filter(function(k){return !wk.post[k]&&!(k==='print'&&wk.post.sell)});
+      if(sellDue() && !wk.post.sell){h='Invite people to buy a print.';p=(daysSinceSell()===null?'You\u2019re past your first two weeks, so it\u2019s time for your first Bring One Home post.':'It\u2019s been a week or two, so today\u2019s a good day for a Bring One Home post.')+' One print, a line on what it means, and a friendly ask: send me a message, or the link in my bio once the shop is live. No prices in the post.';left=[];}
       else if(left.length){var k=left[0];h='Post '+NAMES[k][0]+'.';p=NAMES[k][1]+' Share it to Instagram and Facebook.';}
       else if(!h){h='You’ve done all three this week.';p='Anything else is a bonus. A story from the studio is a lovely extra.';}
       var ns=nextStarter(); if(ns&&left.length) extra='<div class="nextup">Still on your first six? Try <a href="#start">'+ns+' →</a></div>';

@@ -8,16 +8,16 @@
 <meta name="claude:search" content="A draft landing page for a free live online workshop about the first twelve weeks of pregnancy, hosted by a midwife. Visitors read what the session covers, who it is for and the date, then register with a short form. Clean white and salmon-pink design with bold Montserrat headings, like a webinar or event sign-up page.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/brand.css?v=4">
+<link rel="stylesheet" href="../assets/brand.css?v=5">
 <style>
 .review{background:#1c1719;color:#f6eeee;font-size:13px;text-align:center;padding:8px 16px}
 .review a{color:#ff9a9f}
 .top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:16px max(5vw,18px);border-bottom:1px solid var(--line)}
 .when{font-weight:600;font-size:14px}
 </style>
-<link rel="stylesheet" href="../assets/interact.css?v=4">
+<link rel="stylesheet" href="../assets/interact.css?v=5">
 <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__ia)document.documentElement.classList.remove('js')},2500)</script>
-<script src="../assets/interact.js?v=4" defer></script>
+<script src="../assets/interact.js?v=5" defer></script>
 </head>
 <body>
 <div class="sprog" aria-hidden="true"></div>
@@ -38,6 +38,14 @@
 .photo img{position:relative;z-index:1;width:92%;height:auto;display:block}
 .photo .ph{position:absolute;inset:auto 12% 0;height:88%;background:linear-gradient(#ffffff00,var(--blush));border-radius:50% 50% 0 0/38% 38% 0 0;display:grid;place-items:center;text-align:center;font-size:13px;color:var(--muted);padding:0 24px}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.photo{max-width:380px;width:100%;margin:0 auto;aspect-ratio:1/1}}
+/* Pip's video slot: her photo is the poster until the video is recorded */
+.play{position:absolute;z-index:2;left:50%;top:46%;translate:-50% -50%;width:78px;height:78px;border-radius:50%;border:0;background:var(--pink);color:#1c1719;display:grid;place-items:center;cursor:pointer;box-shadow:0 14px 34px -10px rgba(217,81,92,.7);transition:transform .2s}
+.play::before{content:"";position:absolute;inset:-10px;border-radius:50%;border:2px solid rgba(255,128,128,.6);animation:ring 2.2s ease-out infinite}
+.play:hover{transform:scale(1.06)}
+.play svg{margin-left:4px}
+@keyframes ring{from{transform:scale(.85);opacity:1}to{transform:scale(1.35);opacity:0}}
+.vlabel{position:absolute;z-index:2;left:50%;bottom:18px;translate:-50% 0;background:var(--card);color:var(--ink);font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px;white-space:nowrap;box-shadow:0 10px 24px -14px rgba(0,0,0,.4)}
+.vnote{position:absolute;z-index:3;inset:auto 8% 64px;background:#1c1719;color:#fff;font-size:13px;line-height:1.4;padding:10px 14px;border-radius:12px;text-align:center}
 </style>
 <section class="band">
   <div class="wrap hero">
@@ -50,9 +58,12 @@
       <a class="btn" href="#register">Save my free spot</a>
       <div class="facts"><span>Tuesday 12 January</span><span>8pm (UK time)</span><span>Live on Zoom</span><span>Partners welcome</span></div>
     </div>
-    <div class="photo">
+    <div class="photo video">
       <div class="ph">Pip's photo (pip-cutout.webp from midwifepip.com)</div>
       <img src="https://www.midwifepip.com/images/pip-cutout.webp" alt="Midwife Pip" onerror="this.remove()">
+      <button class="play" type="button" aria-label="Play Pip's video about what the workshop covers"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+      <span class="vlabel">Watch: what Pip will cover · 60 secs</span>
+      <span class="vnote" hidden>Draft: Pip's video plays here once it's recorded. <a href="https://docs.google.com/document/d/12NVQqIlF4VKbkfOzFUmGLB6ThzU-DoCUcnDrtfTSZIE/edit?tab=t.pjggo74tpupz" target="_blank" rel="noopener" style="color:#ff9a9f">See the script</a></span>
     </div>
   </div>
 </section>
@@ -226,6 +237,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
 </div>
 
 <script>
+{
+  const pl = document.querySelector('.play'), vn = document.querySelector('.vnote');
+  pl.addEventListener('click', () => { vn.hidden = !vn.hidden; });
+}
 {
   const f = document.getElementById('f'), msg = document.getElementById('msg');
   f.addEventListener('submit', e => {

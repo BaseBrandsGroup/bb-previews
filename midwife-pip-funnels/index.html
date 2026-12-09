@@ -54,7 +54,7 @@
     <h2>How the funnel works</h2>
     <div class="flow">
       <div><h3>Meta ads</h3><p>Instagram and Facebook ads to warm and cold audiences, mainly Trimester 1.</p></div>
-      <div><h3>Landing page</h3><p>What the workshop covers, who it's for, and a short sign-up form.</p></div>
+      <div><h3>Landing page</h3><p>What the workshop covers, who it's for, and a short sign&#8209;up&nbsp;form.</p></div>
       <div><h3>Thank-you page</h3><p>Confirms the place and asks people to check email and add the date to their calendar.</p></div>
       <div><h3>Reminders</h3><p>Confirmation and reminder emails, plus a text on the night.</p></div>
       <div><h3>Live workshop</h3><p>Pip teaches live on Zoom, then explains the next step.</p></div>
@@ -139,6 +139,20 @@ footer{padding:28px max(5vw,18px);border-top:1px solid var(--line);font-size:13p
     const inner = `<span class="chip ${cls}">${txt}</span><h3>${esc(a.t)}</h3><p>${esc(a.d)}</p>${a.href ? `<span class="go">${a.ext ? 'Open in Google Docs ↗' : 'Open →'}</span>` : ''}`;
     return a.href ? `<a class="asset" href="${a.href}"${a.ext ? ' target="_blank" rel="noopener"' : ''}>${inner}</a>` : `<div class="asset off">${inner}</div>`;
   }).join('');
+}
+</script>
+<script>
+// No orphans: keep the last two words of each text block together (runs after the asset cards are drawn)
+{
+  const NB='\u00A0', isBlock=el=>!/^inline/.test(getComputedStyle(el).display);
+  document.querySelectorAll('body p, body li, body dd, body dt, body h1, body h2, body h3, body span, body div').forEach(el=>{
+    if(el.closest('script,style,svg')||!isBlock(el)||[...el.children].some(c=>isBlock(c)))return;
+    const texts=[],tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;
+    while((n=tw.nextNode()))if(n.textContent.trim())texts.push(n);
+    for(let i=texts.length-1;i>=0;i--){const t=texts[i],v=t.textContent.replace(/\s+$/,''),at=v.search(/ (\S+)$/);
+      if(at>0){if(v.length-at<24)t.textContent=v.slice(0,at)+NB+v.slice(at+1)+t.textContent.slice(v.length);break;}
+      if(/\s/.test(t.textContent.trimStart()))break;}
+  });
 }
 </script>
 </body>

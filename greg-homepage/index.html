@@ -5,6 +5,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Greg Boothroyd – The Transformation Coach</title>
+<script>document.documentElement.classList.add('js')</script>
 <meta name="claude:search" content="A one-page website draft for an online fitness coach: dark hero with his photo, client results and testimonials, tour photos, what coaching includes, an about section and a three-step application form. Black, warm off-white and yellow, with a serif setup line and heavy italic headline. A coaching homepage and lead form.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,10 +33,20 @@ h2 .ser{font-size:clamp(32px,4vw,50px)}h2 .pun{font-size:clamp(34px,4.4vw,56px)}
 .ph.l{background:#DDD4C3;color:#5E574D}
 img{display:block;width:100%;object-fit:cover}
 :focus-visible{outline:3px solid var(--y);outline-offset:3px}
+/* INTERACTIVITY: fade up on scroll (only when JS runs, so content never stays hidden without it) */
+.js :is(.hgrid>div>*,.hpic,.proof .wrap>div,.sec h2,.story,.quote,.qhead,.thead p,.g4 img,.intro,.f,.pics img,.agrid>div:last-child>*,.yt>div>*,.yt>.ph,.steps .s,.ap>div:first-child>*,.card){opacity:0;transform:translateY(26px);transition:opacity .8s ease var(--d,0s),transform .8s cubic-bezier(.2,.7,.2,1) var(--d,0s),translate .25s ease,box-shadow .25s ease}
+.js :is(.hgrid>div>*,.hpic,.proof .wrap>div,.sec h2,.story,.quote,.qhead,.thead p,.g4 img,.intro,.f,.pics img,.agrid>div:last-child>*,.yt>div>*,.yt>.ph,.steps .s,.ap>div:first-child>*,.card).in{opacity:1;transform:none}
+.js .hpic .tag{opacity:0;transform:translateY(14px) scale(.96);transition:opacity .6s ease .7s,transform .6s cubic-bezier(.2,.7,.2,1) .7s}
+.js .hpic.in .tag{opacity:1;transform:none}
+[data-count]{font-variant-numeric:tabular-nums}
+@media(hover:hover){.story:hover,.quote:hover,.f:not(.cta):hover,.steps .s:hover{translate:0 -6px;box-shadow:0 24px 44px -26px rgba(0,0,0,.55)}}
+.sprog{position:fixed;top:0;left:0;width:100%;height:3px;background:var(--y);transform-origin:0 50%;transform:scaleX(0);z-index:60;pointer-events:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
+<div class="sprog" aria-hidden="true"></div>
+<a class="btn y stick" href="#apply" tabindex="-1" aria-hidden="true">Apply for coaching</a>
 
 <!-- HERO -->
 <style>
@@ -79,9 +90,9 @@ img{display:block;width:100%;object-fit:cover}
 .proof .pun{font-size:clamp(32px,3.4vw,40px);line-height:1}.proof p{margin:6px 0 0;font-size:15px;color:#3D2F05}
 </style>
 <section class="proof"><div class="wrap">
-<div><div class="pun">18 years</div><p>coaching people with full lives</p></div>
-<div><div class="pun">1,000+</div><p>people coached</p></div>
-<div><div class="pun">60lb+</div><p>down for client Steve Laidlaw</p></div>
+<div><div class="pun" data-count>18 years</div><p>coaching people with full lives</p></div>
+<div><div class="pun" data-count>1,000+</div><p>people coached</p></div>
+<div><div class="pun" data-count>60lb+</div><p>down for client Steve Laidlaw</p></div>
 <div><div class="pun">BMTH</div><p>kept fit on the road, on tour</p></div>
 </div></section>
 
@@ -99,17 +110,31 @@ img{display:block;width:100%;object-fit:cover}
 .quote .pun{font-size:44px;color:#8a6a10;line-height:.8}
 .quote p{font-size:16px;line-height:1.65;color:#3E382F;margin:8px 0 18px}
 .quote b{display:block;font-size:15px}.quote small{font-size:13px;color:#5E574D}
+/* swipeable testimonial row: bleeds to the right edge, snaps card by card */
+.car{--edge:calc(max((100vw - 1240px) / 2, 0px) + max(5vw, 20px));padding-bottom:clamp(64px,8vw,96px)}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}
+.arrows{display:flex;gap:10px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1.5px solid #CFC5B3;background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s,opacity .2s}
+.arrows button:hover:not(:disabled){background:var(--ink);color:var(--y);border-color:var(--ink)}
+.arrows button:disabled{opacity:.35;cursor:default}
+.car.static .arrows{visibility:hidden}
+.ctrack{display:grid;grid-auto-flow:column;grid-auto-columns:min(440px,84%);gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding-inline:var(--edge);scroll-padding-inline:var(--edge);padding-block:8px 12px;scrollbar-width:none;cursor:grab}
+.ctrack::-webkit-scrollbar{display:none}
+.ctrack>*{scroll-snap-align:start}
+.ctrack.drag{scroll-snap-type:none;cursor:grabbing;user-select:none}
+.ctrack:focus-visible{outline-offset:-3px}
 </style>
 <section id="results" class="wrap sec" style="padding-bottom:40px">
 <h2 class="center" style="margin-bottom:44px"><span class="ser">Real people.</span><span class="pun">Real results.</span></h2>
 <div class="g3">
-<article class="story"><div class="ph">Steve Laidlaw before / after</div><div class="b"><div class="pun">60lb down</div><q>"I dropped over 60 pounds and built a new physique and mindset with Greg!"</q><small>Steve Laidlaw</small></div></article>
+<article class="story"><div class="ph">Steve Laidlaw before / after</div><div class="b"><div class="pun" data-count>60lb down</div><q>"I dropped over 60 pounds and built a new physique and mindset with Greg!"</q><small>Steve Laidlaw</small></div></article>
 <article class="story"><div class="ph">Lee Elvidge before / after</div><div class="b"><div class="pun">Dad bod to super dad</div><q>"I went from dad bod to super dad in no time."</q><small>Lee Elvidge</small></div></article>
-<article class="story"><div class="ph">Brooke Whitworth before / after</div><div class="b"><div class="pun">30lb down</div><q>"I'm 30 pounds down and I'm in that mindset. I feel like a completely different girl!"</q><small>Brooke Whitworth</small></div></article>
+<article class="story"><div class="ph">Brooke Whitworth before / after</div><div class="b"><div class="pun" data-count>30lb down</div><q>"I'm 30 pounds down and I'm in that mindset. I feel like a completely different girl!"</q><small>Brooke Whitworth</small></div></article>
 </div>
 </section>
-<section class="wrap" style="padding-bottom:clamp(64px,8vw,96px)">
-<div class="g3">
+<section class="car" aria-label="Client testimonials">
+<div class="wrap qhead"><div class="eyebrow" style="color:#8a6a10;margin:0">IN THEIR WORDS</div><div class="arrows"><button type="button" class="prev" aria-label="Previous testimonial"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3L5 9l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="next" aria-label="Next testimonial"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 3l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+<div class="ctrack" tabindex="0">
 <figure class="quote" style="margin:0"><div class="pun">"</div><p>I run a business and have 2 children and needed something that would work for me, not against me. Greg gave me a structure to follow with my training and diet that fits in with my busy lifestyle.</p><b>Ben Wright</b><small>Business owner, dad of two</small></figure>
 <figure class="quote" style="margin:0"><div class="pun">"</div><p>I've dropped 45 pounds in body fat, got lean and now we're building muscle. These systems were paramount as I run a large international company and needed the right solutions for me to succeed.</p><b>Steve Hough</b><small>Runs an international company</small></figure>
 <figure class="quote" style="margin:0"><div class="pun">"</div><p>I have lost 40 pounds of body fat in less than 6 months and gained muscle shape in the process. I look and feel like a totally different woman, and I'm in the best shape of my life.</p><b>Clair H</b><small>40lb down in under 6 months</small></figure>
@@ -124,6 +149,7 @@ img{display:block;width:100%;object-fit:cover}
 .thead p{flex:1 1 340px;font-size:17px;line-height:1.65;color:var(--mut);margin:0}
 .g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
 .g4 img{aspect-ratio:3/4;border-radius:14px}
+@media(max-width:640px){.g4{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:74%;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1 * max(5vw,20px));padding-inline:max(5vw,20px);scroll-padding-inline:max(5vw,20px);scrollbar-width:none}.g4::-webkit-scrollbar{display:none}.g4 img{scroll-snap-align:start}}
 </style>
 <section class="dark"><div class="wrap sec">
 <div class="thead">
@@ -249,6 +275,10 @@ input:focus,textarea:focus{outline:none;border-color:var(--y)}
 .done{display:none;text-align:center;padding:30px 0}.done .pun{font-size:44px;color:var(--y);line-height:1.1}
 .done p{font-family:'Source Serif 4',Georgia,serif;font-size:21px;line-height:1.5;margin:16px auto 0;max-width:420px}
 .note{font-size:13px;color:#8F877B;margin-top:16px}
+.stp.on,.done{animation:stepin .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes stepin{from{opacity:0;transform:translateX(18px)}}
+.stick{display:none}
+@media(max-width:860px){.stick{display:block;position:fixed;left:16px;right:16px;bottom:16px;z-index:50;text-align:center;box-shadow:0 16px 36px -12px rgba(0,0,0,.55);transform:translateY(160%);transition:transform .35s cubic-bezier(.2,.7,.2,1)}.stick.on{transform:none}}
 @media(max-width:860px){.ap{grid-template-columns:1fr}.apply .ph{display:none}}
 @media(max-width:420px){.pills.two{grid-template-columns:1fr}}
 </style>
@@ -339,6 +369,56 @@ input:focus,textarea:focus{outline:none;border-color:var(--y)}
     f.style.display='none';document.getElementById('done').style.display='block';
   });
   show();
+}
+{
+  // INTERACTIVITY: fade-ups, count-ups, swipeable cards, mobile apply button, scroll bar
+  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const SEL='.hgrid>div>*,.hpic,.proof .wrap>div,.sec h2,.story,.quote,.qhead,.thead p,.g4 img,.intro,.f,.pics img,.agrid>div:last-child>*,.yt>div>*,.yt>.ph,.steps .s,.ap>div:first-child>*,.card';
+  const els=[...document.querySelectorAll(SEL)];
+  const set=new Set(els);
+  els.forEach(el=>{const sib=[...el.parentElement.children].filter(c=>set.has(c));el.style.setProperty('--d',Math.min(sib.indexOf(el)*.09,.45)+'s')});
+
+  const counters=[...document.querySelectorAll('[data-count]')].map(el=>{
+    const m=el.textContent.match(/^([\d,]+)(.*)$/);if(!m)return null;
+    const c={el,end:+m[1].replace(/,/g,''),comma:m[1].includes(','),suf:m[2],text:el.textContent};
+    if(!rm)el.textContent='0'+c.suf;return c;
+  }).filter(Boolean);
+  const count=c=>{
+    if(rm)return;const t0=performance.now()+250,dur=1600;
+    const f=t=>{const p=Math.max(0,Math.min((t-t0)/dur,1)),v=Math.round(c.end*(1-Math.pow(1-p,3)));
+      c.el.textContent=(c.comma?v.toLocaleString('en-GB'):v)+c.suf;if(p<1)requestAnimationFrame(f);else c.el.textContent=c.text};
+    requestAnimationFrame(f);
+  };
+
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    els.forEach(el=>io.observe(el));
+    const co=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){count(counters.find(c=>c.el===e.target));co.unobserve(e.target)}}),{threshold:.6});
+    counters.forEach(c=>co.observe(c.el));
+  }else{els.forEach(el=>el.classList.add('in'));counters.forEach(c=>c.el.textContent=c.text)}
+
+  document.querySelectorAll('.car').forEach(car=>{
+    const tr=car.querySelector('.ctrack'),pv=car.querySelector('.prev'),nx=car.querySelector('.next');
+    const w=()=>tr.firstElementChild.getBoundingClientRect().width+22;
+    const go=d=>tr.scrollBy({left:d*w(),behavior:rm?'auto':'smooth'});
+    pv.addEventListener('click',()=>go(-1));nx.addEventListener('click',()=>go(1));
+    const upd=()=>{pv.disabled=tr.scrollLeft<4;nx.disabled=tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4;car.classList.toggle('static',pv.disabled&&nx.disabled)};
+    tr.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+    let down=false,x0=0,s0=0,moved=false;
+    tr.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;down=true;moved=false;x0=e.clientX;s0=tr.scrollLeft;tr.classList.add('drag')});
+    addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-x0;if(Math.abs(dx)>4)moved=true;tr.scrollLeft=s0-dx});
+    addEventListener('pointerup',()=>{if(!down)return;down=false;tr.classList.remove('drag');const s=w();tr.scrollTo({left:Math.round(tr.scrollLeft/s)*s,behavior:rm?'auto':'smooth'})});
+    tr.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation()}},true);
+  });
+
+  const bar=document.querySelector('.sprog'),stick=document.querySelector('.stick'),hero=document.querySelector('.hero'),apply=document.getElementById('apply');
+  let ticking=false;
+  const onScroll=()=>{ticking=false;
+    const h=document.documentElement,max=h.scrollHeight-innerHeight;
+    bar.style.transform='scaleX('+(max>0?h.scrollTop/max:0)+')';
+    stick.classList.toggle('on',hero.getBoundingClientRect().bottom<0&&apply.getBoundingClientRect().top>innerHeight);
+  };
+  addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
 }
 </script>
 </body>

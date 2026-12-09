@@ -15,8 +15,12 @@
 .top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:16px max(5vw,18px);border-bottom:1px solid var(--line)}
 .when{font-weight:600;font-size:14px}
 </style>
+<link rel="stylesheet" href="../assets/interact.css">
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__ia)document.documentElement.classList.remove('js')},2500)</script>
+<script src="../assets/interact.js" defer></script>
 </head>
 <body>
+<div class="sprog" aria-hidden="true"></div>
 <div class="review">Draft for review · Workshop 1 (Trimester 1) · <a href="../index.html">Back to funnel overview</a></div>
 <header class="top">
   <a class="logo" href="https://www.midwifepip.com/"><img src="https://www.midwifepip.com/images/logo-pink-registered.webp" alt="Midwife Pip" width="190" height="31" onerror="this.replaceWith('MIDWIFE PIP®')"></a>
@@ -59,9 +63,9 @@
 .close{font-weight:700;font-size:20px;margin:0}
 </style>
 <section class="band blush">
-  <div class="wrap">
-    <h2>Thoughts that often come up in the first 12 weeks</h2>
-    <div class="quotes">
+  <div class="wrap car">
+    <div class="qhead"><h2>Thoughts that often come up in the first 12 weeks</h2><div class="arrows"><button class="prev" type="button" aria-label="Previous"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button class="next" type="button" aria-label="Next"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div></div>
+    <div class="quotes ctrack" tabindex="0" aria-label="Thoughts that often come up, swipe for more">
       <p>"I've just found out and I don't know what I'm meant to be doing."</p>
       <p>"I've been told to wait for my scan, but I've got so many questions now."</p>
       <p>"Google tells me ten different things about what I can and can't eat."</p>
@@ -130,6 +134,7 @@
       <p>Hi, I'm Pip. I'm a practising NHS midwife, Midwifery Sister and Specialist Pelvic Health Midwife, and a mum of two. Over more than ten years I've seen how much calmer families feel when they understand what's happening and what their options are.</p>
       <p>The NHS monitors pregnancies and gives safe clinical care. This workshop sits alongside that care, so you go into those appointments informed, confident and with the right questions.</p>
       <ul class="creds"><li>Registered midwife, 10+ years</li><li>MSc</li><li>Author, Midwife Pip's Guide to a Positive Birth</li><li>Host, Midwife Pip Podcast</li><li>TEDx speaker</li></ul>
+      <div class="stats"><div><b data-count>10+</b><span>years as a registered midwife</span></div><div><b data-count>165+</b><span>episodes of the Midwife Pip Podcast</span></div></div>
     </div>
   </div>
 </section>
@@ -158,6 +163,7 @@ form .btn{width:100%}
         <li><b>When</b><span>Tuesday 12 January 2027, 8pm (UK time)</span></li>
         <li><b>Where</b><span>Online, live on Zoom</span></li>
         <li><b>Cost</b><span>Free</span></li>
+        <li><b>Starts in</b><span data-countdown>Tuesday 12 January, 8pm</span></li>
         <li><b>Who</b><span>Parents-to-be in the first 12 weeks, plus partners</span></li>
       </ul>
     </div>
@@ -211,6 +217,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
     <span>© 2027 Midwife Pip® · <a href="https://www.midwifepip.com/privacy-policy">Privacy</a> · <a href="https://www.midwifepip.com/terms-and-conditions">Terms</a></span>
   </div>
 </footer>
+
+<div class="stick">
+  <div class="stick-in">
+    <div class="st-t"><b>The First 12 Weeks: free live workshop</b><span>Tue 12 Jan, 8pm (UK)<span class="sep"> · </span><span class="cd" data-countdown="short"></span></span></div>
+    <a class="btn" href="#register">Save my free spot</a>
+  </div>
+</div>
 
 <script>
 {

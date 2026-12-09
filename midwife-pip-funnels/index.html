@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Midwife Pip Funnel Overview</title>
+<meta name="claude:search" content="A funnel overview hub for a midwife's live workshop campaign, built by a marketing agency for client review. It shows the key dates and goal, a step-by-step funnel flow, cards linking to each asset with its review status, the open items still needed and the workshop outline. White and salmon-pink design with bold headings, like a campaign brief or project dashboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/brand.css">
+</head>
+<body>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px max(5vw,18px);border-bottom:1px solid var(--line)}
+.by{font-size:13px;font-weight:600;color:var(--muted)}
+.head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,5vw,64px);align-items:end}
+.snap{list-style:none;margin:0;padding:0;border-top:3px solid var(--pink)}
+.snap li{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.snap b{color:var(--muted);font-weight:600;font-size:14px}
+@media(max-width:760px){.head{grid-template-columns:1fr}}
+</style>
+<header class="top"><span class="logo"><b>M</b>MIDWIFE PIP®</span><span class="by">Funnel overview · prepared by Base Brands</span></header>
+<section class="band">
+  <div class="wrap head">
+    <div>
+      <p class="small" style="font-weight:700;color:var(--rose);margin-bottom:12px">Workshop 1 · Trimester 1</p>
+      <h1>The First 12 Weeks: <mark>Everything You Wish a Midwife Had Told You</mark></h1>
+      <p class="lede">A free live evening workshop for parents-to-be in early pregnancy. Everything for this funnel lives here: pages, emails, ad graphics and ad scripts, each with its review status.</p>
+    </div>
+    <ul class="snap">
+      <li><b>Live</b><span>Tue 12 Jan 2027, 8pm UK (time pencilled in)</span></li>
+      <li><b>Promotion</b><span>From around 16 Dec, through Christmas</span></li>
+      <li><b>Audience</b><span>Mainly Trimester 1 parents-to-be, warm and cold</span></li>
+      <li><b>Goal</b><span>Booked free discovery calls with Pip</span></li>
+      <li><b>Platform</b><span>GHL pages and emails, live on Zoom</span></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:28px;counter-reset:s}
+.flow div{position:relative;background:var(--card);border:1px solid var(--line);padding:18px 16px 16px;counter-increment:s}
+.flow div::before{content:counter(s);position:absolute;top:-13px;left:14px;width:26px;height:26px;border-radius:50%;background:var(--pink);color:#1c1719;font-weight:800;font-size:13px;display:grid;place-items:center}
+.flow h3{font-size:16px;margin:4px 0 4px}.flow p{margin:0;font-size:14px;color:var(--muted);line-height:1.45}
+.flow .end{background:#1c1719;border-color:#1c1719}.flow .end h3{color:#fff}.flow .end p{color:#d9cdd0}
+.down{margin-top:18px;padding:14px 18px;border:1px dashed var(--rose);font-size:15px}
+@media(max-width:980px){.flow{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:24px}}
+@media(max-width:560px){.flow{grid-template-columns:1fr}}
+</style>
+<section class="band blush">
+  <div class="wrap">
+    <h2>How the funnel works</h2>
+    <div class="flow">
+      <div><h3>Meta ads</h3><p>Instagram and Facebook ads to warm and cold audiences, mainly Trimester 1.</p></div>
+      <div><h3>Landing page</h3><p>What the workshop covers, who it's for, and a short sign-up form.</p></div>
+      <div><h3>Thank-you page</h3><p>Confirms the place and asks people to check email and add the date to their calendar.</p></div>
+      <div><h3>Reminders</h3><p>Confirmation and reminder emails, plus a text on the night.</p></div>
+      <div><h3>Live workshop</h3><p>Pip teaches live on Zoom, then explains the next step.</p></div>
+      <div class="end"><h3>Discovery call</h3><p>Attendees book a free call with Pip about Your Pregnancy Journey.</p></div>
+    </div>
+    <p class="down"><strong>Follow-up:</strong> people who attend but don't book a call, and people who don't show up, get follow-up emails. The £149 assessment call is the fallback offer, and it isn't used in the ads.</p>
+  </div>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px;margin-top:28px}
+.asset{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);padding:22px;text-decoration:none;color:var(--ink);min-height:180px;transition:transform .2s,box-shadow .2s}
+a.asset:hover{transform:translateY(-3px);box-shadow:0 18px 36px -22px rgba(217,81,92,.6)}
+.asset h3{margin:0}.asset p{margin:0;font-size:15px;color:var(--muted)}
+.chip{align-self:flex-start;font-size:12px;font-weight:700;padding:5px 10px}
+.c-ready{background:var(--pink);color:#1c1719}.c-next{background:var(--blush);color:var(--rose)}.c-done{background:#1c1719;color:#fff}
+.go{margin-top:auto;font-weight:700;font-size:14px;color:var(--rose)}
+.asset.off{opacity:.78}
+</style>
+<section class="band">
+  <div class="wrap">
+    <h2>Funnel assets</h2>
+    <p class="lede" style="margin:0">Open each one to review it. Comments go on the Workshop 1 (T1) Trello card.</p>
+    <div class="grid" id="assets"></div>
+  </div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
+.todo{list-style:none;padding:0;margin:0}
+.todo li{display:grid;grid-template-columns:22px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+.todo li::before{content:"";width:16px;height:16px;border:2px solid var(--pink);margin-top:4px}
+.todo b{display:block}
+.outline details{border-top:1px solid var(--line)}
+.outline summary{cursor:pointer;font-weight:700;padding:14px 0;font-size:16px}
+.outline ul{margin:0 0 14px;padding-left:20px;color:var(--muted);font-size:15px}
+.pick{font-size:12px;font-weight:700;background:var(--pink);color:#1c1719;padding:2px 8px;margin-left:8px;vertical-align:middle}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+footer{padding:28px max(5vw,18px);border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+</style>
+<section class="band blush">
+  <div class="wrap two">
+    <div>
+      <h2>Still needed</h2>
+      <ul class="todo">
+        <li><span><b>Zoom link</b>Needed to test the registration link and add it to the reminder emails.</span></li>
+        <li><span><b>Start time</b>8pm is pencilled in. Confirm, or swap to 7:30pm.</span></li>
+        <li><span><b>Session length</b>Sets the calendar invite end time (currently 60 minutes).</span></li>
+        <li><span><b>Pip's clinical check</b>Every page, email and ad is checked by Pip before it goes live.</span></li>
+        <li><span><b>Workshop ad budget</b>Start small and scale only if sign-ups come in.</span></li>
+      </ul>
+    </div>
+    <div class="outline">
+      <h2>Workshop content</h2>
+      <p class="small">From Pip's outline (8 Dec). Topic 1 leads, with parts of 3, 4 and 5 blended in.</p>
+      <details open><summary>1. The First 12 Weeks: Everything You Wish a Midwife Had Told You<span class="pick">Chosen</span></summary><ul><li>What is happening inside your body week by week</li><li>What is normal and what isn't</li><li>What you can and cannot control</li><li>What you can do to optimise this time and why this stage is important</li></ul></details>
+      <details><summary>3. Is My Baby OK? (blended in)</summary><ul><li>What symptoms can and cannot tell us</li><li>Why pregnancy symptoms come and go</li><li>Managing the wait between appointments</li></ul></details>
+      <details><summary>4. Can I Eat That? (blended in)</summary><ul><li>Food safety and the actual risks</li><li>Caffeine, alcohol and cheese</li><li>Which supplements are worth taking</li></ul></details>
+      <details><summary>5. Surviving the First Trimester (blended in)</summary><ul><li>Managing nausea and vomiting</li><li>Extreme fatigue</li><li>Managing work and other children</li></ul></details>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap">Midwife Pip × Base Brands · Working draft, updated 9 Dec 2026</div></footer>
+
+<script>
+{
+  const assets = [
+    { t: 'Landing page', d: 'The registration page: what it covers, who it is for, meet Pip, and the sign-up form.', s: 'ready', href: 'workshop-t1/landing.html' },
+    { t: 'Thank-you page', d: 'Confirms the place, with check your inbox, add to calendar and bring your partner.', s: 'ready', href: 'workshop-t1/thank-you.html' },
+    { t: 'Emails', d: 'Confirmation, reminders (1 week, 1 day, 1 hour, live now) and follow-ups after the workshop.', s: 'next' },
+    { t: 'Text reminders', d: 'Short SMS reminders for the day of the workshop and when it goes live.', s: 'next' },
+    { t: 'Ad graphics', d: 'Static and Reel creative for Instagram and Facebook, in Pip\'s branding.', s: 'next' },
+    { t: 'Ad scripts and copy', d: 'Primary text, headlines and video scripts, checked against Meta\'s health ad rules.', s: 'next' },
+    { t: 'Tracking and GHL tags', d: 'Registered, attended, attended and booked, attended and not booked, no-show.', s: 'next' }
+  ];
+  const label = { ready: ['Ready for review', 'c-ready'], next: ['Coming next', 'c-next'], done: ['Approved', 'c-done'] };
+  const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  document.getElementById('assets').innerHTML = assets.map(a => {
+    const [txt, cls] = label[a.s];
+    const inner = `<span class="chip ${cls}">${txt}</span><h3>${esc(a.t)}</h3><p>${esc(a.d)}</p>${a.href ? '<span class="go">Open →</span>' : ''}`;
+    return a.href ? `<a class="asset" href="${a.href}">${inner}</a>` : `<div class="asset off">${inner}</div>`;
+  }).join('');
+}
+</script>
+</body>
+</html>

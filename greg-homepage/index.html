@@ -46,7 +46,7 @@ img{display:block;width:100%;object-fit:cover}
 </head>
 <body>
 <div class="sprog" aria-hidden="true"></div>
-<a class="btn y stick" href="#apply" tabindex="-1" aria-hidden="true">Apply for coaching</a>
+<div class="stick" aria-hidden="true"><span>Ready for <b>your best shape?</b></span><a class="btn y" href="#apply" tabindex="-1">Apply now</a></div>
 
 <!-- HERO -->
 <style>
@@ -277,8 +277,13 @@ input:focus,textarea:focus{outline:none;border-color:var(--y)}
 .note{font-size:13px;color:#8F877B;margin-top:16px}
 .stp.on,.done{animation:stepin .45s cubic-bezier(.2,.7,.2,1)}
 @keyframes stepin{from{opacity:0;transform:translateX(18px)}}
-.stick{display:none}
-@media(max-width:860px){.stick{display:block;position:fixed;left:16px;right:16px;bottom:16px;z-index:50;text-align:center;box-shadow:0 16px 36px -12px rgba(0,0,0,.55);transform:translateY(160%);transition:transform .35s cubic-bezier(.2,.7,.2,1)}.stick.on{transform:none}}
+/* floating apply bar: slides up once you pass the hero, hides again at the form */
+.stick{position:fixed;left:50%;bottom:20px;z-index:50;display:flex;align-items:center;gap:18px;background:rgba(16,14,12,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:16px;padding:10px 10px 10px 22px;box-shadow:0 18px 40px -14px rgba(0,0,0,.6);transform:translate(-50%,180%);transition:transform .4s cubic-bezier(.2,.7,.2,1);width:max-content;max-width:calc(100% - 32px)}
+.stick.on{transform:translate(-50%,0)}
+.stick span{color:#F3EFE6;font-weight:600;font-size:15px;white-space:nowrap}
+.stick span b{color:var(--y);font-weight:900;font-style:italic}
+.stick .btn{padding:12px 22px;font-size:16px;white-space:nowrap;flex:none}
+@media(max-width:560px){.stick{width:auto;left:16px;right:16px;transform:translateY(180%);justify-content:space-between;gap:12px;padding-left:16px}.stick.on{transform:none}.stick span{font-size:14px;white-space:normal;line-height:1.3}}
 @media(max-width:860px){.ap{grid-template-columns:1fr}.apply .ph{display:none}}
 @media(max-width:420px){.pills.two{grid-template-columns:1fr}}
 </style>

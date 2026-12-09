@@ -24,3 +24,15 @@ mark{background:none;color:inherit;box-shadow:inset 0 -.32em 0 rgba(255,128,128,
 .logo img{display:block;height:31px;width:auto;max-width:60vw}
 .small{font-size:14px;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* SOFT CORNERS (Fee, 9 Dec 2026): pill buttons and tags, rounded cards and fields.
+   :root prefix so these win over each page's own section styles. */
+:root{--r-card:18px;--r-field:12px;--r-pill:999px}
+:root .btn{border-radius:var(--r-pill)}
+:root :is(.card,.quotes p,.step,.ticket,.asset,.flow div,.down){border-radius:var(--r-card)}
+:root .ticket{overflow:hidden}
+:root :is(input:not([type=checkbox]),select){border-radius:var(--r-field)}
+:root :is(.eyebrow,.creds li,.chip,.pick){border-radius:var(--r-pill)}
+:root .todo li::before{border-radius:5px}
+/* NO ORPHANS: balanced headings and buttons, no single word left on a paragraph's last line */
+:root :is(p,li,dd,dt,label,summary,span,figcaption,q){text-wrap:pretty}
+:root .btn{text-wrap:balance;text-align:center}

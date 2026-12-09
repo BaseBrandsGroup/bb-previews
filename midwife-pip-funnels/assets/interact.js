@@ -6,6 +6,23 @@
   const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const hasIO = 'IntersectionObserver' in window;
 
+  // No orphans: keep the last two words of every text block together (non-breaking space)
+  const NB = '\u00A0';
+  const isBlock = el => !/^inline/.test(getComputedStyle(el).display);
+  document.querySelectorAll('body p, body li, body dd, body dt, body label, body summary, body h1, body h2, body h3, body .btn, body span, body div').forEach(el => {
+    if (el.closest('[data-countdown], script, style, svg, select, .review') || !isBlock(el)) return;
+    if ([...el.children].some(c => isBlock(c))) return;
+    const texts = [];
+    const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    let n; while ((n = tw.nextNode())) if (n.textContent.trim()) texts.push(n);
+    for (let i = texts.length - 1; i >= 0; i--) {
+      const t = texts[i], v = t.textContent.replace(/\s+$/, '');
+      const at = v.search(/ (\S+)$/);
+      if (at > 0) { if ((v.length - at) < 24) t.textContent = v.slice(0, at) + NB + v.slice(at + 1) + t.textContent.slice(v.length); break; }
+      if (/\s/.test(t.textContent.trimStart())) break;
+    }
+  });
+
   // Fade-ups, staggered within each group
   const SEL = '.hero>div>*,.photo,.band h2,.close,.list li,.learn>div>*,.who>div,.book,.pip>div:last-child>*,.stats>div,.reg>div>*,.card,.faq details,.final .wrap>*,.done>div>*,.ticket,.step,.wait>div,.quotes p';
   const els = [...new Set(document.querySelectorAll(SEL))];
@@ -61,7 +78,7 @@
   // Live countdown to the workshop (8pm UK = 20:00 GMT in January)
   const START = Date.parse('2027-01-12T20:00:00Z'), END = START + 60 * 60 * 1000;
   const cds = [...document.querySelectorAll('[data-countdown]')];
-  const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+  const plural = (n, w) => n + NB + w + (n === 1 ? '' : 's');
   const tick = () => {
     const now = Date.now(), ms = START - now;
     let long, short;
@@ -70,7 +87,7 @@
     else {
       const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60, s = Math.floor(ms / 1e3) % 60;
       long = d ? `${plural(d, 'day')}, ${plural(h, 'hour')}, ${plural(m, 'minute')}` : `${plural(h, 'hour')}, ${plural(m, 'minute')}, ${plural(s, 'second')}`;
-      short = d ? `Starts in ${d}d ${h}h ${m}m` : `Starts in ${h}h ${m}m ${s}s`;
+      short = d ? `Starts in ${d}d ${h}h${NB}${m}m` : `Starts in ${h}h ${m}m${NB}${s}s`;
     }
     cds.forEach(el => el.textContent = el.dataset.countdown === 'short' ? short : long);
   };

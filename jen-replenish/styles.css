@@ -737,3 +737,15 @@ html.lenis, html.lenis body { height: auto; }
 .frame.has-photo.center-lbl { align-items: end; padding-bottom: clamp(18px, 3vw, 36px); }
 .frame.has-photo .video-stack { gap: 12px; }
 .panel-dark.has-bg-photo { background-image: linear-gradient(rgba(18,63,76,.66), rgba(18,63,76,.78)), var(--bg); background-size: cover; background-position: center 25%; }
+
+/* Sales video */
+.vid-open { appearance: none; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; padding: 0; }
+.vid-open:focus-visible .play { outline: 3px solid #fff; outline-offset: 4px; }
+.vid-lbl { background: rgba(255,255,255,.92); color: var(--teal); font-weight: 600; font-size: .92rem; padding: .5em 1em; border-radius: 999px; box-shadow: var(--sh-md); }
+.frame:has(.vid-open) { cursor: pointer; }
+.vid-modal { margin: auto; inset: 0; position: fixed; border: 0; padding: 0; background: transparent; max-width: none; max-height: none; overflow: visible; }
+.vid-modal::backdrop { background: rgba(10,30,36,.82); }
+.vid-modal video { display: block; height: min(86vh, 177.7vw); width: auto; aspect-ratio: 9 / 16; border-radius: 18px; background: #000; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+.vid-modal video::cue { font-size: 1rem; background: rgba(0,0,0,.6); }
+.vid-close { position: absolute; top: -14px; right: -14px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #fff; color: var(--teal); font-size: 1.6rem; line-height: 1; cursor: pointer; box-shadow: var(--sh-md); z-index: 2; }
+@media (max-width: 520px) { .vid-close { top: 8px; right: 8px; } .vid-modal video { height: auto; width: 94vw; } }

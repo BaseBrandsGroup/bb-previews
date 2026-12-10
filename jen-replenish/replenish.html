@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=20261210b">
 <script>document.documentElement.classList.add('js')</script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
 <script src="site.js" defer></script>
@@ -55,10 +55,10 @@
     </div>
     <div class="frame center-lbl hero-photo has-photo" data-tone="deep" data-hero style="--d:4">
       <img class="frame-img" src="img/sp-hero.jpg" alt="Jen laughing in her barre studio" style="object-position:50% 30%">
-      <div class="video-stack">
+      <button class="video-stack vid-open" type="button" aria-label="Play Jen's video about Replenish, 1 minute 39">
         <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
-        <span class="ph-lbl"><span class="ph">[SALES VIDEO: Jen to camera, 2–3 mins]</span></span>
-      </div>
+        <span class="vid-lbl">Watch Jen explain Replenish · 1:39</span>
+      </button>
     </div>
   </div>
 </section>
@@ -251,5 +251,21 @@
   <span class="finder-arr" aria-hidden="true">↗</span>
 </a>
 
+<dialog class="vid-modal" aria-label="Jen's video about Replenish">
+  <button class="vid-close" type="button" aria-label="Close video">×</button>
+  <video controls playsinline preload="none" poster="video/replenish-sales-poster.jpg">
+    <source src="video/replenish-sales.mp4" type="video/mp4">
+    <track kind="captions" src="video/replenish-sales.vtt" srclang="en" label="English" default>
+  </video>
+</dialog>
+<script>
+(function(){
+  var d=document.querySelector('.vid-modal'), v=d.querySelector('video');
+  document.querySelectorAll('.vid-open').forEach(function(b){ b.addEventListener('click', function(){ d.showModal(); v.play(); }); });
+  d.querySelector('.vid-close').addEventListener('click', function(){ d.close(); });
+  d.addEventListener('click', function(e){ if(e.target===d) d.close(); });
+  d.addEventListener('close', function(){ v.pause(); });
+})();
+</script>
 </body>
 </html>

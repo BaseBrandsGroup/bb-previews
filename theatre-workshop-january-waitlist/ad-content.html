@@ -96,6 +96,10 @@ footer{padding-block:40px 100px;color:var(--muted);font-size:14px}
 .ad p{margin:0;font-size:14px;color:var(--muted)}
 .ad .links{display:flex;gap:14px;font-size:14px;font-weight:700}
 .stories{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:16px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),340px));gap:20px}
+.vids figure{margin:0;min-width:0}
+.vids video{display:block;width:100%;height:auto;background:#000;border:1px solid var(--line)}
+.vids figcaption{font-size:14px;color:var(--muted);margin-top:8px}
 .stories img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border:1px solid var(--line)}
 .box{background:var(--panel);border-left:4px solid var(--pink);padding:20px 24px;color:var(--soft);font-size:16px}
 .box p{margin:0 0 8px}.box p:last-child{margin:0}
@@ -111,30 +115,32 @@ footer{padding-block:40px 100px;color:var(--muted);font-size:14px}
 <nav class="tabs" aria-label="Sections"><a href="overview.html">Overview</a><a class="on" href="ad-content.html">Ad content</a><a href="playbook/">Review doc</a></nav>
 <span class="label">Ad content</span>
 <h1>Your launch graphics, <strong>made from your photos</strong></h1>
-<p class="intro">Four photo ads to run alongside your video ads. Each one speaks to a different reason parents sign up, so we can see which works best and put the budget behind it. Full-size files are in your <a href="https://drive.google.com/drive/folders/1Dvuyx5PUGmEbBN3UUFZlfpgXuzDsN2Zt?usp=drive_link" target="_blank" rel="noopener">Ad Content folder</a>.</p>
+<p class="intro">Seven photo ads and your first video ad. We've added two of your parent quotes, your big show shot and the new photos from Alice. Each one speaks to a different reason parents sign up, so we can see which works best and put the budget behind it. Full-size files are in your <a href="https://drive.google.com/drive/folders/1Dvuyx5PUGmEbBN3UUFZlfpgXuzDsN2Zt?usp=drive_link" target="_blank" rel="noopener">Ad Content folder</a>.</p>
 </header>
 
 <main class="wrap">
 
 <section>
+<p class="kicker">Video ad</p>
+<h2>Your first video ad</h2>
+<p style="margin:0 0 18px;max-width:700px;color:var(--muted)">Cut from Alice's class clips, with captions for anyone watching on mute. 19 seconds, ending on the 4 January trials and the waitlist.</p>
+<div class="vids">
+<figure><video controls playsinline preload="none" poster="ads/ttw-video-1-story-poster.jpg"><source src="ads/ttw-video-1-story.mp4" type="video/mp4"></video><figcaption>Stories and Reels (9:16)</figcaption></figure>
+<figure><video controls playsinline preload="none" poster="ads/ttw-video-1-feed-poster.jpg"><source src="ads/ttw-video-1-feed.mp4" type="video/mp4"></video><figcaption>Feeds (4:5)</figcaption></figure>
+</div>
+<div class="box" style="margin-top:18px"><p>Your talking-head videos from Saturday will become the next video ads, with these class clips laid over the top.</p></div>
+</section>
+
+<section>
 <p class="kicker">Feed ads</p>
 <h2>For Facebook and Instagram feeds</h2>
-<div class="ads"><div class="ad"><img src="ads/ttw-a-feed.jpg" alt="Ad: Trials are back" loading="lazy"><div><h3>1 · Trials are back</h3><p>Our main angle: trials were closed this year because of demand, and they reopen in January.</p><span class="links"><a href="ads/ttw-a-feed.jpg" target="_blank" rel="noopener">Feed size</a><a href="ads/ttw-a-story.jpg" target="_blank" rel="noopener">Story size</a></span></div></div><div class="ad"><img src="ads/ttw-b-feed.jpg" alt="Ad: Only 20 places" loading="lazy"><div><h3>2 · Only 20 places</h3><p>Scarcity for the Saturday afternoon class. This one mentions 4 January, so we swap it out once trials open.</p><span class="links"><a href="ads/ttw-b-feed.jpg" target="_blank" rel="noopener">Feed size</a><a href="ads/ttw-b-story.jpg" target="_blank" rel="noopener">Story size</a></span></div></div><div class="ad"><img src="ads/ttw-c-feed.jpg" alt="Ad: Quiet at home, centre stage on Saturdays" loading="lazy"><div><h3>3 · Quiet at home, centre stage on Saturdays</h3><p>For parents who want their child to grow in confidence.</p><span class="links"><a href="ads/ttw-c-feed.jpg" target="_blank" rel="noopener">Feed size</a><a href="ads/ttw-c-story.jpg" target="_blank" rel="noopener">Story size</a></span></div></div><div class="ad"><img src="ads/ttw-d-feed.jpg" alt="Ad: 3 hours, 3 skills" loading="lazy"><div><h3>4 · 3 hours, 3 skills</h3><p>What your child gets every Saturday, plus your three show venues.</p><span class="links"><a href="ads/ttw-d-feed.jpg" target="_blank" rel="noopener">Feed size</a><a href="ads/ttw-d-story.jpg" target="_blank" rel="noopener">Story size</a></span></div></div></div>
+<div class="ads"><div class="ad"><img src="ads/ttw-a-feed.jpg" alt="Ad: Trials are back" loading="lazy"><div><h3>1 · Trials are back</h3><p>Our main angle: trials were closed this year because of demand, and they reopen in January. New photo.</p><span class="links"><a href="ads/ttw-a-feed.jpg" target="_blank" rel="noopener">Feed size</a><a href="ads/ttw-a-story.jpg" target="_blank" rel="noopener">Story size</a></span></div></div><div class="ad"><img src="ads/ttw-b-feed.jpg" alt="Ad: Only 20 places" loading="lazy"><div><h3>2 · Only 20 places</h3><p>Scarcity for the Saturday afternoon class. This one mentions 4 January, so we swap it out once trials open. New photo.</p><span class="links"><a href="ads/ttw-b-feed.jpg" target="_blank" rel="noopener">Feed size</a><a href="ads/ttw-b-story.jpg" target="_blank" rel="noopener">Story size</a></span></div></div><div class="ad"><img src="ads/ttw-c-feed.jpg" alt="Ad: Quiet at home, centre stage on Saturdays" loading="lazy"><div><h3>3 · Quiet at home, centre stage on Saturdays</h3><p>For parents who want their child to grow in confidence. New photo.</p><span class="links"><a href="ads/ttw-c-feed.jpg" target="_blank" rel="noopener">Feed size</a><a href="ads/ttw-c-story.jpg" target="_blank" rel="noopener">Story size</a></span></div></div><div class="ad"><img src="ads/ttw-d-feed.jpg" alt="Ad: 3 hours, 3 skills" loading="lazy"><div><h3>4 · 3 hours, 3 skills</h3><p>What your child gets every Saturday, plus your three show venues. New singing and dance photos.</p><span class="links"><a href="ads/ttw-d-feed.jpg" target="_blank" rel="noopener">Feed size</a><a href="ads/ttw-d-story.jpg" target="_blank" rel="noopener">Story size</a></span></div></div><div class="ad"><img src="ads/ttw-e-feed.jpg" alt="Ad: By far the highlight of their week" loading="lazy"><div><h3>5 · “By far the highlight of their week”</h3><p>New. A parent in their own words, over one of your show photos.</p><span class="links"><a href="ads/ttw-e-feed.jpg" target="_blank" rel="noopener">Feed size</a><a href="ads/ttw-e-story.jpg" target="_blank" rel="noopener">Story size</a></span></div></div><div class="ad"><img src="ads/ttw-f-feed.jpg" alt="Ad: Watching our son grow in confidence" loading="lazy"><div><h3>6 · “Watching our son grow in confidence”</h3><p>New. The LAMDA confidence story, trimmed to its strongest lines.</p><span class="links"><a href="ads/ttw-f-feed.jpg" target="_blank" rel="noopener">Feed size</a><a href="ads/ttw-f-story.jpg" target="_blank" rel="noopener">Story size</a></span></div></div><div class="ad"><img src="ads/ttw-g-feed.jpg" alt="Ad: Real stages, real shows" loading="lazy"><div><h3>7 · Real stages, real shows</h3><p>New. Your big show shot, with the three venues your children perform at.</p><span class="links"><a href="ads/ttw-g-feed.jpg" target="_blank" rel="noopener">Feed size</a><a href="ads/ttw-g-story.jpg" target="_blank" rel="noopener">Story size</a></span></div></div></div>
 </section>
 
 <section>
 <p class="kicker">Story ads</p>
-<h2>The same four, sized for Stories and Reels</h2>
-<div class="stories"><a href="ads/ttw-a-story.jpg" target="_blank" rel="noopener"><img src="ads/ttw-a-story.jpg" alt="Story ad: Trials are back" loading="lazy"></a><a href="ads/ttw-b-story.jpg" target="_blank" rel="noopener"><img src="ads/ttw-b-story.jpg" alt="Story ad: Only 20 places" loading="lazy"></a><a href="ads/ttw-c-story.jpg" target="_blank" rel="noopener"><img src="ads/ttw-c-story.jpg" alt="Story ad: Quiet at home, centre stage on Saturdays" loading="lazy"></a><a href="ads/ttw-d-story.jpg" target="_blank" rel="noopener"><img src="ads/ttw-d-story.jpg" alt="Story ad: 3 hours, 3 skills" loading="lazy"></a></div>
-</section>
-
-<section>
-<p class="kicker">Video</p>
-<h2>Your video ads are next</h2>
-<div class="box">
-<p>Once Alice has added your footage and filmed scripts to the <a href="https://drive.google.com/drive/folders/1WghOnNG32lqzaaJywfKTWX9ZtzRuwe4S?usp=drive_link" target="_blank" rel="noopener">Drive folder</a>, we'll edit them, add captions and lay your class clips over the top. They'll appear here for you to check.</p>
-<p>Please check: are you happy for the children in these photos to appear in ads? We've only used photos you sent over for this, but it's worth a quick double-check with parents.</p>
-</div>
+<h2>The same seven, sized for Stories and Reels</h2>
+<div class="stories"><a href="ads/ttw-a-story.jpg" target="_blank" rel="noopener"><img src="ads/ttw-a-story.jpg" alt="Story ad: Trials are back" loading="lazy"></a><a href="ads/ttw-b-story.jpg" target="_blank" rel="noopener"><img src="ads/ttw-b-story.jpg" alt="Story ad: Only 20 places" loading="lazy"></a><a href="ads/ttw-c-story.jpg" target="_blank" rel="noopener"><img src="ads/ttw-c-story.jpg" alt="Story ad: Quiet at home, centre stage on Saturdays" loading="lazy"></a><a href="ads/ttw-d-story.jpg" target="_blank" rel="noopener"><img src="ads/ttw-d-story.jpg" alt="Story ad: 3 hours, 3 skills" loading="lazy"></a><a href="ads/ttw-e-story.jpg" target="_blank" rel="noopener"><img src="ads/ttw-e-story.jpg" alt="Story ad: By far the highlight of their week" loading="lazy"></a><a href="ads/ttw-f-story.jpg" target="_blank" rel="noopener"><img src="ads/ttw-f-story.jpg" alt="Story ad: Watching our son grow in confidence" loading="lazy"></a><a href="ads/ttw-g-story.jpg" target="_blank" rel="noopener"><img src="ads/ttw-g-story.jpg" alt="Story ad: Real stages, real shows" loading="lazy"></a></div>
 </section>
 
 </main>

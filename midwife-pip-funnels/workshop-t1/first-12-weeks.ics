@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Midwife Pip//Workshop//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:first-12-weeks-20270112@midwifepip.com
+DTSTAMP:20261210T120000Z
+DTSTART:20270112T200000Z
+DTEND:20270112T210000Z
+SUMMARY:Midwife Pip live workshop: The First 12 Weeks of Pregnancy
+DESCRIPTION:Free live workshop with Midwife Pip. Your Zoom link will arrive by email.
+LOCATION:Online\, live on Zoom
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Midwife Pip's workshop is tomorrow at 8pm
+TRIGGER:-PT24H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Midwife Pip's workshop starts in 1 hour
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

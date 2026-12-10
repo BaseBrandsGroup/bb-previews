@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>You're Registered: The First 12 Weeks</title>
+<title>You're Registered: The First 12 Weeks of Pregnancy</title>
 <meta name="claude:search" content="A draft thank-you page shown after someone registers for a free live online workshop about the first twelve weeks of pregnancy. It confirms the place, lists three next steps (check email, add to calendar, bring a partner) and links to the podcast and Instagram. White and salmon-pink design with bold headings, like an event confirmation page.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -37,10 +37,10 @@
     <div>
       <div class="tick"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1c1719" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
       <h1>You're in. <mark>Your spot is saved.</mark></h1>
-      <p class="lede">Thank you for joining us. Pip can't wait to walk you through your first 12 weeks. Here's what to do next so you don't miss it.</p>
+      <p class="lede">Thank you for joining me. I can't wait to walk you through your first 12 weeks. Watch my quick hello below, then do these three things so you don't miss it.</p>
     </div>
     <div class="ticket" aria-label="Workshop details">
-      <div class="t">The First 12 Weeks: Everything You Wish a Midwife Had Told You</div>
+      <div class="t">The First 12 Weeks of Pregnancy: Everything You Wish a Midwife Had Told You</div>
       <dl>
         <div><dt>When</dt><dd>Tuesday 12 January 2027</dd></div>
         <div><dt>Time</dt><dd>8pm (UK time)</dd></div>
@@ -53,18 +53,47 @@
 </section>
 
 <style>
+.hello{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:center}
+.vid{position:relative;aspect-ratio:4/5;max-width:420px;width:100%;background:radial-gradient(closest-side at 55% 55%,rgba(255,128,128,.75),rgba(255,128,128,.18) 70%,transparent);display:grid;place-items:end center;overflow:hidden;border-radius:var(--r-card,18px)}
+.vid img{width:92%;height:auto;display:block}
+.play{position:absolute;z-index:2;left:50%;top:46%;translate:-50% -50%;width:78px;height:78px;border-radius:50%;border:0;background:var(--pink);color:#1c1719;display:grid;place-items:center;cursor:pointer;box-shadow:0 14px 34px -10px rgba(217,81,92,.7);transition:transform .2s}
+.play::before{content:"";position:absolute;inset:-10px;border-radius:50%;border:2px solid rgba(255,128,128,.6);animation:ring 2.2s ease-out infinite}
+.play:hover{transform:scale(1.06)}.play svg{margin-left:4px}
+@keyframes ring{from{transform:scale(.85);opacity:1}to{transform:scale(1.35);opacity:0}}
+.vlabel{position:absolute;z-index:2;left:50%;bottom:18px;translate:-50% 0;background:var(--card);color:var(--ink);font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px;white-space:nowrap}
+.vnote{position:absolute;z-index:3;inset:auto 8% 64px;background:#1c1719;color:#fff;font-size:13px;line-height:1.4;padding:10px 14px;border-radius:12px;text-align:center}
+@media(max-width:760px){.hello{grid-template-columns:1fr}.vid{margin:0 auto}}
+</style>
+<section class="band">
+  <div class="wrap hello">
+    <div class="vid">
+      <img src="https://www.midwifepip.com/images/pip-cutout.webp" alt="Midwife Pip" onerror="this.remove()">
+      <button class="play" type="button" aria-label="Play a quick hello from Pip"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+      <span class="vlabel">A quick hello from me · 60 secs</span>
+      <span class="vnote" hidden>Draft: Pip's video plays here once it's recorded. <a href="https://docs.google.com/document/d/12NVQqIlF4VKbkfOzFUmGLB6ThzU-DoCUcnDrtfTSZIE/edit?tab=t.pjggo74tpupz" target="_blank" rel="noopener" style="color:#ff9a9f">See the script</a></span>
+    </div>
+    <div>
+      <h2>A quick hello from me</h2>
+      <p class="lede">I'm so glad you're coming. In this short video I'll tell you a bit more about what we'll cover on the night, how to make the most of it, and what happens afterwards.</p>
+    </div>
+  </div>
+</section>
+
+<style>
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:28px}
 .step{background:var(--card);border:1px solid var(--line);padding:24px;display:flex;flex-direction:column}
 .step .n{font-weight:800;font-size:15px;color:var(--rose);margin-bottom:10px}
 .step p{color:var(--muted);font-size:16px}
 .step .btn{margin-top:auto;align-self:flex-start}
+.cal{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}.cal .btn{margin:0}
+.btn.alt{background:transparent;border:2px solid var(--pink);color:var(--ink)}
 </style>
 <section class="band blush">
   <div class="wrap">
     <h2>Three quick things to do now</h2>
     <div class="steps">
       <div class="step"><span class="n">Step 1</span><h3>Check your inbox</h3><p>Your confirmation email is on its way. Can't see it? Check your spam or promotions folder and move it to your main inbox, so your Zoom link doesn't get lost.</p></div>
-      <div class="step"><span class="n">Step 2</span><h3>Pop it in your calendar</h3><p>Block out the evening now. Our emails will also include a calendar invite for Apple and Outlook.</p><a class="btn" id="gcal" href="#">Add to Google Calendar</a></div>
+      <div class="step"><span class="n">Step 2</span><h3>Pop it in your calendar</h3><p>Block out the evening now. The Apple and Outlook version comes with reminders the day before and an hour before.</p><div class="cal"><a class="btn" id="gcal" href="#">Google Calendar</a><a class="btn alt" href="first-12-weeks.ics" download>Apple / Outlook</a></div></div>
       <div class="step"><span class="n">Step 3</span><h3>Make it a cosy evening</h3><p>Find a quiet spot, grab a notebook if you like to take notes, and bring your partner along. Partners are very welcome, so grab a cuppa and watch together.</p></div>
     </div>
   </div>
@@ -78,19 +107,27 @@ footer{padding:28px max(5vw,18px);border-top:1px solid var(--line);font-size:13p
 <section class="band">
   <div class="wrap">
     <h2>While you wait</h2>
+    <p class="lede" style="max-width:720px">A few things to do before the 12th, so you get the most out of our evening together.</p>
     <div class="wait">
-      <div><h3>Listen to the Midwife Pip Podcast</h3><p class="small">Make a cuppa and get chatting, with hundreds of episodes on pregnancy, birth and beyond.</p><a class="link" href="https://www.midwifepip.com/podcast">Find the podcast</a></div>
-      <div><h3>Follow Pip on Instagram</h3><p class="small">Everyday, honest pregnancy guidance from a practising midwife.</p><a class="link" href="https://www.instagram.com/midwife_pip/">@midwife_pip</a></div>
+      <div><h3>Start a list of your questions</h3><p class="small">Keep a note on your phone of everything you're wondering about, however small. Bring it on the night. You'll be surprised how many get answered.</p></div>
+      <div><h3>Listen to episode 232</h3><p class="small">"You're Pregnant... Now What? The Truth About Trimester 1". Why the first 12 weeks are such a powerful window, and what nobody properly prepares you for.</p><a class="link" href="https://pod.midwifepip.com/">Listen on the Midwife Pip Podcast</a></div>
+      <div><h3>And episode 128</h3><p class="small">"Top Tips for the First Trimester of Pregnancy". My practical tips for coping with the symptoms, the worry and keeping it secret.</p><a class="link" href="https://pod.midwifepip.com/">Listen on the Midwife Pip Podcast</a></div>
+      <div><h3>Watch my TEDx talk</h3><p class="small">"Birth: Your Voice Matters", from TEDxBangor. It's never too early to start thinking about the care you want.</p><a class="link" href="#" title="Link to confirm">Watch the talk (link to confirm)</a></div>
+      <div><h3>Follow me on Instagram</h3><p class="small">Everyday, honest pregnancy guidance from a practising Midwife.</p><a class="link" href="https://www.instagram.com/midwife_pip/">@midwife_pip</a></div>
     </div>
   </div>
 </section>
-<footer><div class="wrap">This workshop is for general education and doesn't replace advice from your own midwife, GP or maternity team. If you're worried about any symptoms, contact them or call NHS 111. In an emergency, call 999. · © 2027 Midwife Pip®</div></footer>
+<footer><div class="wrap">This workshop is for general education and doesn't replace advice from your own midwife, GP or maternity team. If you're worried about any symptoms, contact them or call 111. In an emergency, call 999. · © 2027 Midwife Pip®</div></footer>
 
 <script>
 {
+  const pl = document.querySelector('.play'), vn = document.querySelector('.vnote');
+  pl.addEventListener('click', () => { vn.hidden = !vn.hidden; });
+}
+{
   const p = new URLSearchParams({
     action: 'TEMPLATE',
-    text: 'Midwife Pip live workshop: The First 12 Weeks',
+    text: 'Midwife Pip live workshop: The First 12 Weeks of Pregnancy',
     dates: '20270112T200000Z/20270112T210000Z',
     ctz: 'Europe/London',
     details: 'Free live workshop with Midwife Pip. Your Zoom link will arrive by email.'

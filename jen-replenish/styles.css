@@ -778,3 +778,10 @@ html.lenis, html.lenis body { height: auto; }
 }
 a.vid-open { text-decoration: none; }
 .tt-week[hidden] { display: none; }
+
+/* Jen's real logo */
+.wordmark .logo-mark { height: 34px; width: auto; flex: none; }
+.wordmark .logo-text { height: 15px; width: auto; flex: none; }
+.foot .wordmark .logo-mark { height: 40px; }
+.foot .wordmark .logo-text { height: 16px; }
+@media (max-width: 720px) { .nav .wordmark .logo-mark { height: 28px; } .nav .wordmark .logo-text { height: 13px; } }

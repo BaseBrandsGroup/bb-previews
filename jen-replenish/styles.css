@@ -785,3 +785,4 @@ a.vid-open { text-decoration: none; }
 .foot .wordmark .logo-mark { height: 40px; }
 .foot .wordmark .logo-text { height: 16px; }
 @media (max-width: 720px) { .nav .wordmark .logo-mark { height: 28px; } .nav .wordmark .logo-text { height: 13px; } }
+.mini.ads .dots b { background: var(--white) url(img/logo-mark.png) center / auto 70% no-repeat; box-shadow: inset 0 0 0 1px var(--line); }

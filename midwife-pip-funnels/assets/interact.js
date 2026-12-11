@@ -95,7 +95,7 @@
 
   // Floating CTA: shows once the hero has scrolled away, hides while the form or final CTA is on screen
   const stick = document.querySelector('.stick');
-  if (stick && hasIO) {
+  if (stick && hasIO && !stick.classList.contains('always')) {
     const watch = [...document.querySelectorAll('.hero, #register, .final')];
     const seen = new Map();
     const o = new IntersectionObserver(es => {

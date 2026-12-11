@@ -190,6 +190,7 @@ footer a{color:var(--coral)}
 
 /* floating CTA bar (our version, in the approved colours) */
 .stick{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 -1px 0 #e6e6e6,0 -14px 34px -24px rgba(95,110,114,.6);padding:12px var(--pad) calc(12px + env(safe-area-inset-bottom));transform:translateY(110%);visibility:hidden;transition:transform .4s cubic-bezier(.2,.7,.2,1),visibility 0s .4s}
+body:has(.stick.always){padding-bottom:84px}
 .stick.on{transform:none;visibility:visible;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
 .stick-in{max-width:var(--wrap);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px}
 .st-t b{display:block;font-weight:800;letter-spacing:-.01em;font-size:16px;color:var(--slate-deep)}

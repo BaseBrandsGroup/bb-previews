@@ -208,7 +208,6 @@ if (q.get('c')) {
   document.body.className = 'preview';
   app.innerHTML = `<div class="wrap">
     <header class="top"><h1>Blueprint waitlist: Instagram ad drafts</h1>
-    <p>Hi team, here are four first drafts of the waitlist ads. They're made in the same style as your own posts, with real photos and Instagram's text on top, and the wording comes from Louise's captions and the posts that have done best over the last month. Swipe or use the arrows on each one to see every slide, and the caption is underneath. Let me know what you love, what you'd change, and if you've got the original photos so we can swap in better quality versions before they go live.</p>
     <div class="legend"><span class="tag pa">For people who feel the problem</span><span class="tag sa">For people who know DBC</span></div></header>
     <div class="grid">${CAROUSELS.map(c => `
       <div class="card"><span class="tag ${c.type}">${c.type==='pa'?'For people who feel the problem':'For people who know DBC'}</span>

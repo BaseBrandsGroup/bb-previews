@@ -24,7 +24,7 @@
   });
 
   // Fade-ups, staggered within each group
-  const SEL = '.hero>div>*,.photo,.band h2,.close,.list li,.learn>div>*,.who>div,.book,.pip>div:last-child>*,.stats>div,.reg>div>*,.card,.faq details,.final .wrap>*,.done>div>*,.ticket,.step,.wait>div,.quotes p';
+  const SEL = '.fx,.hero>div>*,.photo,.band h2,.close,.list li,.learn>div>*,.who>div,.book,.pip>div:last-child>*,.stats>div,.reg>div>*,.card,.faq details,.final .wrap>*,.done>div>*,.ticket,.step,.wait>div,.quotes p';
   const els = [...new Set(document.querySelectorAll(SEL))];
   const set = new Set(els);
   els.forEach(el => {

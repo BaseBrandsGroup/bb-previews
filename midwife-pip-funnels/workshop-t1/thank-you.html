@@ -8,13 +8,16 @@
 <meta name="claude:search" content="A draft thank-you page shown after someone registers for a free live online workshop about the first twelve weeks of pregnancy. Coral hero with a ticket card of the event details, a video slot with the midwife's photo, three step cards with calendar buttons, and podcast, TEDx and Instagram cards to explore while waiting. Like an event confirmation page.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/ypj.css?v=2">
+<link rel="stylesheet" href="../assets/ypj.css?v=3">
 <style>
 .done{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,5vw,72px);align-items:center;padding-top:88px;padding-bottom:96px}
 .tickmark{display:grid;place-items:center;width:66px;height:66px;border-radius:50%;background:#fff;color:var(--coral);margin-bottom:24px}
 .done h1{color:#fff;font-size:clamp(40px,5vw,72px);line-height:.98;letter-spacing:-.04em}
 .done h1 span{display:block;font-weight:400}
-.done .lede{color:#fff}
+.done .lede{color:#fff;font-weight:600;margin-top:20px}
+.intro p{font-size:18px;max-width:600px}
+.intro p:last-child{margin-bottom:0}
+.intro b{font-weight:800}
 .ticket{background:#fff;color:var(--text);box-shadow:0 30px 60px -30px rgba(60,40,40,.55)}
 .ticket .t{background:var(--slate);color:#fff;padding:20px 26px}
 .ticket .t small{display:block;font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;opacity:.9;margin-bottom:6px}
@@ -49,6 +52,11 @@
 .res .first .ico{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--coral);color:#fff}
 .res .first h3{margin-bottom:6px}
 .res .first p{margin:0;font-size:16px}
+.res .pic{display:block;aspect-ratio:1/1;margin:-28px -26px 22px;background:var(--coral-soft) url(../assets/img/hero-bg.webp) center/cover;position:relative;overflow:hidden}
+.res .pic img{width:100%;height:100%;object-fit:cover}
+.res .ph{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:12px;color:#fff;text-align:center;padding:16px}
+.res .ph svg{width:44px;height:44px}
+.res .ph small{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;background:rgba(61,69,71,.75);padding:6px 10px}
 .res .tag{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--coral)}
 .slate-bg .res h3{color:var(--slate)}
 .res h3{font-size:clamp(19px,1.6vw,22px);line-height:1.2;margin:26px 0 12px}
@@ -57,6 +65,9 @@
 .res .go::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(45deg);transition:transform .25s}
 .res a:hover .go::after{transform:translateX(4px) rotate(45deg)}
 .signoff{margin-top:56px;text-align:center}
+.sec:not(.slate-bg) .signoff p{color:var(--slate)}
+.signoff span{color:var(--coral);font-weight:800!important;font-size:22px!important;letter-spacing:-.02em}
+.slate-bg .signoff span{color:#fff}
 .signoff p{font-size:22px;font-weight:800;letter-spacing:-.02em;margin:0}
 .signoff span{display:block;font-weight:400;font-size:18px;margin-top:6px;opacity:.95}
 
@@ -88,8 +99,13 @@
   <div class="wrap done">
     <div>
       <div class="tickmark"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-      <h1>You're in.<span>Your spot is saved.</span></h1>
-      <p class="lede">Thank you for joining me. I can't wait to walk you through your first 12 weeks. Watch my quick hello below, then do these three things so you don't miss it.</p>
+      <h1>You're in.</h1>
+      <div class="intro">
+        <p class="lede">Your spot is reserved, and I'm so glad you can make it.</p>
+        <p>The first 12 weeks can feel like a lot. There's so much you're wondering about, and so much you didn't know you needed to ask.</p>
+        <p>I'll walk you through all of it, <b>LIVE</b>, so you can feel calm and clear about what's happening for you and your baby.</p>
+        <p>Take a minute to watch my quick hello video below, then do these three things so you're all set.</p>
+      </div>
     </div>
     <div class="ticket fx" aria-label="Workshop details">
       <div class="t"><small>Your ticket · Free live workshop</small><b>The First 12 Weeks of Pregnancy: Everything You Need To Know with Midwife Pip</b></div>
@@ -116,7 +132,7 @@
     <div class="hello-copy">
       <span class="eyebrow">Before the night</span>
       <h2 class="fx">A quick <span class="c">hello</span> from me</h2>
-      <p class="lede fx">I'm so glad you're coming. In this short video I'll tell you a bit more about what we'll cover on the night, how to make the most of it, and what happens afterwards.</p>
+      <p class="lede fx">In this short video I'll tell you a bit more about what we'll cover on the night, how to make the most of it, and what happens afterwards.</p>
     </div>
   </div>
 </section>
@@ -130,6 +146,7 @@
       <div class="step fx"><span class="n">2</span><h3>Pop it in your calendar</h3><p>Block out the evening now. The Apple and Outlook version comes with reminders the day before and an hour before.</p><div class="cal"><a class="btn" id="gcal" href="#">Google Calendar</a><a class="btn btn-o" href="first-12-weeks.ics" download>Apple / Outlook</a></div></div>
       <div class="step fx"><span class="n">3</span><h3>Make it a cosy evening</h3><p>Find a quiet spot, grab a notebook if you like to take notes, and bring your partner along. Partners are very welcome, so grab a cuppa and watch together.</p></div>
     </div>
+    <div class="signoff fx"><p>I can't wait to see you there.</p><span>Midwife Pip x</span></div>
   </div>
 </section>
 
@@ -141,10 +158,10 @@
     </div>
     <div class="res">
       <div class="first fx"><span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></span><div><h3>Start a list of your questions</h3><p>Keep a note on your phone of everything you're wondering about, however small. Bring it on the night. You'll be surprised how many get answered.</p></div></div>
-      <a class="fx" href="https://pod.midwifepip.com/" target="_blank" rel="noopener"><span class="tag">Podcast · Episode 232</span><h3>"You're Pregnant... Now What? The Truth About Trimester 1"</h3><p>Why the first 12 weeks are such a powerful window, and what nobody properly prepares you for.</p><span class="go">Listen now</span></a>
-      <a class="fx" href="https://pod.midwifepip.com/" target="_blank" rel="noopener"><span class="tag">Podcast · Episode 128</span><h3>"Top Tips for the First Trimester of Pregnancy"</h3><p>My practical tips for coping with the symptoms, the worry and keeping it secret.</p><span class="go">Listen now</span></a>
-      <a class="fx" href="https://www.youtube.com/watch?v=zOHbBvgCZJU&amp;t=104" target="_blank" rel="noopener"><span class="tag">TEDx talk</span><h3>"Birth: Your Voice Matters"</h3><p>My talk from TEDxBangor. It's never too early to start thinking about the care you want.</p><span class="go">Watch the talk</span></a>
-      <a class="fx" href="https://www.instagram.com/midwife_pip/" target="_blank" rel="noopener"><span class="tag">Instagram · @midwife_pip</span><h3>Follow me on Instagram</h3><p>Everyday, honest pregnancy guidance from a practising Midwife.</p><span class="go">Follow along</span></a>
+      <a class="fx" href="https://pod.midwifepip.com/" target="_blank" rel="noopener"><span class="pic"><span class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v4"/></svg><small>Draft: E232 graphic from Joe</small></span></span><span class="tag">Podcast · Episode 232</span><h3>"You're Pregnant... Now What? The Truth About Trimester 1"</h3><p>Why the first 12 weeks are such a powerful window, and what nobody properly prepares you for.</p><span class="go">Listen now</span></a>
+      <a class="fx" href="https://pod.midwifepip.com/" target="_blank" rel="noopener"><span class="pic"><span class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v4"/></svg><small>Draft: E128 graphic from Joe</small></span></span><span class="tag">Podcast · Episode 128</span><h3>"Top Tips for the First Trimester of Pregnancy"</h3><p>My practical tips for coping with the symptoms, the worry and keeping it secret.</p><span class="go">Listen now</span></a>
+      <a class="fx" href="https://www.youtube.com/watch?v=zOHbBvgCZJU&amp;t=104" target="_blank" rel="noopener"><span class="pic"><span class="ph"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><small>Draft: TEDx graphic from Joe</small></span></span><span class="tag">TEDx talk</span><h3>"Birth: Your Voice Matters"</h3><p>My talk from TEDxBangor. It's never too early to start thinking about the care you want.</p><span class="go">Watch the talk</span></a>
+      <a class="fx" href="https://www.instagram.com/midwife_pip/" target="_blank" rel="noopener"><span class="pic"><span class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><small>Draft: Instagram graphic from Joe</small></span></span><span class="tag">Instagram · @midwife_pip</span><h3>Follow me on Instagram</h3><p>Everyday, honest pregnancy guidance from a practising Midwife.</p><span class="go">Follow along</span></a>
     </div>
     <div class="signoff fx"><p>See you on Tuesday 12 January at 8pm.</p></div>
   </div>

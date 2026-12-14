@@ -786,3 +786,9 @@ a.vid-open { text-decoration: none; }
 .foot .wordmark .logo-text { height: 16px; }
 @media (max-width: 720px) { .nav .wordmark .logo-mark { height: 28px; } .nav .wordmark .logo-text { height: 13px; } }
 .mini.ads .dots b { background: var(--white) url(img/logo-mark.png) center / auto 70% no-repeat; box-shadow: inset 0 0 0 1px var(--line); }
+
+/* Sales hero: upright frame that matches Jen's 9:16 video */
+.hero-photo.hero-vid { aspect-ratio: 9 / 16; width: min(340px, 78vw); max-width: none; }
+.hero-photo.hero-vid .video-stack { align-self: end; margin-bottom: 1.4rem; }
+@media (max-width: 720px) { .hero-photo.hero-vid { aspect-ratio: 9 / 16; width: min(300px, 80vw); } }
+.hero-vid .vid-lbl { white-space: nowrap; } @media (max-width: 720px) { .hero-vid .vid-lbl { font-size: .8rem; } }

@@ -1,0 +1,121 @@
+# Midwife Pip: Workshop 1 build handover (for Liam)
+
+From Fee, 15 December 2026. This is a Markdown file: drop it into Claude as reference while you build.
+
+## Your call comes first
+
+This file sets out what's been agreed with Pip and James so far and what's ready to build. You know Midwife Pip's GHL setup and integrations better than anyone, so if you see a better route, structure, system or strategy for any of this, go with it. Treat everything below as the agreed starting point, not a fixed spec. If you change something that affects the copy or the pages, just let Fee know so the drafts stay in step.
+
+## Links
+
+- Funnel overview (every page and asset in one place): https://basebrandsgroup.github.io/bb-previews/midwife-pip-funnels/
+- Sign-up page: https://basebrandsgroup.github.io/bb-previews/midwife-pip-funnels/workshop-t1/landing.html
+- Thank-you page: https://basebrandsgroup.github.io/bb-previews/midwife-pip-funnels/workshop-t1/thank-you.html
+- Replay page: https://basebrandsgroup.github.io/bb-previews/midwife-pip-funnels/workshop-t1/replay.html
+- Copy doc "MP x Funnel Copy": https://docs.google.com/document/d/12NVQqIlF4VKbkfOzFUmGLB6ThzU-DoCUcnDrtfTSZIE/edit
+  - Emails E1 to E17: ?tab=t.wzznuvoosmtz
+  - Text reminders T1 to T8: ?tab=t.4782emxl7mj4
+  - Page video scripts: ?tab=t.pjggo74tpupz
+  - Ad video scripts: ?tab=t.nlsaqzp1b6q7
+- Discovery call booking (existing GHL calendar): https://links.midwifepip.com/widget/bookings/midwife-pip-discovery-call
+- Trello: Midwife Pip board, "Workshop 1 (T1)" card
+
+## The workshop
+
+- **Title:** The First 12 Weeks of Pregnancy: Everything You Need To Know with Midwife Pip
+- **Live:** Tuesday 12 January 2027, 8pm UK time, on Zoom (about an hour)
+- **Places:** limited to 75 (shown on the sign-up page)
+- **Goal:** booked free discovery calls, which lead to Your Pregnancy Journey (YPJ). The £149 assessment call is the fallback offer in E14 only.
+- **Replay:** on the replay page until **Sunday 17 January, 10pm UK**. The page has a countdown and a "Book my free call" button. It's for people who missed it or left early, not for ads.
+- **No live Q&A**, so nothing should promise questions will be answered live.
+- **Targeting:** UK first. Everything says 8pm UK time, and the confirmation email and pages tell anyone outside the UK that the calendar button shows it in their own time.
+
+## What's ready to build
+
+### 1. Pages (sign-up, thank-you, replay)
+
+The final design and copy are signed off on the preview links. The HTML can be taken from those pages, with a few things to sort first:
+
+- **Remove the review bar** at the top of each page ("Draft for review · …").
+- **Shared files:** the pages load `assets/ypj.css` (styles), `assets/interact.js` (floating button bar, countdowns, fade-ins), the Mont font files in `assets/fonts/` and photos in `assets/img/`. These would need uploading to GHL media and the paths updating, or the CSS and JS pasted inline into the page. They're all on the preview site, under https://basebrandsgroup.github.io/bb-previews/midwife-pip-funnels/assets/ (for example `assets/ypj.css`, `assets/img/pip-arms-folded.webp`).
+- **Form:** the form on the sign-up page is a stand-in that just jumps to the thank-you page. Swap it for a native GHL form with the same fields:
+  - Full name, email, mobile, estimated due date, occupation (dropdown), "Is this your first pregnancy?" (Yes, it's my first / No, I've been pregnant before), consent tickbox. All required.
+  - The occupation list includes "Midwife, doula or birth worker" so those sign-ups can be tagged and screened out. James is confirming the final list.
+  - The first-pregnancy question was a draft for the wider drip sequence. Use whatever question or field your existing sequence needs.
+  - Due date and pregnancy questions count as health data under UK GDPR, so worth checking the consent wording and privacy policy cover it.
+- **Videos:** both video slots show a placeholder until Pip's videos are recorded and edited (landing: what she'll cover; thank-you: a quick hello).
+- **Thank-you page graphics:** the four "While you wait" cards (podcast E232, podcast E128, TEDx talk, Instagram) have empty square slots for Joe's graphics.
+- **Calendar buttons (thank-you page):** Google Calendar link and an Apple/Outlook `.ics` file (`workshop-t1/first-12-weeks.ics`). Both are set in UTC, so they show the right time anywhere. Add the Zoom link to both once we have it, or swap in GHL's own calendar links if you prefer.
+- **Countdowns:** the sign-up page counts down to Tue 12 Jan 8pm UK and the replay page to Sun 17 Jan 10pm UK (both set in the page script).
+- **Logo:** not linked on the sign-up and replay pages (so nobody leaves before registering or booking). It links to midwifepip.com on the thank-you page.
+- Pages are set to noindex on the preview only. Remove that if it carries over.
+
+### 2. Emails (E1 to E17)
+
+All in the Emails tab with subject lines, alt subject lines (for testing, optional), preview text and the full schedule. Times are UK time.
+
+| Email | When | Who |
+|---|---|---|
+| E1 Confirmation | Straight after sign-up | Everyone |
+| E2 to E4 While you wait | 1, 3 and 5 days after sign-up | Signed up more than 5 days before |
+| E5 One week to go | Tue 5 Jan, 7pm | Everyone registered |
+| E6 48 hours | Sun 10 Jan, 8pm | Everyone registered |
+| E7 Tomorrow | Mon 11 Jan, 8pm | Everyone registered |
+| E8 It's today | Tue 12 Jan, 9am | Everyone registered |
+| E9 One hour | Tue 12 Jan, 7pm | Everyone registered |
+| E10 We're live | Tue 12 Jan, 8pm | Not joined yet if GHL can tell, otherwise everyone |
+| Came and booked | Pip's existing GHL booking emails | Nothing new to build |
+| E12 Thank you for tonight | Tue 12 Jan, about 9:15pm | Attended, not booked |
+| E13 What happens on a call | Thu 14 Jan, 10am | Attended, still not booked |
+| E14 Another way to get support (£149) | Mon 18 Jan, 10am | Attended or watched replay, still not booked |
+| E15 Here's the replay | Wed 13 Jan, 8am | Registered, didn't join |
+| E16 Did you get a chance to watch? | Fri 15 Jan, 7pm | Didn't join, not booked |
+| E17 Replay comes down tonight | Sun 17 Jan, 12pm | Didn't join, not booked |
+
+- People who joined but left early get the "came but didn't book" emails.
+- E2 has two versions of one paragraph, split by the first-pregnancy answer on the form.
+- Every email ends with the safety line written at the top of the Emails tab.
+- Placeholders in [square brackets]: Zoom link, add-to-calendar link, replay page link, podcast episode links (E232 and E128 on pod.midwifepip.com), and in E14 the £149 assessment call details and link.
+- Sender name and sign-off: always "Midwife Pip" (emails sign off "Midwife Pip x"), never "Pip" on its own.
+
+### 3. Texts (T1 to T8)
+
+All in the Text reminders tab, with timings and lengths. Sent from Midwife Pip's GHL number.
+
+- T1 Sun 10 Jan 8pm, T2 Mon 11 Jan 8pm, T3 Tue 12 Jan 9am, T4 Tue 7pm, T5 Tue 8pm (live), T6 Wed 13 Jan 8am (replay, didn't join), T7 Thu 14 Jan 10am (attended, not booked), T8 Sun 17 Jan 12pm (replay ends, didn't join and not booked).
+- T1 has "Reply STOP to opt out".
+- A short link for the Zoom and replay links keeps them shorter. T1, T2 and T7 send as 2 texts as written.
+
+### 4. Tags and tracking
+
+The Meta pixel is limited for health and wellness, so results are measured in GHL. Suggested tags (rename to fit your setup):
+
+- registered
+- attended (from Zoom)
+- left early (if Zoom can tell)
+- no-show
+- booked a discovery call
+- watched the replay (if the replay page can tag it)
+- occupation: midwife, doula or birth worker (to screen)
+
+These drive the three post-workshop paths: booked, came but didn't book, and didn't make it.
+
+## Still waiting on
+
+- **Zoom link and access** (from James). Then the GHL to Zoom registration and attendance tagging needs a test.
+- **Occupation dropdown** final options (James).
+- **E14:** what's included in the £149 assessment call, and its booking link.
+- **Pip's videos:** ad videos filmed 15 Dec and being uploaded. Page videos to follow.
+- **Joe's graphics** for the ads and the four thank-you page cards.
+- **Pip's final check** of the wording in the emails and texts.
+- **Ad copy:** Fee is writing it. Ads run as Meta website ads to the sign-up page with UTMs (utm_source=bb-ads).
+
+## Copy and policy rules (keep these when building)
+
+- UK English. Pip's voice: warm, reassuring, direct.
+- Always "Midwife Pip" in sign-offs, sender names, "From" lines and headings.
+- No health-outcome claims or promises, and no live Q&A promises.
+- Safety lines say "call 111" and "999".
+- Ads never imply the viewer is pregnant ("If you're expecting…" is fine). The pages and emails can speak to them directly.
+
+Any questions, give Fee a shout.

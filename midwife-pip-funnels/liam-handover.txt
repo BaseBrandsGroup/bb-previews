@@ -45,7 +45,7 @@ The final design and copy are signed off on the preview links. The HTML can be t
   - Due date and pregnancy questions count as health data under UK GDPR, so worth checking the consent wording and privacy policy cover it.
 - **Videos:** both video slots show a placeholder until Pip's videos are recorded and edited (landing: what she'll cover; thank-you: a quick hello).
 - **Thank-you page graphics:** the four "While you wait" cards (podcast E232, podcast E128, TEDx talk, Instagram) have empty square slots for Joe's graphics.
-- **Calendar buttons (thank-you page):** Google Calendar link and an Apple/Outlook `.ics` file (`workshop-t1/first-12-weeks.ics`). Both are set in UTC, so they show the right time anywhere. Add the Zoom link to both once we have it, or swap in GHL's own calendar links if you prefer.
+- **Calendar buttons (thank-you page):** Google Calendar link and an Apple/Outlook `.ics` file (`workshop-t1/first-12-weeks.ics`). Both are set in UTC, so they show the right time anywhere. Add the Zoom link to both once it's set up, or swap in GHL's own calendar links if you prefer.
 - **Countdowns:** the sign-up page counts down to Tue 12 Jan 8pm UK and the replay page to Sun 17 Jan 10pm UK (both set in the page script).
 - **Logo:** not linked on the sign-up and replay pages (so nobody leaves before registering or booking). It links to midwifepip.com on the thank-you page.
 - Pages are set to noindex on the preview only. Remove that if it carries over.
@@ -86,7 +86,17 @@ All in the Text reminders tab, with timings and lengths. Sent from Midwife Pip's
 - T1 has "Reply STOP to opt out".
 - A short link for the Zoom and replay links keeps them shorter. T1, T2 and T7 send as 2 texts as written.
 
-### 4. Tags and tracking
+### 4. Zoom
+
+James has given us access to Zoom, so this is part of your build if you're happy to take it on:
+
+- Set up the Zoom meeting or webinar for Tue 12 Jan, 8pm UK (about an hour), whichever suits the GHL integration best.
+- Connect it to GHL so sign-ups are registered and attendance comes back for tagging.
+- Add the join link to the emails, texts and calendar buttons wherever it says [ZOOM LINK].
+- Turn on cloud recording for the replay page.
+- Test the full sign-up to Zoom to attendance tag flow before ads go live.
+
+### 5. Tags and tracking
 
 The Meta pixel is limited for health and wellness, so results are measured in GHL. Suggested tags (rename to fit your setup):
 
@@ -102,7 +112,6 @@ These drive the three post-workshop paths: booked, came but didn't book, and did
 
 ## Still waiting on
 
-- **Zoom link and access** (from James). Then the GHL to Zoom registration and attendance tagging needs a test.
 - **Occupation dropdown** final options (James).
 - **E14:** what's included in the £149 assessment call, and its booking link.
 - **Pip's videos:** ad videos filmed 15 Dec and being uploaded. Page videos to follow.

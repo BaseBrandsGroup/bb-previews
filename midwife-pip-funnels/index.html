@@ -77,7 +77,7 @@ a.asset:hover{transform:translateY(-3px);box-shadow:0 18px 36px -22px rgba(217,8
 <section class="band">
   <div class="wrap">
     <h2>Funnel assets</h2>
-    <p class="lede" style="margin:0">Open each one to review it. All scripts and copy live in one Google Doc, <a href="https://docs.google.com/document/d/12NVQqIlF4VKbkfOzFUmGLB6ThzU-DoCUcnDrtfTSZIE/edit" target="_blank" rel="noopener">MP x Funnel Copy</a>, with a tab for each. Comments go on the Workshop 1 (T1) Trello card. Building it? <a href="liam-handover.txt" download>Download the build handover</a>.</p>
+    <p class="lede" style="margin:0">Open each one to review it. All scripts and copy live in one Google Doc, <a href="https://docs.google.com/document/d/12NVQqIlF4VKbkfOzFUmGLB6ThzU-DoCUcnDrtfTSZIE/edit" target="_blank" rel="noopener">MP x Funnel Copy</a>, with a tab for each. Comments go on the Workshop 1 (T1) Trello card.</p>
     <div class="grid" id="assets"></div>
   </div>
 </section>
@@ -100,6 +100,7 @@ footer{padding:28px max(5vw,18px);border-top:1px solid var(--line);font-size:13p
 <script>
 {
   const assets = [
+    { t: 'Build handover (for Liam)', d: 'Everything agreed so far for the GHL build: pages, emails, texts, Zoom, timings and tags, in one file to drop into Claude.', s: 'build', href: 'liam-handover.txt', dl: true },
     { t: 'Landing page', d: 'The registration page in the approved Midwife Pip design: what Pip will cover, 75 places, meet your Midwife and the sign-up form.', s: 'ready', href: 'workshop-t1/landing.html' },
     { t: 'Thank-you page', d: 'Confirms the place, with a hello from Pip, three steps to take now, and her podcast, TEDx talk and Instagram to explore while you wait.', s: 'ready', href: 'workshop-t1/thank-you.html' },
     { t: 'Video scripts (Pip to record)', d: 'Prompts for a 60-second landing page video and a short thank-you page hello. In the copy doc.', s: 'ready', href: 'https://docs.google.com/document/d/12NVQqIlF4VKbkfOzFUmGLB6ThzU-DoCUcnDrtfTSZIE/edit?tab=t.pjggo74tpupz', ext: true },
@@ -110,12 +111,12 @@ footer{padding:28px max(5vw,18px);border-top:1px solid var(--line);font-size:13p
     { t: 'Ad video scripts', d: 'Five short video ads for Pip to record, each with two or three opening lines to test, written to Meta\'s health ad rules. In the copy doc.', s: 'ready', href: 'https://docs.google.com/document/d/12NVQqIlF4VKbkfOzFUmGLB6ThzU-DoCUcnDrtfTSZIE/edit?tab=t.nlsaqzp1b6q7', ext: true },
     { t: 'Tracking and GHL tags', d: 'Registered, attended, attended and booked, attended and not booked, no-show.', s: 'next' }
   ];
-  const label = { ready: ['Ready for review', 'c-ready'], next: ['Coming next', 'c-next'], done: ['Approved', 'c-done'] };
+  const label = { ready: ['Ready for review', 'c-ready'], next: ['Coming next', 'c-next'], done: ['Approved', 'c-done'], build: ['For the build', 'c-done'] };
   const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   document.getElementById('assets').innerHTML = assets.map(a => {
     const [txt, cls] = label[a.s];
-    const inner = `<span class="chip ${cls}">${txt}</span><h3>${esc(a.t)}</h3><p>${esc(a.d)}</p>${a.href ? `<span class="go">${a.ext ? 'Open in Google Docs ↗' : 'Open →'}</span>` : ''}`;
-    return a.href ? `<a class="asset" href="${a.href}"${a.ext ? ' target="_blank" rel="noopener"' : ''}>${inner}</a>` : `<div class="asset off">${inner}</div>`;
+    const inner = `<span class="chip ${cls}">${txt}</span><h3>${esc(a.t)}</h3><p>${esc(a.d)}</p>${a.href ? `<span class="go">${a.dl ? 'Download ↓' : a.ext ? 'Open in Google Docs ↗' : 'Open →'}</span>` : ''}`;
+    return a.href ? `<a class="asset" href="${a.href}"${a.dl ? ' download' : ''}${a.ext ? ' target="_blank" rel="noopener"' : ''}>${inner}</a>` : `<div class="asset off">${inner}</div>`;
   }).join('');
 }
 </script>

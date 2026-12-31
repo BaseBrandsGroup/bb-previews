@@ -34,8 +34,8 @@ h2 .ser{font-size:clamp(32px,4vw,50px)}h2 .pun{font-size:clamp(34px,4.4vw,56px)}
 img{display:block;width:100%;object-fit:cover}
 :focus-visible{outline:3px solid var(--y);outline-offset:3px}
 /* INTERACTIVITY: fade up on scroll (only when JS runs, so content never stays hidden without it) */
-.js :is(.hgrid>div>*,.hpic,.proof .wrap>div,.sec h2,.story,.quote,.qhead,.thead p,.g4 img,.intro,.f,.pics img,.agrid>div:last-child>*,.yt>div>*,.yt>.ph,.steps .s,.ap>div:first-child>*,.card){opacity:0;transform:translateY(26px);transition:opacity .8s ease var(--d,0s),transform .8s cubic-bezier(.2,.7,.2,1) var(--d,0s),translate .25s ease,box-shadow .25s ease}
-.js :is(.hgrid>div>*,.hpic,.proof .wrap>div,.sec h2,.story,.quote,.qhead,.thead p,.g4 img,.intro,.f,.pics img,.agrid>div:last-child>*,.yt>div>*,.yt>.ph,.steps .s,.ap>div:first-child>*,.card).in{opacity:1;transform:none}
+.js :is(.hgrid>div>*,.hpic,.proof .wrap>div,.sec h2,.fit li,.fit .lead>p,.fit .lead>a,.tstory,.story,.quote,.qhead,.thead p,.g4 img,.intro,.f,.pics img,.agrid>div:last-child>*,.yt>div>*,.yt>.ph,.steps .s,.ap>div:first-child>*,.card){opacity:0;transform:translateY(26px);transition:opacity .8s ease var(--d,0s),transform .8s cubic-bezier(.2,.7,.2,1) var(--d,0s),translate .25s ease,box-shadow .25s ease}
+.js :is(.hgrid>div>*,.hpic,.proof .wrap>div,.sec h2,.fit li,.fit .lead>p,.fit .lead>a,.tstory,.story,.quote,.qhead,.thead p,.g4 img,.intro,.f,.pics img,.agrid>div:last-child>*,.yt>div>*,.yt>.ph,.steps .s,.ap>div:first-child>*,.card).in{opacity:1;transform:none}
 .js .hpic .tag{opacity:0;transform:translateY(14px) scale(.96);transition:opacity .6s ease .7s,transform .6s cubic-bezier(.2,.7,.2,1) .7s}
 .js .hpic.in .tag{opacity:1;transform:none}
 [data-count]{font-variant-numeric:tabular-nums}
@@ -46,7 +46,7 @@ img{display:block;width:100%;object-fit:cover}
 </head>
 <body>
 <div class="sprog" aria-hidden="true"></div>
-<div class="stick" aria-hidden="true"><span>Ready for <b>your best shape?</b></span><a class="btn y" href="#apply" tabindex="-1">Apply now</a></div>
+<div class="stick" aria-hidden="true"><span>Ready to get lean <b>and stay there?</b></span><a class="btn y" href="#apply" tabindex="-1">Apply now</a></div>
 
 <!-- HERO -->
 <style>
@@ -75,8 +75,8 @@ img{display:block;width:100%;object-fit:cover}
 <div class="wrap hgrid">
 <div>
 <div class="eyebrow">GREG BOOTHROYD · ONLINE COACHING</div>
-<h1><span class="ser">The best shape of your life,</span><span class="pun">around the life you've got.</span></h1>
-<p class="lede">I'm Greg. For 18 years I've coached business owners, leaders and parents to lose the fat, build the muscle and keep it. On tour, I'm the coach keeping <b>Bring Me The Horizon</b> fit to perform.</p>
+<h1><span class="ser">Get lean and stay there,</span><span class="pun">around the life you've got.</span></h1>
+<p class="lede">If you've lost the weight before, then watched it creep back as work got bigger and family life got fuller, you're exactly who I coach. I'm Greg. For 18 years I've helped business owners, leaders and parents drop the fat, build the muscle and keep it. On tour, I do the same for <b>Bring Me The Horizon</b>.</p>
 <div class="ctas"><a class="btn y" href="#apply">Apply for coaching</a><a class="btn o" href="#results">See client results</a></div>
 </div>
 <div class="hpic"><img src="images/hero-greg-with-bmth.jpg" alt="Greg Boothroyd backstage with Bring Me The Horizon"><div class="tag"><small>ON TOUR</small><div class="pun">Coach to Bring Me The Horizon</div></div></div>
@@ -93,6 +93,36 @@ img{display:block;width:100%;object-fit:cover}
 <div><div class="pun" data-count>18 years</div><p>coaching people with full lives</p></div>
 <div><div class="pun" data-count>5,000+</div><p>people transformed</p></div>
 <div><div class="pun">BMTH</div><p>kept fit on the road, on tour</p></div>
+</div></section>
+
+<!-- WHAT I HEAR ON FIRST CALLS (phrasing drawn from real sales calls, anonymised) -->
+<style>
+.fit{background:var(--sand)}
+.fitg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:start}
+.fit .lead p{font-size:18px;line-height:1.7;color:#3E382F;margin:22px 0 0;max-width:480px}
+.fit .lead .btn{margin-top:30px}
+.fit ul{list-style:none;margin:0;padding:0}
+.fit li{display:flex;gap:18px;align-items:baseline;padding:20px 0;border-top:1px solid #D2C8B5;font-family:'Source Serif 4',Georgia,serif;font-size:clamp(19px,1.9vw,22px);line-height:1.45;color:var(--ink)}
+.fit li:last-child{border-bottom:1px solid #D2C8B5}
+.fit li::before{content:"";flex:none;width:10px;height:10px;border-radius:3px;background:var(--ink);transform:translateY(-2px)}
+@media(max-width:860px){.fitg{grid-template-columns:1fr;gap:36px}}
+</style>
+<section class="fit"><div class="wrap sec fitg">
+<div class="lead">
+<div class="eyebrow" style="color:#8a6a10;margin-bottom:14px">WHAT I HEAR ON FIRST CALLS</div>
+<h2><span class="ser">You've done this before.</span><span class="pun">Then life got bigger.</span></h2>
+<p>If you nodded at any of these, you're exactly who I coach. The plan that worked at 25 was built for a different life. I'll build yours around the one you have now, and teach you how to keep the result.</p>
+<a class="btn k" href="#apply">Apply for coaching</a>
+</div>
+<ul>
+<li>"I got in shape once. Then the job got bigger, the routine went and it all came back, plus a bit more."</li>
+<li>"By the time I finish work I'm mentally done. The gym is the last thing I want."</li>
+<li>"When I travel, food goes out the window. Service stations, hotel breakfasts, whatever's there."</li>
+<li>"I'm always tired, even after a full night's sleep, and I can feel it at work."</li>
+<li>"I get home with nothing left for the kids."</li>
+<li>"My last trainer wanted an hour of weights and an hour of cardio a day. I have a family. I can't do that."</li>
+<li>"I'm doing the work and I'm stuck. Do I eat less or train more? I don't know."</li>
+</ul>
 </div></section>
 
 <!-- RESULTS -->
@@ -148,6 +178,11 @@ img{display:block;width:100%;object-fit:cover}
 .thead p{flex:1 1 340px;font-size:17px;line-height:1.65;color:var(--mut);margin:0}
 .g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
 .g4 img{aspect-ratio:3/4;border-radius:14px}
+.tstory{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:20px 40px;align-items:start;margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px clamp(22px,3vw,36px)}
+.tstory .pun{font-size:clamp(24px,2.4vw,30px);line-height:1.12;color:var(--y)}
+.tstory p{margin:0;font-family:'Source Serif 4',Georgia,serif;font-size:clamp(18px,1.7vw,20px);line-height:1.6;color:var(--txt)}
+.tstory p+p{margin-top:14px}
+@media(max-width:760px){.tstory{grid-template-columns:1fr}}
 @media(max-width:640px){.g4{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:74%;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1 * max(5vw,20px));padding-inline:max(5vw,20px);scroll-padding-inline:max(5vw,20px);scrollbar-width:none}.g4::-webkit-scrollbar{display:none}.g4 img{scroll-snap-align:start}}
 </style>
 <section class="dark"><div class="wrap sec">
@@ -160,6 +195,10 @@ img{display:block;width:100%;object-fit:cover}
 <img src="images/tour-gym-training.jpg" alt="Greg training on tour">
 <img src="images/tour-road-case-dumbbells.jpg" alt="Road case of dumbbells">
 <img src="images/tour-laptop-on-bus.jpg" alt="Greg working on the tour bus">
+</div>
+<div class="tstory">
+<div class="pun">11pm in Poland. No suitcase. No dinner.</div>
+<div><p>On tour my suitcase went missing. By the time I'd filled in the forms and got to the hotel it was 11pm, I hadn't eaten since breakfast and I wanted to eat my feelings. I crossed the road and came back with a packet of cooked chicken, rice cakes and two bananas.</p><p>Eating well on a night like that takes no extra time. It takes a skill set, and that's what I teach you.</p></div>
 </div>
 </div></section>
 
@@ -175,14 +214,14 @@ img{display:block;width:100%;object-fit:cover}
 </style>
 <section id="coaching" class="wrap sec">
 <h2 class="center"><span class="ser">A coach,</span><span class="pun">not just a plan.</span></h2>
-<p class="intro center">Online coaching is my premium service. I take a snapshot of your lifestyle, habits and barriers, then build the structure that gets you there and keeps you there.</p>
+<p class="intro center">Anyone can follow a plan in a perfect week. You'll get the plan, and you'll learn the skill set for the late meeting, the hotel, the family meal and the weekend away. That's the part that makes it last.</p>
 <div class="feat">
-<div class="f"><div class="pun">01</div><div><h3>Training built around your schedule</h3><p>Plans made for you and delivered on my coaching app, with tutorial videos for every exercise. Hotel room, home or full gym.</p></div></div>
-<div class="f"><div class="pun">02</div><div><h3>Your own meal plan</h3><p>Bespoke meal plans and recipe bundles with the foods you like, plus a playbook for client dinners and travel.</p></div></div>
-<div class="f"><div class="pun">03</div><div><h3>Weekly check-ins</h3><p>We track your progress together on the app every week, so you stay accountable and on track.</p></div></div>
-<div class="f"><div class="pun">04</div><div><h3>Daily guidance</h3><p>Continuous communication with me and my team, holding you to a higher standard.</p></div></div>
-<div class="f"><div class="pun">05</div><div><h3>My methods and resource library</h3><p>The principles and systems I've built over 18 years, with real-world fixes for the things that have stopped you before.</p></div></div>
-<div class="f cta"><div class="pun">Ready for your best shape?</div><a class="btn k" href="#apply">Apply for coaching</a></div>
+<div class="f"><div class="pun">01</div><div><h3>A roadmap for the whole journey</h3><p>I map out how you drop the fat, build the muscle and keep it, in phases with milestone markers. The guesswork goes, and you always know what you're working on now.</p></div></div>
+<div class="f"><div class="pun">02</div><div><h3>Training with a ceiling and a floor</h3><p>Your full programme for the days everything lines up, and a minimum that still gets results when it doesn't. Home, gym, hotel or no kit at all. Send me your videos each week and I'll coach your form.</p></div></div>
+<div class="f"><div class="pun">03</div><div><h3>Food you can eat with your family</h3><p>Several options for every meal, built from foods you like, so you're eating the same dinner as everyone else. Going out? Send me the menu and I'll tell you what to order.</p></div></div>
+<div class="f"><div class="pun">04</div><div><h3>Someone in your corner every day</h3><p>Message me and my team any day. Every week we review what's working and what needs to change, so there's always someone keeping you honest.</p></div></div>
+<div class="f"><div class="pun">05</div><div><h3>The skill set to keep it</h3><p>Live trainings with me twice a month, a library of every past session and a group of people with jobs and families like yours. By the end you can make these calls on your own.</p></div></div>
+<div class="f cta"><div class="pun">Ready to get lean and stay there?</div><a class="btn k" href="#apply">Apply for coaching</a></div>
 </div>
 </section>
 
@@ -206,9 +245,10 @@ img{display:block;width:100%;object-fit:cover}
 </div>
 <div>
 <h2 style="margin-bottom:26px"><span class="ser">Hi, I'm Greg.</span><span class="pun">The Transformation Coach.</span></h2>
-<p>I've spent 18 years coaching people with full work and family lives, and more than 5,000 have come through The Transformation Coach. My passion is educating you, so the work you put in lasts a lifetime.</p>
+<p>I've been training for 23 years and coaching for 18, and more than 5,000 people have come through The Transformation Coach.</p>
+<p>Ten years ago, before the businesses and the kids, I could give training all the time in the world and it was easy. Now it isn't. Working out how to stay in shape inside a full life is the problem I love solving, and it's what I teach.</p>
 <p>On tour, I keep Bring Me The Horizon fit to perform night after night. At home, I'm a dad of two in Dubai, so I know the ordinary Tuesday as well as the tour.</p>
-<p>I'm the friend, coach and mentor who's invested in you, so that this time you get there.</p>
+<p>Your goal becomes my goal. I'm the friend, coach and mentor who's invested in you, so that this time you get there and you stay there.</p>
 <div class="gq"><div class="pun">Greg</div><p>"Decide what you won't compromise before the chaos arrives. Not during it. Before it."</p></div>
 </div>
 </div></section>
@@ -239,9 +279,9 @@ img{display:block;width:100%;object-fit:cover}
 <section class="dark steps"><div class="wrap sec">
 <h2 class="center" style="margin-bottom:40px"><span class="ser" style="display:inline">Three steps </span><span class="pun" style="display:inline;color:var(--y)">to get started.</span></h2>
 <div class="g3">
-<div class="s"><div class="pun n">01</div><h3>Complete the form</h3><p>A few quick questions so I know where you are and where you want to be.</p></div>
-<div class="s"><div class="pun n">02</div><h3>We speak</h3><p>I'll be in touch on WhatsApp or email to hear about your goals and what's got in the way.</p></div>
-<div class="s"><div class="pun n">03</div><h3>Welcome to the team</h3><p>If we're a fit, we'll have an in-depth momentum call and map out your plan.</p></div>
+<div class="s"><div class="pun n">01</div><h3>Complete the form</h3><p>A few quick questions so I know where you are now and where you want to be.</p></div>
+<div class="s"><div class="pun n">02</div><h3>We speak</h3><p>I'll be in touch on WhatsApp or email to set up a call. We talk through where you are, where you want to be and what's got in the way. If I can't help, I'll tell you.</p></div>
+<div class="s"><div class="pun n">03</div><h3>Welcome to the team</h3><p>If we're a fit, we get into the detail on your Lock and Load call: your schedule, your gym, the food you and your family like. Day one doesn't start until your plans are ready.</p></div>
 </div>
 </div></section>
 
@@ -289,8 +329,8 @@ input:focus,textarea:focus{outline:none;border-color:var(--y)}
 <section id="apply" class="apply"><div class="wrap sec ap">
 <div>
 <h2><span class="ser">Apply for</span><span class="pun">coaching.</span></h2>
-<p style="font-size:18px;line-height:1.65;color:var(--mut);margin:24px 0 0">Three short steps. Once it's in, I'll be in touch on WhatsApp or email.</p>
-<div class="ticks"><div><i></i>Training and meal plans made for you</div><div><i></i>Weekly check-ins and daily guidance</div><div><i></i>Coaching with me and my team</div></div>
+<p style="font-size:18px;line-height:1.65;color:var(--mut);margin:24px 0 0">Three short steps. I ask a few questions first because I only take people on when I know I can help. Once it's in, I'll be in touch on WhatsApp or email.</p>
+<div class="ticks"><div><i></i>A roadmap built around your week</div><div><i></i>Training and food that fit work, travel and family</div><div><i></i>Me and my team with you every day</div></div>
 <div class="ph">Photo of Greg</div>
 </div>
 <div class="card">
@@ -377,7 +417,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--y)}
 {
   // INTERACTIVITY: fade-ups, count-ups, swipeable cards, mobile apply button, scroll bar
   const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const SEL='.hgrid>div>*,.hpic,.proof .wrap>div,.sec h2,.story,.quote,.qhead,.thead p,.g4 img,.intro,.f,.pics img,.agrid>div:last-child>*,.yt>div>*,.yt>.ph,.steps .s,.ap>div:first-child>*,.card';
+  const SEL='.hgrid>div>*,.hpic,.proof .wrap>div,.sec h2,.fit li,.fit .lead>p,.fit .lead>a,.tstory,.story,.quote,.qhead,.thead p,.g4 img,.intro,.f,.pics img,.agrid>div:last-child>*,.yt>div>*,.yt>.ph,.steps .s,.ap>div:first-child>*,.card';
   const els=[...document.querySelectorAll(SEL)];
   const set=new Set(els);
   els.forEach(el=>{const sib=[...el.parentElement.children].filter(c=>set.has(c));el.style.setProperty('--d',Math.min(sib.indexOf(el)*.09,.45)+'s')});

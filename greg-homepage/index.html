@@ -257,6 +257,12 @@ img{display:block;width:100%;object-fit:cover}
 <style>
 .yt{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:center}
 .yt .ph{aspect-ratio:16/9;border-radius:18px}
+.ytv{position:relative;display:block;padding:0;overflow:hidden;background:#000;cursor:pointer}
+.ytv img{height:100%;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.ytv:hover img{transform:scale(1.03)}
+.ytv .play{position:absolute;left:50%;top:50%;translate:-50% -50%;width:84px;height:84px;border-radius:50%;background:var(--y);display:grid;place-items:center;box-shadow:0 14px 34px -10px rgba(0,0,0,.7);transition:scale .2s}
+.ytv:hover .play{scale:1.08}
+.ytv iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .ytb{display:inline-flex;gap:10px;align-items:center;background:var(--ink);color:#F3EFE6;text-decoration:none;font-weight:600;padding:14px 24px;border-radius:12px;min-height:44px}
 @media(max-width:860px){.yt{grid-template-columns:1fr}}
 </style>
@@ -264,10 +270,10 @@ img{display:block;width:100%;object-fit:cover}
 <div>
 <div class="eyebrow" style="color:#8a6a10;margin-bottom:14px">ON YOUTUBE</div>
 <h2 style="margin-bottom:18px"><span class="ser">Watch first.</span><span class="pun">Then decide.</span></h2>
-<p style="font-size:17px;line-height:1.65;color:#5E574D;margin:0 0 26px">Training, food and real life on tour, every week. If you like how I think, you'll like how I coach.</p>
-<a class="ytb" href="#"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#F6C342"/><path d="M9 7l6 4-6 4z" fill="#100E0C"/></svg>Watch on YouTube</a>
+<p style="font-size:17px;line-height:1.65;color:#5E574D;margin:0 0 26px">Start with this one: how busy men get from 30% to 10% body fat. If you like how I think, you'll like how I coach.</p>
+<a class="ytb" href="https://www.youtube.com/channel/UCDG7cUsfl0XIyyIqhUNAMsw" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#F6C342"/><path d="M9 7l6 4-6 4z" fill="#100E0C"/></svg>Visit my YouTube channel</a>
 </div>
-<div class="ph l">Latest YouTube video thumbnail</div>
+<a class="ph ytv" href="https://www.youtube.com/watch?v=b884A1tFwog" target="_blank" rel="noopener" data-yt="b884A1tFwog" aria-label="Play video: How Busy Men Get From 30% to 10% Body Fat"><img src="images/youtube-30-to-10-body-fat.jpg" alt="How Busy Men Get From 30% to 10% Body Fat" loading="lazy"><span class="play" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30"><path d="M11 7l13 8-13 8z" fill="#100E0C"/></svg></span></a>
 </section>
 
 <!-- STEPS -->
@@ -380,7 +386,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--y)}
 <!-- FOOTER -->
 <footer style="background:#0B0A09;color:#A39B8E"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center;padding-block:36px;font-size:14px">
 <div class="logo" style="color:var(--txt)">THE TRANSFORMATION <span>COACH</span></div>
-<div style="display:flex;flex-wrap:wrap;gap:8px 22px"><span>Info@transformation-coach.co.uk</span><a href="https://www.instagram.com/gregboothroydttc/" style="text-decoration:none;color:#BDB5A8">Instagram</a><a href="#" style="text-decoration:none;color:#BDB5A8">YouTube</a><a href="#" style="text-decoration:none;color:#BDB5A8">Terms</a><a href="#" style="text-decoration:none;color:#BDB5A8">Privacy</a></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px 22px"><span>Info@transformation-coach.co.uk</span><a href="https://www.instagram.com/gregboothroydttc/" style="text-decoration:none;color:#BDB5A8">Instagram</a><a href="https://www.youtube.com/channel/UCDG7cUsfl0XIyyIqhUNAMsw" target="_blank" rel="noopener" style="text-decoration:none;color:#BDB5A8">YouTube</a><a href="#" style="text-decoration:none;color:#BDB5A8">Terms</a><a href="#" style="text-decoration:none;color:#BDB5A8">Privacy</a></div>
 </div></footer>
 
 <script>
@@ -440,6 +446,12 @@ input:focus,textarea:focus{outline:none;border-color:var(--y)}
     const co=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){count(counters.find(c=>c.el===e.target));co.unobserve(e.target)}}),{threshold:.6});
     counters.forEach(c=>co.observe(c.el));
   }else{els.forEach(el=>el.classList.add('in'));counters.forEach(c=>c.el.textContent=c.text)}
+
+  document.querySelectorAll('.ytv[data-yt]').forEach(a=>a.addEventListener('click',e=>{
+    e.preventDefault();const d=document.createElement('div');d.className=a.className+' in';
+    d.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+a.dataset.yt+'?autoplay=1&rel=0" title="'+a.querySelector('img').alt+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+    a.replaceWith(d);
+  }));
 
   document.querySelectorAll('.car').forEach(car=>{
     const tr=car.querySelector('.ctrack'),pv=car.querySelector('.prev'),nx=car.querySelector('.next');
